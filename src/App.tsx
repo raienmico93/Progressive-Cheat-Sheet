@@ -1,4 +1,4 @@
-import { Routes, Route, NavLink, HashRouter } from 'react-router-dom'
+import { Routes, Route, NavLink, BrowserRouter } from 'react-router-dom'
 import './index.css'
 import profiles from './cheatsheets/Profile.tsx'
 import { lazy, Suspense, useMemo, useState, type CSSProperties } from 'react';
@@ -21,7 +21,6 @@ const Card = ({ name, image, path, mainColor}: NavProfile) => {
                     style={{ '--hover-color': mainColor } as CSSProperties}
                     to={{pathname: path}} 
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-
                 
                 <div className="relative flex flex-col items-center gap-2">
                     <img src={image} alt={name} className="transition duration-200 ease w-[90px]"/>
@@ -103,7 +102,7 @@ const App = () => {
     const NotFound = lazy(() => import("./components/NotFound.tsx").then(module => ({ default: module.default })))
 
     return <>
-        <HashRouter>
+        <BrowserRouter basename='/Progressive-Cheat-Sheet'>
         <Suspense fallback={<div>Loading...</div>}>
             <TopNavBar/>
             <Routes>
@@ -122,7 +121,7 @@ const App = () => {
                 </>), [profiles])}
             </Routes>
         </Suspense>
-        </HashRouter>
+        </BrowserRouter>
     </>
 }
 

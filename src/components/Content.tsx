@@ -34,9 +34,23 @@ const Content = ({title, color, docLists, name}: ContentProps) => {
         </svg>
     }
 
-    const currentIndex = pathnames.indexOf(document.location.pathname);
-    const prevLink = pathnames[currentIndex].includes('/introduction') ? "/" : pathnames[currentIndex - 1];
-    const nextLink = pathnames[currentIndex + 1] ?? "/";
+    const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+    const currentPath = document.location.pathname.replace(basename, "") || "/";
+
+    const currentIndex = pathnames.indexOf(currentPath);
+
+    const prevLink =
+        currentIndex > 0 && pathnames[currentIndex].includes("/introduction")
+            ? "/"
+            : currentIndex > 0
+                ? pathnames[currentIndex - 1]
+                : "/";
+
+    const nextLink =
+        currentIndex >= 0 && currentIndex < pathnames.length - 1
+            ? pathnames[currentIndex + 1]
+            : "/";
 
     const PaginationButtons = ({className, style, btn}: {className?: string, style?: CSSProperties, btn?:string}) => {
         const btnStyle = `px-6 py-2.5 rounded-xl font-medium transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95 

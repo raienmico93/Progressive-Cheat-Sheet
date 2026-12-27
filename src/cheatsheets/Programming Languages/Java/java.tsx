@@ -6,17 +6,27 @@ const contentProps = {
 import { lazy, Suspense } from 'react';
 import { type Components } from "../../../components/Documentation";
 
-const Topic = (topic: string, docList?: Components[]) => {
-    const Content = lazy(() => import('../../../components/Content'));
-    const NotFound = lazy(() => import('../../../components/NotFound'));
+const Content = lazy(() => import("../../../components/Content"));
+const NotFound = lazy(() => import("../../../components/NotFound"));
 
+const Topic = (topic: string, docList?: Components[]) => {
     return {
-        topic: topic,
-        get element() { return <Suspense fallback={<div>Loading...</div>}>
-            {docList ? <Content title={this.topic} {...contentProps} docLists={docList}/> : <NotFound/>}
-        </Suspense> }
-    }
-}
+        topic,
+        element: (
+            <Suspense fallback={<div>Loading...</div>}>
+                {docList !== undefined ? (
+                    <Content
+                        title={topic}
+                        {...contentProps}
+                        docLists={docList}
+                    />
+                ) : (
+                    <NotFound />
+                )}
+            </Suspense>
+        )
+    };
+};
 
 export const JavaTopics = [
     {

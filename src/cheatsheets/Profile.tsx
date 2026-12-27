@@ -75,7 +75,7 @@ const CoreTech = (name: string, path: string, image: string, mainColor: string, 
     return {
         name: name,
         path: `/${path}`,
-        image: `/${image}`,
+        image: `${import.meta.env.BASE_URL}images/${image}`,
         mainColor: mainColor,
         element: (<Suspense fallback={<div>Loading...</div>}><Element /></Suspense>),
         topicsList: topicsList
