@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+import { Routes, Route, NavLink, HashRouter } from 'react-router-dom'
 import './index.css'
 import profiles from './cheatsheets/Profile.tsx'
 import { lazy, Suspense, useMemo, useState, type CSSProperties } from 'react';
@@ -103,7 +103,7 @@ const App = () => {
     const NotFound = lazy(() => import("./components/NotFound.tsx").then(module => ({ default: module.default })))
 
     return <>
-        <BrowserRouter basename="/Progressive-Cheat-Sheet">
+        <HashRouter>
         <Suspense fallback={<div>Loading...</div>}>
             <TopNavBar/>
             <Routes>
@@ -122,7 +122,7 @@ const App = () => {
                 </>), [profiles])}
             </Routes>
         </Suspense>
-        </BrowserRouter>
+        </HashRouter>
     </>
 }
 
