@@ -103,7 +103,7 @@ const App = () => {
     const NotFound = lazy(() => import("./components/NotFound.tsx").then(module => ({ default: module.default })))
 
     return <>
-        <BrowserRouter>
+        <BrowserRouter basename="/Progressive-Cheat-Sheet">
         <Suspense fallback={<div>Loading...</div>}>
             <TopNavBar/>
             <Routes>
