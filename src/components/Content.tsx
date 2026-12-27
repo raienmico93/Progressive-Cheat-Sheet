@@ -2,7 +2,7 @@ import { Suspense, useEffect, type CSSProperties } from "react";
 import { NavLink } from "react-router-dom";
 import { useMediaQuery } from 'react-responsive';
 import { Documentation, type Components } from "../components/Documentation";
-import profiles from "../cheatsheets/Profile";
+import profiles from "../assets/Profile";
 
 const ChainCase = (obj: string) => obj.toLowerCase().replaceAll(" ", "-")
 

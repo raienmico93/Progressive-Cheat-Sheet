@@ -1,7 +1,7 @@
 //import { useMediaQuery } from 'react-responsive';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { NavLink } from "react-router-dom";
-import profiles, { type List } from "../cheatsheets/Profile"
+import profiles, { type List } from "../assets/Profile"
 
 const ChainCase = (obj: string) => obj.toLowerCase().replaceAll(" ", "-")
 

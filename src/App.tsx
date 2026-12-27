@@ -1,6 +1,6 @@
 import { Routes, Route, NavLink, BrowserRouter } from 'react-router-dom'
 import './index.css'
-import profiles from './cheatsheets/Profile.tsx'
+import profiles from './assets/Profile.tsx'
 import { lazy, Suspense, useMemo, useState, type CSSProperties } from 'react';
 
 const ChainCase = (obj: string) => obj.toLowerCase().replaceAll(" ", "-")

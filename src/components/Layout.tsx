@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import { type TopicsList } from '../cheatsheets/Profile';
+import { type TopicsList } from '../assets/Profile';
 import { lazy, Suspense } from 'react';
 
 const LayoutPage = ({topics, color, name}: {topics: TopicsList[]; color: string; name: string}) => {
