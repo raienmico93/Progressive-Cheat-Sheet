@@ -69,18 +69,52 @@ export interface ListsOfDevelopments extends Path {
     list: List[]
 }
 
-const CoreTech = (name: string, path: string, image: string, mainColor: string, element: string, topicsList: TopicsList[]) => {
-    const Element = lazy(() => import(/* @vite-ignore */ `./${element}/${name}/${path}`)); 
+const modules = import.meta.glob(
+    [
+        './Web Development/**/*.tsx',
+        './Programming Languages/**/*.tsx',
+        './Java Technologies/**/*.tsx',
+        './Databases/**/*.tsx',
+        './Computer Science/**/*.tsx'
+    ]
+);
+
+const CoreTech = (
+    name: string,
+    path: string,
+    image: string,
+    mainColor: string,
+    element: string,
+    topicsList: TopicsList[]
+) => {
+
+    const modulePath = `./${element}/${name}/${path}.tsx`;
+
+    const Element = lazy(async () => {
+        const importer = modules[modulePath];
+
+        if (!importer) {
+            throw new Error(`Module not found: ${modulePath}`);
+        }
+
+        return await importer() as {
+            default: React.ComponentType;
+        };
+    });
 
     return {
         name: name,
         path: `/${path}`,
         image: `${import.meta.env.BASE_URL}images/${image}`,
         mainColor: mainColor,
-        element: (<Suspense fallback={<div>Loading...</div>}><Element /></Suspense>),
+        element: (
+            <Suspense fallback={<div>Loading...</div>}>
+                <Element />
+            </Suspense>
+        ),
         topicsList: topicsList
-    }
-}
+    };
+};
 
 const newNavLinks: ListsOfDevelopments[] = [
     {
