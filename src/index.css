@@ -1,0 +1,87 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+.inner-card:hover { 
+    background-color: light-dark(oklch(from var(--hover-color) calc(l + 0.1) c h), oklch(from var(--hover-color) calc(l - 0.1) c h));
+    border-color:     oklch(from var(--hover-color) l c h);
+}
+
+:target {
+    background-color: yellow;
+    border: 2px solid orange;
+}
+
+html {scroll-behavior: smooth;}
+
+:root {
+    --base: oklch(from #888 calc(l + 0.1) c h);
+
+    --full-color: light-dark(white,  black);
+    --full-color-100: light-dark(#eee,  #222);
+    --full-color-200: light-dark(#ddd,  #333);
+    --full-color-300: light-dark(#ccc,  #444);
+    --full-color-400: light-dark(#bbb,  #555);
+
+    --color-50:   oklch(from var(--base) l c h / 0.05);
+    --color-100:  oklch(from var(--base) l c h / 0.1);
+    --color-200:  oklch(from var(--base) l c h / 0.15);
+    --color-300:  oklch(from var(--base) l c h / 0.2);
+    --color-400:  oklch(from var(--base) l c h / 0.25);
+    --input-code: light-dark(#fff, #222);
+    --text-color: light-dark(black, white);
+    color-scheme: var(--theme-color);
+}
+
+* {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    overscroll-behavior: none;
+    font-size: clamp(0.85rem, 0.743rem + 0.286vw, 1rem);
+}
+
+input {border: 1px solid black;}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+h5 { font-size: 0.83em; }
+h6 { font-size: 0.67em; }
+
+hr { border-color: black;}
+
+/* These Elements are not worked in React but the Original HTML File is worked*/
+ul { list-style-type: initial; }
+ol { list-style-type: decimal; }
+ul, ol { margin-left: 20px; }
+dd { text-indent: 20px; }
+
+.activeDropdown + .sublink {
+    display: grid;
+}
+
+button {
+    background-color: #ddd;
+    border: 1px solid gray;
+    padding-inline: 4px;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .body {
+        .topicsList {
+            position: fixed;
+            width: 250px;
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+    }
+}
+
+@media print {
+    .topicsList, .topnavbar, .sidebar, .buttons, hr, .onThisPage {
+        display: none;
+    }
+}
