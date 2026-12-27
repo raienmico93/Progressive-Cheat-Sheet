@@ -1,5 +1,5 @@
 import { type Components } from "../../../../components/Documentation"
-import { codeSyntax, TDE } from "../../../../components/Reusable"
+import { codeExample, codeSyntax, TD, TDE } from "../../../../components/Reusable"
 
 export const JavaScanner: Components[] = [TDE('What is Java Scanner?', [
     'The **Scanner class** in Java is a built-in class used to read and retrieve input from different sources, such as keyboard input, files, and strings.',
@@ -11,83 +11,27 @@ export const JavaScanner: Components[] = [TDE('What is Java Scanner?', [
     'It also provides methods for reading an entire line of text.',
     '**Main purpose:** The Scanner class allows Java programs to accept user input and use that information in program operations.'], {
         syntaxes: [ // **Java Scanner Syntax** Before using Scanner, you must import the Scanner class.
-            codeSyntax(``, [
-                '',
-                '',
-                '',
-                ''
-            ], ''), codeSyntax(``, [
-                '',
-                '',
-                '',
-                ''
-            ], ''), codeSyntax(``, [
-                '',
-                '',
-                '',
-                ''
-            ], ''), 
-        ]
+            codeSyntax(`import java.util.Scanner;`, [
+                '**`import`** - Java keyword used to access a class from a package.',
+                '**`java.util`** - Package containing utility classes.',
+                '**`Scanner`** - Name of the class being imported.',
+                '**`;`** - Terminates the statement.'
+            ], 'A. Import syntax'), codeSyntax(`Scanner sc = new Scanner(System.in);`, [
+                '**`Scanner`** - Data type or class name.',
+                '**`sc`** - Variable name that holds the Scanner object.',
+                '**`new`** - Keyword used to create an object.',
+                '**`Scanner()`** - Constructor used to initialize the Scanner object.',
+                '**`System.in`** - Standard input stream, usually connected to keyboard input.',
+                '**`;`** - Terminates the statement.',
+                'This statement creates a Scanner object named `sc`, which allows the program to receive input from the keyboard.'
+            ], 'B. Scanner object declaration syntax'), codeSyntax(`Scanner variableName = new Scanner(System.in);\n\ndataType variableName = scannerObject.inputMethod();`, '', 'C. General syntax'), 
+        ], ...codeExample(`Scanner sc = new Scanner(System.in);\n\nString name = sc.nextLine();`, 'The program creates a Scanner object and uses `nextLine()` to read a line of text.')
     }
-)]
+), {
+    ...TD('Common Java Scanner Methods', 'The following methods are commonly used when accepting user input.')
+}]
 /*
-## 
-
-### **A. Import syntax**
-
-```java
-import java.util.Scanner;
-```
-
-| `import`    | Java keyword used to access a class from a package. |
-| `java.util` | Package containing utility classes.                 |
-| `Scanner`   | Name of the class being imported.                   |
-| `;`         | Terminates the statement.                           |
-
-### **B. Scanner object declaration syntax**
-
-```java
-Scanner sc = new Scanner(System.in);
-```
-
-**Components:**
-
-| Component   | Description                                                 |
-| ----------- | ----------------------------------------------------------- |
-| `Scanner`   | Data type or class name.                                    |
-| `sc`        | Variable name that holds the Scanner object.                |
-| `new`       | Keyword used to create an object.                           |
-| `Scanner()` | Constructor used to initialize the Scanner object.          |
-| `System.in` | Standard input stream, usually connected to keyboard input. |
-| `;`         | Terminates the statement.                                   |
-
-**Explanation:**
-
-This statement creates a Scanner object named `sc`, which allows the program to receive input from the keyboard.
-
-### **C. General syntax**
-
-```java
-Scanner variableName = new Scanner(System.in);
-
-dataType variableName = scannerObject.inputMethod();
-```
-
-Example:
-
-```java
-Scanner sc = new Scanner(System.in);
-
-String name = sc.nextLine();
-```
-
-The program creates a Scanner object and uses `nextLine()` to read a line of text.
-
-## **3. Common Java Scanner Methods**
-
-The following methods are commonly used when accepting user input.
-
-### **A.&#x20;**`next()`**&#x20;– Read a Single Word**
+### **A. `next()` – Read a Single Word**
 
 **Definition:** Reads the next token from the input and returns it as a String. It stops reading at whitespace.
 
