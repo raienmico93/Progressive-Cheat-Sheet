@@ -59,11 +59,7 @@ export const JavaTopics = [
             {...Topic("Arrays", JavaArrays), subtopics: [ 
                 {...Topic("Array Properties and Methods", JavaArrayPropertiesAndMethods)},
             ]}, 
-            {...Topic("Strings", JavaStrings), subtopics: [
-                {...Topic("String Formatting", JavaStringFormatting)}, 
-                {...Topic("StringBuffer", JavaStringFormatting)}, 
-                {...Topic("StringBuilder", JavaStringFormatting)},
-            ]}, 
+            {...Topic("Strings", JavaStrings)}, 
             {...Topic("Methods", JavaMethods)},
         ]
     }, {
@@ -71,23 +67,15 @@ export const JavaTopics = [
             {...Topic("Classes and Objects", JavaClassesAndObjects)}, 
             {...Topic("Constructors", JavaConstructor)}, 
             {...Topic("this keyword", JavaThisKeyword)}, 
-            {...Topic("static keyword", JavaThisKeyword)}, 
-            {...Topic("Modifiers", JavaModifiers), subtopics: [
-                {...Topic("Access Modifiers", JavaAccessModifiers)}, 
-                {...Topic("Non Access Modifiers", JavaNonAccessModifiers)},]}, 
+            {...Topic("Modifiers", JavaModifiers)}, 
             {...Topic("Encapsulation", JavaEncapsulation)}, 
-            {...Topic("Inheritance", JavaInheritance), subtopics: [
-                {...Topic("Single Inheritance", JavaInheritanceSingle)}, 
-                {...Topic("Multilevel Inheritance", JavaInheritanceMultilevel)}, 
-                {...Topic("Hierarchical Inheritance", JavaInheritanceHierarchical)}, 
-                {...Topic("Multiple Inheritance", JavaInheritanceMultiple)}, 
-                {...Topic("Hybrid Inheritance", JavaInheritanceHybrid)},]}, 
+            {...Topic("Inheritance", JavaInheritance)}, 
             {...Topic("Polymorphism", JavaPolymorphism)}, 
             {...Topic("super Keyword", JavaSuperKeyword)}, 
             {...Topic("Abstraction", JavaAbstraction)}, 
-            {...Topic("Object", JavaAbstraction)},
-            {...Topic("Enums", JavaEnums)},
+            // {...Topic("Object", JavaAbstraction)},
             {...Topic("Records", JavaRecords)},
+            {...Topic("Enums", JavaEnums)},
             {...Topic("Sealed Types", JavaSealedTypes)},
             {...Topic("Packages", JavaPackages)},
             {...Topic("Annotations", JavaAnnotations), subtopics: [
@@ -223,15 +211,15 @@ import { JavaTypeChecking } from "./Basics/TypeChecking.tsx";
 import { JavaTypeCasting } from "./Basics/TypeCasting.tsx";
 import { JavaOperators, JavaOtherOperators } from "./Basics/Operators.tsx";
 import { JavaMethods } from "./Basics/Methods.tsx";
-import { JavaPolymorphism, JavaSuperKeyword } from "./OOP/Polymorphism.tsx";
+import { JavaPolymorphism } from "./OOP/Polymorphism.tsx";
 import { JavaAbstraction } from "./OOP/Abstraction.tsx";
-import { JavaInheritance, JavaInheritanceHierarchical, JavaInheritanceHybrid, JavaInheritanceMultilevel, JavaInheritanceMultiple, JavaInheritanceSingle } from "./OOP/Inheritance.tsx";
+import { JavaInheritance } from "./OOP/Inheritance.tsx";
 import { JavaEncapsulation } from "./OOP/Encapsulation.tsx";
 import { JavaConstructor } from "./OOP/Constructor.tsx";
 import { JavaClassesAndObjects } from "./OOP/ClassesAndObjects.tsx";
 import { JavaArrayPropertiesAndMethods, JavaArrays } from "./Basics/Arrays.tsx";
-import { JavaStringFormatting, JavaStrings } from "./Basics/Strings.tsx";
-import { JavaAccessModifiers, JavaModifiers, JavaNonAccessModifiers } from "./OOP/Modifiers.tsx";
+import { JavaStrings } from "./Basics/Strings.tsx";
+import { JavaModifiers } from "./OOP/Modifiers.tsx";
 import { JavaPackages } from "./OOP/Packages.tsx";
 import { JavaAnnotations, JavaAtOverride } from "./Advanced/java-annotations.tsx";
 import { JavaCollections } from "./Data Structures/java-collections.tsx";
@@ -266,6 +254,7 @@ import { JavaSealedTypes } from './OOP/SealedTypes.tsx';
 import { JavaFunctionalInterfaces } from './Functional and Stream API/FunctionalInterfaces.tsx';
 import { JavaMethodReferences } from './Functional and Stream API/MethodReferences.tsx';
 import { JavaStream } from './Functional and Stream API/Stream.tsx';
+import { JavaSuperKeyword } from './OOP/SuperKeyword.tsx';
 
 function Page (){return <LayoutPage topics={JavaTopics} {...contentProps}/>}
 export default Page

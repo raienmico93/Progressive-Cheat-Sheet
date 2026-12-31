@@ -1,5 +1,5 @@
 import { type Components } from "../../../../components/Documentation"
-import { codeExample, codeSyntax, TD, TDE } from "../../../../components/Reusable"
+import { code, codeExample, codeSyntax, java, links, output, outputExample, syntax, table, TD, TDE } from "../../../../components/Reusable"
 
 export const JavaScanner: Components[] = [TDE('What is Java Scanner?', [
     'The **Scanner class** in Java is a built-in class used to read and retrieve input from different sources, such as keyboard input, files, and strings.',
@@ -28,985 +28,288 @@ export const JavaScanner: Components[] = [TDE('What is Java Scanner?', [
         ], ...codeExample(`Scanner sc = new Scanner(System.in);\n\nString name = sc.nextLine();`, 'The program creates a Scanner object and uses `nextLine()` to read a line of text.')
     }
 ), {
-    ...TD('Common Java Scanner Methods', 'The following methods are commonly used when accepting user input.')
-}]
-/*
-### **A. `next()` – Read a Single Word**
-
-**Definition:** Reads the next token from the input and returns it as a String. It stops reading at whitespace.
-
-**Syntax:**
-
-```java
-scannerObject.next();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter your name: ");
-        String name = sc.next();
-
-        System.out.println("Hello, " + name);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-John Smith
-```
-
-**Output:**
-
-```plaintext
-Enter your name: John
-Hello, John
-```
-
-**Explanation:**
-
-- `next()` reads only the next token.
-- Since whitespace separates tokens, it reads `John` and leaves `Smith` unread.
-- The variable `name` stores `John`.
-- `println()` displays the greeting.
-
-### **B.&#x20;**`nextLine()`**&#x20;– Read an Entire Line**
-
-**Definition:** Reads the remaining text on the current line and returns it as a String, including spaces.
-
-**Syntax:**
-
-```java
-scannerObject.nextLine();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter your full name: ");
-        String name = sc.nextLine();
-
-        System.out.println("Your name is " + name);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-John Smith
-```
-
-**Output:**
-
-```plaintext
-Enter your full name: John Smith
-Your name is John Smith
-```
-
-**Explanation:**
-
-Unlike `next()`, the `nextLine()` method reads the entire line, including spaces between words.
-
-### **C.&#x20;**`nextInt()`**&#x20;– Read an Integer**
-
-**Definition:** Reads the next input token and converts it into an integer value.
-
-**Syntax:**
-
-```java
-int variableName = scannerObject.nextInt();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter your age: ");
-        int age = sc.nextInt();
-
-        System.out.println("Your age is " + age);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-18
-```
-
-**Output:**
-
-```plaintext
-Enter your age: 18
-Your age is 18
-```
-
-**Explanation:**
-
-- `int` declares an integer variable.
-- `nextInt()` retrieves the entered integer.
-- The value `18` is stored in `age`.
-- `println()` displays the stored value.
-
-### **D.&#x20;**`nextDouble()`**&#x20;– Read a Decimal Number**
-
-**Definition:** Reads the next input token and converts it into a double-precision decimal number.
-
-**Syntax:**
-
-```java
-double variableName = scannerObject.nextDouble();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter your grade: ");
-        double grade = sc.nextDouble();
-
-        System.out.println("Your grade is " + grade);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-95.75
-```
-
-**Output:**
-
-```plaintext
-Enter your grade: 95.75
-Your grade is 95.75
-```
-
-**Explanation:**
-
-- `double` declares a variable that can store decimal numbers.
-- `nextDouble()` reads the decimal input.
-- The value `95.75` is stored in `grade`.
-
-### **E.&#x20;**`nextFloat()`**&#x20;– Read a Float Number**
-
-**Definition:** Reads the next input token and converts it into a single-precision floating-point number.
-
-**Syntax:**
-
-```java
-float variableName = scannerObject.nextFloat();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a price: ");
-        float price = sc.nextFloat();
-
-        System.out.println("Price: " + price);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-49.99
-```
-
-**Output:**
-
-```plaintext
-Enter a price: 49.99
-Price: 49.99
-```
-
-**Explanation:**
-
-The `nextFloat()` method reads a decimal number and stores it in a `float` variable.
-
-### **F.&#x20;**`nextBoolean()`**&#x20;– Read a Boolean Value**
-
-**Definition:** Reads the next input token and converts it into a Boolean value (`true` or `false`).
-
-**Syntax:**
-
-```java
-boolean variableName = scannerObject.nextBoolean();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Are you a student? ");
-        boolean student = sc.nextBoolean();
-
-        System.out.println("Student: " + student);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-true
-```
-
-**Output:**
-
-```plaintext
-Are you a student? true
-Student: true
-```
-
-**Explanation:**
-
-- `boolean` declares a variable that stores either `true` or `false`.
-- `nextBoolean()` reads the Boolean input.
-- The entered value is stored in `student`.
-
-### **G.&#x20;**`nextLong()`**&#x20;– Read a Long Integer**
-
-**Definition:** Reads the next input token and converts it into a 64-bit integer (`long`).
-
-**Syntax:**
-
-```java
-long variableName = scannerObject.nextLong();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a number: ");
-        long number = sc.nextLong();
-
-        System.out.println("Number: " + number);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-9876543210
-```
-
-**Output:**
-
-```plaintext
-Enter a number: 9876543210
-Number: 9876543210
-```
-
-**Explanation:**
-
-The `nextLong()` method reads a whole number and stores it in a `long` variable. It supports a larger range of integer values than `int`.
-
-### **H.&#x20;**`nextShort()`**&#x20;– Read a Short Integer**
-
-**Definition:** Reads the next input token and converts it into a 16-bit integer (`short`).
-
-**Syntax:**
-
-```java
-short variableName = scannerObject.nextShort();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a number: ");
-        short number = sc.nextShort();
-
-        System.out.println("Number: " + number);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-100
-```
-
-**Output:**
-
-```plaintext
-Enter a number: 100
-Number: 100
-```
-
-**Explanation:**
-
-The `nextShort()` method reads an integer that must fit within the range of the Java `short` data type (-32,768 to 32,767).
-
-### **I.&#x20;**`nextByte()`**&#x20;– Read a Byte Integer**
-
-**Definition:** Reads the next input token and converts it into an 8-bit integer (`byte`).
-
-**Syntax:**
-
-```java
-byte variableName = scannerObject.nextByte();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a number: ");
-        byte number = sc.nextByte();
-
-        System.out.println("Number: " + number);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-100
-```
-
-**Output:**
-
-```plaintext
-Enter a number: 100
-Number: 100
-```
-
-**Explanation:**
-
-The `nextByte()` method reads an integer within the range of the Java `byte` data type (-128 to 127).
-
-## **4. Scanner Checking Methods**
-
-These methods check whether the next input is available or whether it matches a particular data type.
-
-### **A.&#x20;**`hasNext()`**&#x20;– Check for Available Input**
-
-**Definition:** Checks whether another token is available in the input.
-
-**Syntax:**
-
-```java
-scannerObject.hasNext();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a word: ");
-        boolean result = sc.hasNext();
-
-        System.out.println("Input available: " + result);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-Hello
-```
-
-**Output:**
-
-```plaintext
-Enter a word: Hello
-Input available: true
-```
-
-**Explanation:**
-
-The `hasNext()` method returns `true` when another token is available. Otherwise, it returns `false` when the input source has no more tokens.
-
-### **B.&#x20;**`hasNextInt()`**&#x20;– Check for an Integer**
-
-**Definition:** Checks whether the next input token can be interpreted as an integer.
-
-**Syntax:**
-
-```java
-scannerObject.hasNextInt();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a number: ");
-        boolean result = sc.hasNextInt();
-
-        System.out.println("Is integer: " + result);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-25
-```
-
-**Output:**
-
-```plaintext
-Enter a number: 25
-Is integer: true
-```
-
-**Explanation:**
-
-The `hasNextInt()` method checks whether the next token is a valid integer without consuming that token.
-
-### **C.&#x20;**`hasNextDouble()`**&#x20;– Check for a Double**
-
-**Definition:** Checks whether the next input token can be interpreted as a double value.
-
-**Syntax:**
-
-```java
-scannerObject.hasNextDouble();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a decimal: ");
-        boolean result = sc.hasNextDouble();
-
-        System.out.println("Is decimal: " + result);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-85.50
-```
-
-**Output:**
-
-```plaintext
-Enter a decimal: 85.50
-Is decimal: true
-```
-
-**Explanation:**
-
-The `hasNextDouble()` method checks whether the next token can be converted into a double value.
-
-### **D.&#x20;**`hasNextLine()`**&#x20;– Check for Another Line**
-
-**Definition:** Checks whether another line of input is available.
-
-**Syntax:**
-
-```java
-scannerObject.hasNextLine();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a sentence: ");
-        boolean result = sc.hasNextLine();
-
-        System.out.println("Line available: " + result);
-
-        sc.close();
-    }
-}
-```
-
-**Sample input:**
-
-```plaintext
-Java Programming
-```
-
-**Output:**
-
-```plaintext
-Enter a sentence: Java Programming
-Line available: true
-```
-
-**Explanation:**
-
-The `hasNextLine()` method checks whether another line is available without consuming that line.
-
-## **5. Other Important Scanner Methods**
-
-### **A.&#x20;**`close()`**&#x20;– Close the Scanner**
-
-**Definition:** Closes the Scanner object and its underlying input source if that source is also closeable.
-
-**Syntax:**
-
-```java
-scannerObject.close();
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.println("Scanner created.");
-
-        sc.close();
-
-        System.out.println("Scanner closed.");
-    }
-}
-```
-
-**Output:**
-
-```plaintext
-Scanner created.
-Scanner closed.
-```
-
-**Explanation:**
-
-The `close()` method releases resources associated with the Scanner. Closing a Scanner connected to `System.in` also closes the standard input stream, so avoid doing this if other parts of the program still need keyboard input.
-
-### **B.&#x20;**`useDelimiter()`**&#x20;– Change the Input Separator**
-
-**Definition:** Changes the pattern used by Scanner to separate input tokens.
-
-**Syntax:**
-
-```java
-scannerObject.useDelimiter("pattern");
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner("John,20,Student");
-
-        sc.useDelimiter(",");
-
-        System.out.println(sc.next());
-        System.out.println(sc.next());
-        System.out.println(sc.next());
-
-        sc.close();
-    }
-}
-```
-
-**Output:**
-
-```plaintext
-John
-20
-Student
-```
-
-**Explanation:**
-
-By default, Scanner separates tokens using whitespace. The `useDelimiter(",")` method changes the separator to a comma.
-
-### **C.&#x20;**`skip()`**&#x20;– Skip Matching Input**
-
-**Definition:** Skips input that matches a specified regular expression pattern.
-
-**Syntax:**
-
-```java
-scannerObject.skip("pattern");
-```
-
-**Example:**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner("ABC123");
-
-        sc.skip("ABC");
-
-        System.out.println(sc.next());
-
-        sc.close();
-    }
-}
-```
-
-**Output:**
-
-```plaintext
-123
-```
-
-**Explanation:**
-
-The `skip("ABC")` method skips the characters matching `ABC`. The remaining token is `123`.
-
-## **6. Java Scanner Methods Cheat Sheet**
-
-This table summarizes the most useful Scanner methods.
-
-| Method            | Purpose                  | Return type |
-| ----------------- | ------------------------ | ----------- |
-| `next()`          | Reads one token          | `String`    |
-| `nextLine()`      | Reads a line             | `String`    |
-| `nextInt()`       | Reads an integer         | `int`       |
-| `nextDouble()`    | Reads a decimal number   | `double`    |
-| `nextFloat()`     | Reads a float number     | `float`     |
-| `nextBoolean()`   | Reads a Boolean          | `boolean`   |
-| `nextLong()`      | Reads a long integer     | `long`      |
-| `nextShort()`     | Reads a short integer    | `short`     |
-| `nextByte()`      | Reads a byte integer     | `byte`      |
-| `hasNext()`       | Checks for another token | `boolean`   |
-| `hasNextLine()`   | Checks for another line  | `boolean`   |
-| `hasNextInt()`    | Checks for an integer    | `boolean`   |
-| `hasNextDouble()` | Checks for a double      | `boolean`   |
-| `close()`         | Closes Scanner           | `void`      |
-| `useDelimiter()`  | Changes token separator  | `Scanner`   |
-| `skip()`          | Skips matching input     | `Scanner`   |
-
-[image](https://www.google.com/s2/favicons?domain=https://docs.oracle.com\&sz=32)
-
-docs.oracle.com+1
-
-## **7. Differences Between Common Scanner Methods**
-
-Some Scanner methods have similar functions but produce different results.
-
-| Methods                          | Difference                                                                                   |
-| -------------------------------- | -------------------------------------------------------------------------------------------- |
-| `next()` vs. `nextLine()`        | `next()` reads one token; `nextLine()` reads an entire line.                                 |
-| `nextInt()` vs. `nextDouble()`   | `nextInt()` reads whole numbers; `nextDouble()` reads decimal or whole numeric values.       |
-| `nextFloat()` vs. `nextDouble()` | Both read decimal values, but they use different precision.                                  |
-| `hasNext()` vs. `next()`         | `hasNext()` checks for a token; `next()` retrieves it.                                       |
-| `hasNextInt()` vs. `nextInt()`   | `hasNextInt()` checks whether a token is an integer; `nextInt()` retrieves it as an integer. |
-| `hasNextLine()` vs. `nextLine()` | `hasNextLine()` checks for another line; `nextLine()` reads it.                              |
-| `close()` vs. `useDelimiter()`   | `close()` closes Scanner; `useDelimiter()` changes how input is separated.                   |
-
-## **8. Complete Java Scanner Example**
-
-**Scenario:** Create a simple program that asks the user to enter their name, age, and grade, then displays the information.
-
-### **Step 1: Complete Java program**
-
-```java
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        // Create Scanner object
-        Scanner sc = new Scanner(System.in);
-
+    ...TD('Common Java Scanner Methods', 'The following methods are commonly used when accepting user input.'), lists: [
+        TDE('A. `next()` – Read a Single Word', 'Reads the next token from the input and returns it as a String. It stops reading at whitespace.', {
+            ...syntax(`scannerObject.next();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter your name: ");
+\t\tString name = sc.next();\n
+\t\tSystem.out.println("Hello, " + name);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`John Smith`, null, 'Sample input'),
+                output(`Enter your name: John\nHello, John`, [
+                    '`next()` reads only the next token.', 'Since whitespace separates tokens, it reads `John` and leaves `Smith` unread.',
+                    'The variable `name` stores `John`.', '`println()` displays the greeting.'
+                ]),
+            ]
+        }), TDE('B. `nextLine()` – Read an Entire Line', 'Reads the remaining text on the current line and returns it as a String, including spaces.', {
+            ...syntax(`scannerObject.nextLine();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter your full name: ");
+\t\tString name = sc.nextLine();\n
+\t\tSystem.out.println("Your name is " + name);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`John Smith`, null, 'Sample input'),
+                output(`Enter your full name: John Smith\nYour name is John Smith`, 'Unlike `next()`, the `nextLine()` method reads the entire line, including spaces between words.'),
+            ]
+        }), TDE('C. `nextInt()` – Read an Integer', 'Reads the next input token and converts it into an integer value.', {
+            ...syntax(`int variableName = scannerObject.nextInt();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter your age: ");
+\t\tint age = sc.nextInt();\n
+\t\tSystem.out.println("Your age is " + age);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`18`, null, 'Sample Input'),
+                output(`Enter your age: 18\nYour age is 18`, [
+                    '`int` declares an integer variable.', '`nextInt()` retrieves the entered integer.', 'The value `18` is stored in `age`.', '`println()` displays the stored value.'
+                ]),
+            ]
+        }), TDE('D. `nextDouble()` – Read a Decimal Number', 'Reads the next input token and converts it into a double-precision decimal number.', {
+            ...syntax(`double variableName = scannerObject.nextDouble();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter your grade: ");
+\t\tdouble grade = sc.nextDouble();\n
+\t\tSystem.out.println("Your grade is " + grade);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`95.75`, null, 'Sample Input'),
+                output(`Enter your grade: 95.75\nYour grade is 95.75`, [
+                    '`double` declares a variable that can store decimal numbers.',
+                    '`nextDouble()` reads the decimal input.',
+                    'The value `95.75` is stored in `grade`.'
+                ]),
+            ]
+        }), TDE('E. `nextFloat()` – Read a Float Number', 'Reads the next input token and converts it into a single-precision floating-point number.', {
+            ...syntax(`float variableName = scannerObject.nextFloat();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a price: ");
+\t\tfloat price = sc.nextFloat();\n
+\t\tSystem.out.println("Price: " + price);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`49.99`, null, 'Sample Input'),
+                output(`Enter a price: 49.99\nPrice: 49.99`, 'The `nextFloat()` method reads a decimal number and stores it in a `float` variable.'),
+            ]
+        }), TDE('F. `nextBoolean()` – Read a Boolean Value', 'Reads the next input token and converts it into a Boolean value (`true` or `false`).', {
+            ...syntax(`boolean variableName = scannerObject.nextBoolean();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Are you a student? ");
+\t\tboolean student = sc.nextBoolean();\n
+\t\tSystem.out.println("Student: " + student);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`true`, null, 'Sample Input'),
+                output(`Are you a student? true\nStudent: true`, [
+                    '`boolean` declares a variable that stores either `true` or `false`.',
+                    '`nextBoolean()` reads the Boolean input.',
+                    'The entered value is stored in `student`.'
+                ]),
+            ]
+        }), TDE('G. `nextLong()` – Read a Long Integer', 'Reads the next input token and converts it into a 64-bit integer (`long`).', {
+            ...syntax(`long variableName = scannerObject.nextLong();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a number: ");
+\t\tlong number = sc.nextLong();\n
+\t\tSystem.out.println("Number: " + number);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`9876543210`, null, 'Sample Input'),
+                output(`Enter a number: 9876543210\nNumber: 9876543210`, 'The `nextLong()` method reads a whole number and stores it in a `long` variable. It supports a larger range of integer values than `int`.'),
+            ]
+        }), TDE('H. `nextShort()` – Read a Short Integer', 'Reads the next input token and converts it into a 16-bit integer (`short`).', {
+            ...syntax(`short variableName = scannerObject.nextShort();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a number: ");
+\t\tshort number = sc.nextShort();\n
+\t\tSystem.out.println("Number: " + number);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`100`, null, 'Sample Input'),
+                output(`Enter a number: 100\nNumber: 100`, 'The `nextShort()` method reads an integer that must fit within the range of the Java `short` data type (-32,768 to 32,767).'),
+            ]
+        }), TDE('I. `nextByte()` – Read a Byte Integer', 'Reads the next input token and converts it into an 8-bit integer (`byte`).', {
+            ...syntax(`byte variableName = scannerObject.nextByte();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a number: ");
+\t\tbyte number = sc.nextByte();\n
+\t\tSystem.out.println("Number: " + number);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`100`, null, 'Sample Input'),
+                output(`Enter a number: 100\nNumber: 100`, 'The `nextByte()` method reads an integer within the range of the Java `byte` data type (-128 to 127).'),
+            ]
+        }) 
+    ]
+}, {
+    ...TD('Scanner Checking Methods', 'These methods check whether the next input is available or whether it matches a particular data type.'), lists: [
+        TDE('A. `hasNext()` – Check for Available Input', 'Checks whether another token is available in the input.', {
+            ...syntax(`scannerObject.hasNext();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a word: ");
+\t\tboolean result = sc.hasNext();\n
+\t\tSystem.out.println("Input available: " + result);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`Hello`, null, 'Sample Input'),
+                output(`Enter a word: Hello\nInput available: true`, 'The `hasNext()` method returns `true` when another token is available. Otherwise, it returns `false` when the input source has no more tokens.'),
+            ]
+        }), TDE('B. `hasNextInt()` – Check for an Integer', 'Checks whether the next input token can be interpreted as an integer.', {
+            ...syntax(`scannerObject.hasNextInt();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a number: ");
+\t\tboolean result = sc.hasNextInt();\n
+\t\tSystem.out.println("Is integer: " + result);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`25`, null, 'Sample Input'),
+                output(`Enter a number: 25\nIs integer: true`, 'The `hasNextInt()` method checks whether the next token is a valid integer without consuming that token.'),
+            ]
+        }), TDE('C. `hasNextDouble()` – Check for a Double', 'Checks whether the next input token can be interpreted as a double value.', {
+            ...syntax(`scannerObject.hasNextDouble();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a decimal: ");
+\t\tboolean result = sc.hasNextDouble();\n
+\t\tSystem.out.println("Is decimal: " + result);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`85.50`, null, 'Sample Input'),
+                output(`Enter a decimal: 85.50\nIs decimal: true`, 'The `hasNextDouble()` method checks whether the next token can be converted into a double value.'),
+            ]
+        }), TDE('D. `hasNextLine()` – Check for Another Line', 'Checks whether another line of input is available.', {
+            ...syntax(`scannerObject.hasNextLine();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.print("Enter a sentence: ");
+\t\tboolean result = sc.hasNextLine();\n
+\t\tSystem.out.println("Line available: " + result);\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            outputExamples: [
+                output(`Java Programming`, null, 'Sample Input'),
+                output(`Enter a sentence: Java Programming\nLine available: true`, 'The `hasNextLine()` method checks whether another line is available without consuming that line.'),
+            ]
+        })
+    ]
+}, {
+    title: 'Other Important Scanner Methods', lists: [
+        TDE('A. `close()` – Close the Scanner', 'Closes the Scanner object and its underlying input source if that source is also closeable.', {
+            ...syntax(`scannerObject.close();`),
+            ...codeExample(java(`Scanner sc = new Scanner(System.in);\n
+\t\tSystem.out.println("Scanner created.");\n
+\t\tsc.close();\n
+\t\tSystem.out.println("Scanner closed.");`, `import java.util.Scanner;`)),
+            ...outputExample(`Scanner created.\nScanner closed.`, 
+                'The `close()` method releases resources associated with the Scanner. Closing a Scanner connected to `System.in` also closes the standard input stream, so avoid doing this if other parts of the program still need keyboard input.'),
+        }), TDE('B. `useDelimiter()` – Change the Input Separator', 'Changes the pattern used by Scanner to separate input tokens.', {
+            ...syntax(`scannerObject.useDelimiter("pattern");`),
+            ...codeExample(java(`Scanner sc = new Scanner("John,20,Student");\n
+\t\tsc.useDelimiter(",");\n
+\t\tSystem.out.println(sc.next());
+\t\tSystem.out.println(sc.next());
+\t\tSystem.out.println(sc.next());\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            ...outputExample(`John\n20\nStudent`, 'By default, Scanner separates tokens using whitespace. The `useDelimiter(",")` method changes the separator to a comma.')
+        }), TDE('C. `skip()` – Skip Matching Input', 'Skips input that matches a specified regular expression pattern.', {
+            ...syntax(`scannerObject.skip("pattern");`),
+            ...codeExample(java(`Scanner sc = new Scanner("ABC123");\n
+\t\tsc.skip("ABC");\n
+\t\tSystem.out.println(sc.next());\n
+\t\tsc.close();`, `import java.util.Scanner;`)),
+            ...outputExample(`123`, 'The `skip("ABC")` method skips the characters matching `ABC`. The remaining token is `123`.')
+        }), 
+    ]
+}, {
+    ...TD('Java Scanner Methods Cheat Sheet', 'This table summarizes the most useful Scanner methods.'), ...table(
+        ['Method', 'Purpose', 'Return type'],
+        [['next()', 'Reads one token', 'String'], ['nextLine()', 'Reads a line', 'String'], ['nextInt()', 'Reads an integer', 'int'],
+        ['nextDouble()', 'Reads a decimal number', 'double'], ['nextFloat()', 'Reads a float number', 'float'], ['nextBoolean()', 'Reads a Boolean', 'boolean'],
+        ['nextLong()', 'Reads a long integer', 'long'], ['nextShort()', 'Reads a short integer', 'short'], ['nextByte()', 'Reads a byte integer', 'byte'],
+        ['hasNext()', 'Checks for another token', 'boolean'], ['hasNextLine()', 'Checks for another line', 'boolean'], ['hasNextInt()', 'Checks for an integer', 'boolean'],
+        ['hasNextDouble()', 'Checks for a double', 'boolean'], ['close()', 'Closes Scanner', 'void'], ['useDelimiter()', 'Changes token separator', 'Scanner'],
+        ['skip()', 'Skips matching input', 'Scanner']]
+    )
+}, {
+    ...TD('Differences Between Common Scanner Methods', 'Some Scanner methods have similar functions but produce different results.'), ...table(
+        ['Methods', 'Difference'],
+        [
+        ['next() vs. nextLine()', 'next() reads one token; nextLine() reads an entire line.'],
+        ['nextInt() vs. nextDouble()', 'nextInt() reads whole numbers; nextDouble() reads decimal or whole numeric values.'],
+        ['nextFloat() vs. nextDouble()', 'Both read decimal values, but they use different precision.'],
+        ['hasNext() vs. next()', 'hasNext() checks for a token; next() retrieves it.'],
+        ['hasNextInt() vs. nextInt()', 'hasNextInt() checks whether a token is an integer; nextInt() retrieves it as an integer.'],
+        ['hasNextLine() vs. nextLine()', 'hasNextLine() checks for another line; nextLine() reads it.'],
+        ['close() vs. useDelimiter()', 'close() closes Scanner; useDelimiter() changes how input is separated.']
+        ]
+    )
+}, TDE('Complete Java Scanner Example', '**Scenario:** Create a simple program that asks the user to enter their name, age, and grade, then displays the information.', {
+    ...codeExample(`// Create Scanner object
+        Scanner sc = new Scanner(System.in);\n
         // Ask for user's name
         System.out.print("Enter your name: ");
-        String name = sc.nextLine();
-
+        String name = sc.nextLine();\n
         // Ask for user's age
         System.out.print("Enter your age: ");
-        int age = sc.nextInt();
-
+        int age = sc.nextInt();\n
         // Ask for user's grade
         System.out.print("Enter your grade: ");
-        double grade = sc.nextDouble();
-
+        double grade = sc.nextDouble();\n
         // Display information
         System.out.println("\n--- USER INFORMATION ---");
         System.out.println("Name: " + name);
         System.out.println("Age: " + age);
-        System.out.println("Grade: " + grade);
-
+        System.out.println("Grade: " + grade);\n
         // Close Scanner
-        sc.close();
-    }
-}
-```
-
-### **Step 2: Sample input**
-
-```plaintext
-Enter your name: John Smith
-Enter your age: 18
-Enter your grade: 95.75
-```
-
-### **Step 3: Expected output**
-
-**Console output**
-
-Successful execution
-
-Enter your name: John Smith\
-Enter your age: 18\
-Enter your grade: 95.75\
-\
-\--- USER INFORMATION ---\
-Name: John Smith\
-Age: 18\
-Grade: 95.75
-
-### **Step 4: Explanation of the program**
-
-1. `import java.util.Scanner;` imports the Scanner class.
-2. `Scanner sc = new Scanner(System.in);` creates a Scanner object.
-3. `nextLine()` reads the user's complete name.
-4. `nextInt()` reads the user's age as an integer.
-5. `nextDouble()` reads the user's grade as a decimal number.
-6. `System.out.println()` displays the collected information.
-7. `sc.close()` closes the Scanner object.
-
-The program demonstrates how Scanner accepts different data types and stores them in variables for later use.
-
-## **9. Important Notes and Common Errors**
-
-### **A. Difference between&#x20;**`next()`**&#x20;and&#x20;**`nextLine()`
-
-One common beginner mistake is assuming that both methods read an entire sentence.
-
-```java
-String name = sc.next();
-```
-
-Input:
-
-```plaintext
-John Smith
-```
-
-Output:
-
-```plaintext
-John
-```
-
-However:
-
-```java
-String name = sc.nextLine();
-```
-
-Input:
-
-```plaintext
-John Smith
-```
-
-Output:
-
-```plaintext
-John Smith
-```
-
-### **B. The&#x20;**`nextInt()`**&#x20;and&#x20;**`nextLine()`**&#x20;issue**
-
-When using `nextInt()` followed by `nextLine()`, the newline remaining after the integer input can cause `nextLine()` to return an empty string.
-
-**Problematic example:**
-
-```java
-int age = sc.nextInt();
-String name = sc.nextLine();
-```
-
-**Corrected example:**
-
-```java
-int age = sc.nextInt();
-sc.nextLine(); // Consume remaining newline
-
-String name = sc.nextLine();
-```
-
-**Explanation:**
-
-The additional `nextLine()` consumes the leftover line ending so that the following `nextLine()` can read the user's actual text.
-
-### **C. InputMismatchException**
-
-**Definition:** An exception that occurs when the entered input does not match the expected data type.
-
-Example:
-
-```java
-int age = sc.nextInt();
-```
-
-If the user enters:
-
-```plaintext
-John
-```
-
-The program throws:
-
-```plaintext
-InputMismatchException
-```
-
-**Explanation:**
-
-The `nextInt()` method expects an integer, but the user entered text. Therefore, Scanner cannot convert the token into an integer.
-
-You can prevent this by checking the input first:
-
-```java
-if (sc.hasNextInt()) {
-    int age = sc.nextInt();
-    System.out.println("Age: " + age);
-} else {
-    System.out.println("Invalid input.");
-}
-```
-
-## **10. References and Further Reading**
-
-The following official documentation provides additional information about Java Scanner:
-
-1. [Oracle Java 26 – Scanner Class API](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Scanner.html?utm_source=chatgpt.com) – Class definition, constructors, methods, and examples.
-2. [Oracle Java 17 – Scanner Class API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html?utm_source=chatgpt.com) – Scanner documentation for Java 17.
-3. [Oracle Java 22 – Scanner Class API](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/util/Scanner.html?utm_source=chatgpt.com) – Additional Scanner functionality and examples.
-
+        sc.close();`, null, 'Step 1: Complete Java program'), 
+        outputExamples: [
+        output(`Enter your name: John Smith\nEnter your age: 18\nEnter your grade: 95.75`, null, 'Step 2: Sample input'),
+        output(`Enter your name: John Smith\nEnter your age: 18\nEnter your grade: 95.75\n
+--- USER INFORMATION ---\nName: John Smith\nAge: 18\nGrade: 95.75`, [
+        '`import java.util.Scanner;` imports the Scanner class.',
+        '`Scanner sc = new Scanner(System.in);` creates a Scanner object.',
+        '`nextLine()` reads the user\'s complete name.',
+        '`nextInt()` reads the user\'s age as an integer.',
+        '`nextDouble()` reads the user\'s grade as a decimal number.',
+        '`System.out.println()` displays the collected information.',
+        '`sc.close()` closes the Scanner object.'
+    ], 'Step 3: Expected output and Explanation of the program'),
+    ], explanation: 'The program demonstrates how Scanner accepts different data types and stores them in variables for later use.'
+}), {
+    title: 'Important Notes and Common Errors', lists: [
+    TDE('A. Difference between `next()` and **`nextLine()`', 'One common beginner mistake is assuming that both methods read an entire sentence.', [{
+        ...codeExample(`String name = sc.next();`),
+        outputExamples: [
+            output(`John Smith`, null, 'Input'),
+            output(`John`, null, 'Output'),
+        ]
+    }, {description: 'However',
+        ...codeExample(`String name = sc.nextLine();`),
+        outputExamples: [
+            output(`John Smith`, null, 'Input'),
+            output(`John Smith`, null, 'Output'),
+        ]
+    }]), TDE('B. The `nextInt()` and `nextLine()` issue', 'When using `nextInt()` followed by `nextLine()`, the newline remaining after the integer input can cause `nextLine()` to return an empty string.', [{
+        codeExamples: [
+            code(`int age = sc.nextInt();\nString name = sc.nextLine();`, null, 'Problematic example'),
+            code(`int age = sc.nextInt();\nsc.nextLine(); // Consume remaining newline\n\nString name = sc.nextLine();`, null, 'Corrected example'),
+        ], explanation: 'The additional `nextLine()` consumes the leftover line ending so that the following `nextLine()` can read the user\'s actual text.'
+    }]), TDE('C. InputMismatchException', 'An exception that occurs when the entered input does not match the expected data type.', [{
+        ...codeExample(`int age = sc.nextInt();`),
+        outputExamples: [
+            output(`John`, null, 'If the user enters'),
+            output(`InputMismatchException`, 'The `nextInt()` method expects an integer, but the user entered text. Therefore, Scanner cannot convert the token into an integer.', 'The program throws', ),
+        ]
+    }, {
+        ...codeExample(`if (sc.hasNextInt()) {\n    int age = sc.nextInt();\n    System.out.println("Age: " + age);\n} else {\n    System.out.println("Invalid input.");\n}`, null, 'You can prevent this by checking the input first'),
+    }])]
+}, links([
+    '[Oracle Java 26 – Scanner Class API](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Scanner.html?utm_source=chatgpt.com) – Class definition, constructors, methods, and examples.',
+    '[Oracle Java 17 – Scanner Class API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html?utm_source=chatgpt.com) – Scanner documentation for Java 17.',
+    '[Oracle Java 22 – Scanner Class API](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/util/Scanner.html?utm_source=chatgpt.com) – Additional Scanner functionality and examples.'
+])]
+/*
 **Research conclusion:**
 
 The Java Scanner class is an important input-handling tool that allows programs to receive information from users and other input sources. Its methods make it possible to read different data types, check input validity, separate tokens, and process complete lines of text.
 Understanding Scanner is essential when learning Java fundamentals, particularly variables, data types, conditional statements, loops, and user interaction.
-
 */

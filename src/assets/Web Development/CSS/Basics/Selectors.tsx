@@ -1,586 +1,234 @@
 import styled from "styled-components";
 import { type Components } from "../../../../components/Documentation"
+import { code, codeExample, codeSyntax, keyTakeways, links, output, outputExample, syntax, table, TD, TDE, TDList, TDSCOE } from "../../../../components/Reusable";
 
-const CSS = styled.div<{ $style?: string }>`${(props) => props.$style || ''}`;
-
-
-export const CSSSelectors: Components[] = [
-  {
-    title: "CSS Basic Selectors",
-    definitions: [
-      "Core Definition: CSS basic selectors are the fundamental patterns used in Cascading Style Sheets to identify and target HTML elements for styling. They enable developers to apply rules to specific elements based on their type, attributes, relationship, or state, forming the foundation of web page presentation.",
-      "Technical Definition: In the CSS specification, a selector is a pattern that matches elements in a document tree. Basic selectors consist of simple selectors (type, universal, attribute, class, ID, pseudo-class) and combinators that combine simple selectors (descendant, child, adjacent sibling, general sibling). The selector grammar is defined in the Selectors Level 3 and 4 W3C recommendations, where a selector’s specificity determines which declarations take precedence in the cascade.",
-      "Beginner-Friendly Explanation: Think of CSS selectors as instructions that tell the browser which parts of a webpage to style. Just like you can point to a specific person in a room by saying 'the person wearing a red hat' (class selector) or 'the tallest person' (ID selector), CSS selectors let you pick out HTML elements so you can change their colors, sizes, positions, and more."
-    ],
-    lists: [
-      {
-        title: "Universal Selector",
-        definitions: [
-          "Core Definition: The universal selector matches any single element in the document, regardless of its type, and is represented by the asterisk (*). It can be used alone or combined with other selectors to apply styles to all elements or as part of a descendant selector to target all elements within a container.",
-          "Technical Definition: As defined in the Selectors Level 3 specification, the universal selector is a simple selector that matches elements of any type. Its specificity is (0,0,0), making it the least specific selector. It can be written as * or *|* (namespace universal), and when combined with a namespace, it selects elements from that namespace only.",
-          "Beginner-Friendly Explanation: The asterisk (*) is like a wildcard that selects every single HTML tag on the page. If you write * { color: blue; }, every text element becomes blue. It’s rarely used alone because it affects everything, but it’s handy for resetting margins or padding on all elements."
-        ],
-        sublists: [
-          {
-            header: "Syntax",
-            syntax: {
-              codeExamples: [
-                {
-                  description: "Basic universal selector – selects all elements.",
-                  code: "* {\n  margin: 0;\n  padding: 0;\n}",
-                  explanations: [
-                    "The asterisk * is the universal selector.",
-                    "The declaration block sets margin and padding to 0 for every element.",
-                    "This is a common CSS reset snippet used to remove default spacing."
-                  ]
-                },
-                {
-                  description: "Namespace-prefixed universal selector (CSS Namespaces Module).",
-                  code: "@namespace svg url(http://www.w3.org/2000/svg);\nsvg|* {\n  fill: currentColor;\n}",
-                  explanations: [
-                    "Declares a namespace prefix svg bound to the SVG namespace URL.",
-                    "svg|* selects all elements in the SVG namespace.",
-                    "Applies fill: currentColor to SVG elements."
-                  ]
-                },
-                {
-                  description: "Universal selector as descendant – selects all elements inside .container.",
-                  code: ".container * {\n  box-sizing: border-box;\n}",
-                  explanations: [
-                    "The descendant combinator (space) combines .container with the universal selector.",
-                    "This targets every element that is a descendant of an element with class 'container'.",
-                    "Useful for scoping style resets to a specific part of the page."
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            header: "Examples",
-            examples: [
-              {
-                description: "Global reset to remove default margins and paddings.",
-                codeExample: {
-                  code: "* {\n  margin: 0;\n  padding: 0;\n}\n\nh1 {\n  color: navy;\n}",
-                  explanations: [
-                    "The universal selector sets margin and padding to zero for all elements.",
-                    "The h1 rule then sets the color to navy, overriding the reset for h1 (no conflict because reset did not set color).",
-                    "This demonstrates a typical reset pattern."
-                  ]
-                },
-                outputExample: {
-                  outputHTML: <CSS $style="* { margin: 0; padding: 0; } h1 { color: navy; }"><h1>Hello World</h1></CSS>,
-                  explanations: [
-                    "Since this is CSS, output is applied to the rendered page.",
-                    "Every element loses its default spacing, causing elements to collapse together unless other styles add spacing."
-                  ]
-                }
-              },
-              {
-                description: "Scoped box-sizing using universal descendant.",
-                codeExample: {
-                  code: ".card * {\n  box-sizing: border-box;\n}\n\n.card {\n  width: 200px;\n  padding: 20px;\n  border: 1px solid #ccc;\n}",
-                  explanations: [
-                    "All elements inside .card get box-sizing: border-box.",
-                    "The .card itself is not selected because it is not a descendant of .card, so its box-sizing remains default content-box.",
-                    "This ensures padding and border are included in the width of child elements, not the parent."
-                  ]
-                },
-                outputExample: {
-                  outputHTML: <CSS $style={".card * {\n  box-sizing: border-box;\n}\n\n.card {\n  width: 200px;\n  padding: 20px;\n  border: 1px solid #ccc;\n}"}>
-                    <div className="card">
-  <h2>Card Title</h2>
-  <p>This is a simple card component. The styling ensures the padding and border are included in the total 300px width.</p>
-  <button>Read More</button>
-</div>
-
-                  </CSS>,
-                  explanations: [
-                    'A .card element of width 200px (content + padding + border = 200px if set on parent, but not inherited). Children inside .card will include their padding/border in their specified width.',
-                    "The parent .card still uses content-box, so its actual rendered width is 300px + 20px padding + 1px border = 342px.",
-                    "Children with width: 100% will be 100% of the parent's content area but their own padding/border are included, preventing overflow."
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            header: "Real-World Cases",
-            definitions: [
-              "To perform a CSS reset, such as removing all default margins and paddings at the start of a stylesheet.",
-              "To set box-sizing: border-box on all elements inside a specific component to simplify layout math.",
-              "To apply a temporary outline to all elements for debugging layout and element boundaries."
-            ]
-          },
-          {
-            header: "Common Errors",
-            examples: [
-              {
-                description: "Accidentally overriding specific styles due to specificity misunderstanding.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "* { color: red; }\n#special { color: blue; }\n/* Expect #special to be blue, but if #special is not applied due to typo? Actually correct. Example of wrong assumption: */\n* { color: red !important; }\n#special { color: blue; } /* Still red because of !important */",
-                    explanation: "Using !important on a low-specificity selector like * causes it to override higher-specificity rules, breaking the cascade."
-                  },
-                  {
-                    description: "Correct",
-                    code: "* { color: red; }\n#special { color: blue; }",
-                    explanation: "Avoid !important. The ID selector has higher specificity and will correctly override the universal selector."
-                  }
-                ]
-              },
-              {
-                description: "Performance degradation when using * repeatedly in complex selectors.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "div * * * { margin: 0; } /* Extremely expensive matching */",
-                    explanation: "Each * requires traversing all descendants, and multiple nested * multiplies the matching cost."
-                  },
-                  {
-                    description: "Correct",
-                    code: ".reset-margins * { margin: 0; }",
-                    explanation: "Limit the universal selector to a specific container to reduce the number of elements the browser must inspect."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            header: "References",
-            references: [
-              "MDN Web Docs - Universal selectors - https://developer.mozilla.org/en-US/docs/Web/CSS/Universal_selectors",
-              "W3C Selectors Level 3 - Universal selector - https://www.w3.org/TR/selectors-3/#universal-selector",
-              "CSS Namespaces Module - https://www.w3.org/TR/css-namespaces-3/"
-            ]
-          }
-        ]
-      },
-      {
-        title: "Type Selector",
-        definitions: [
-          "Core Definition: A type selector matches elements by their node name (tag name), such as h1, p, or div. It is the most straightforward selector in CSS and targets all instances of a specific HTML element in the document.",
-          "Technical Definition: According to the CSS specification, a type selector is a simple selector that represents an instance of the element type in the document tree. It has a specificity of (0,0,1) because it counts as one element name. Type selectors are written as the element name without angle brackets, and are case-insensitive in HTML but case-sensitive in XML.",
-          "Beginner-Friendly Explanation: If you want to style every paragraph on your page the same way, you use the type selector 'p'. It’s like saying 'find all <p> tags and make them blue'. It doesn’t care about class or id, just the tag name."
-        ],
-        sublists: [
-          {
-            header: "Syntax",
-            syntax: {
-              codeExamples: [
-                {
-                  description: "Basic type selector.",
-                  code: "p {\n  line-height: 1.6;\n  color: #333;\n}",
-                  explanations: [
-                    "The selector 'p' targets all <p> elements.",
-                    "Sets line-height and color properties.",
-                    "Applies globally to every paragraph."
-                  ]
-                },
-                {
-                  description: "Multiple type selectors as a list.",
-                  code: "h1, h2, h3 {\n  font-family: 'Segoe UI', sans-serif;\n  margin-bottom: 0.5em;\n}",
-                  explanations: [
-                    "A selector list applies the same declarations to multiple element types.",
-                    "Targets h1, h2, and h3 elements.",
-                    "Common for heading style normalization."
-                  ]
-                },
-                {
-                  description: "Type selector with class qualifier.",
-                  code: "p.intro {\n  font-size: 1.2em;\n}",
-                  explanations: [
-                    "Combines type selector 'p' with class selector '.intro'.",
-                    "Targets only <p> elements that have class='intro'.",
-                    "Specificity is (0,1,1) – one class and one type."
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            header: "Examples",
-            examples: [
-              {
-                description: "Styling all list items in an unordered list.",
-                codeExample: {
-                  code: "li {\n  list-style-type: square;\n  padding-left: 5px;\n}",
-                  explanations: [
-                    "Targets every <li> element.",
-                    "Changes bullet style to square and adds left padding.",
-                    "Affects all lists unless overridden by more specific selectors."
-                  ]
-                },
-                outputExample: {
-                  outputCode: "All list items display with square bullets and 5px left padding.",
-                  explanations: [
-                    "The bullet style changes from default disc to square.",
-                    "Padding shifts the content slightly away from the bullet."
-                  ]
-                }
-              },
-              {
-                description: "Type selector with attribute presence.",
-                codeExample: {
-                  code: "a {\n  color: blue;\n  text-decoration: underline;\n}\na[target='_blank'] {\n  text-decoration: none;\n  color: green;\n}",
-                  explanations: [
-                    "First rule styles all <a> elements with blue underline.",
-                    "Second rule uses attribute selector to target only links with target='_blank' and overrides color/text-decoration.",
-                    "Demonstrates combining type with attribute selector."
-                  ]
-                },
-                outputExample: {
-                  outputCode: "Normal links are blue underlined; links that open in new tab are green without underline.",
-                  explanations: [
-                    "The attribute selector has higher specificity (0,1,1) vs type (0,0,1), so it wins.",
-                    "Allows differentiation of external links."
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            header: "Real-World Cases",
-            definitions: [
-              "To set default font sizes and line heights for all heading levels in a typography system.",
-              "To remove default list styles from all ul and ol elements as part of a reset.",
-              "To apply consistent margins to all block-level elements like p, div, and section."
-            ]
-          },
-          {
-            header: "Common Errors",
-            examples: [
-              {
-                description: "Forgetting that HTML is case-insensitive but assuming case sensitivity.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "P { color: red; } /* Works in HTML but not in XML */",
-                    explanation: "In HTML, P matches <p>, but in XML documents, it would not, leading to no styling if the document is XML."
-                  },
-                  {
-                    description: "Correct",
-                    code: "p { color: red; }",
-                    explanation: "Always use lowercase for HTML element names to ensure compatibility with both HTML and XML."
-                  }
-                ]
-              },
-              {
-                description: "Styling too broadly with a common type like div, affecting unintended elements.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "div { border: 1px solid black; }\n/* Now every div on the page has a border, even those used for layout containers without semantic need */",
-                    explanation: "Overly broad styling can cause visual clutter and require many overrides later."
-                  },
-                  {
-                    description: "Correct",
-                    code: ".content-box { border: 1px solid black; }\n/* Apply class to specific divs that need a border */",
-                    explanation: "Using a class instead of type selector limits the style to intended elements and improves maintainability."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            header: "References",
-            references: [
-              "MDN Web Docs - Type selectors - https://developer.mozilla.org/en-US/docs/Web/CSS/Type_selectors",
-              "W3C Selectors Level 3 - Type selector - https://www.w3.org/TR/selectors-3/#type-selectors",
-              "CSS Syntax Module Level 3 - https://www.w3.org/TR/css-syntax-3/"
-            ]
-          }
-        ]
-      },
-      {
-        title: "Class Selector",
-        definitions: [
-          "Core Definition: A class selector matches elements that have a specific class attribute value. Classes are reusable identifiers that allow developers to apply the same styles to multiple elements regardless of type, and multiple classes can be assigned to one element.",
-          "Technical Definition: In CSS, a class selector is a simple selector that matches elements based on the contents of their class attribute. It is written with a period (.) followed by the class name. The class attribute can contain multiple space-separated class names; the selector matches if any of them equal the selector's class name. Specificity is (0,1,0), giving it higher weight than type selectors.",
-          "Beginner-Friendly Explanation: A class is like a label you put on an element to say 'this is a special button' or 'this is an important note'. In CSS, you write a dot followed by the label name (like .important) and then style it. You can reuse the same label on many elements and even give an element multiple labels."
-        ],
-        sublists: [
-          {
-            header: "Syntax",
-            syntax: {
-              codeExamples: [
-                {
-                  description: "Basic class selector.",
-                  code: ".highlight {\n  background-color: yellow;\n  font-weight: bold;\n}",
-                  explanations: [
-                    "The selector .highlight targets all elements with class='highlight'.",
-                    "Sets background color and font weight.",
-                    "Elements without the class are unaffected."
-                  ]
-                },
-                {
-                  description: "Multiple classes on one element.",
-                  code: ".button {\n  padding: 10px;\n  border-radius: 4px;\n}\n.primary {\n  background-color: blue;\n  color: white;\n}",
-                  explanations: [
-                    "Two separate class rules.",
-                    "An element with class='button primary' will receive both sets of styles.",
-                    "The cascade merges declarations; later rules with same specificity override earlier ones for conflicting properties."
-                  ]
-                },
-                {
-                  description: "Chained class selectors for higher specificity.",
-                  code: ".error.message {\n  border: 2px solid red;\n}",
-                  explanations: [
-                    "Only elements that have both class='error' and class='message' (e.g., class='error message') are matched.",
-                    "Specificity is (0,2,0).",
-                    "No whitespace between class selectors."
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            header: "Examples",
-            examples: [
-              {
-                description: "Styling a reusable button component.",
-                codeExample: {
-                  code: ".btn {\n  display: inline-block;\n  padding: 8px 16px;\n  font-size: 14px;\n  cursor: pointer;\n}\n.btn-primary {\n  background-color: #007bff;\n  color: white;\n}\n.btn-disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}",
-                  explanations: [
-                    "Base .btn class provides layout and typography for all buttons.",
-                    "Modifier classes .btn-primary and .btn-disabled change appearance.",
-                    "An element can have class='btn btn-primary' or class='btn btn-disabled'.",
-                    "Specificity for .btn-primary is (0,1,0) same as .btn; if both set background, the later rule in stylesheet wins if equal specificity."
-                  ]
-                },
-                outputExample: {
-                  outputCode: "A button with class 'btn btn-primary' appears blue with white text; a button with 'btn btn-disabled' appears semi-transparent with not-allowed cursor.",
-                  explanations: [
-                    "Combining classes allows modular styling.",
-                    "The base .btn sets common properties, while modifiers add or override specific properties."
-                  ]
-                }
-              },
-              {
-                description: "Chained classes to target specific state.",
-                codeExample: {
-                  code: ".card {\n  border: 1px solid #ddd;\n  padding: 15px;\n}\n.card.featured {\n  border-color: gold;\n  box-shadow: 0 0 5px gold;\n}",
-                  explanations: [
-                    "All .card elements get basic border and padding.",
-                    "Only .card elements that also have class 'featured' get gold border and shadow.",
-                    "The chained selector .card.featured has specificity (0,2,0) and overrides border-color."
-                  ]
-                },
-                outputExample: {
-                  outputCode: "A div with class='card featured' has a gold glowing border and shadow, while a div with only class='card' has a gray border.",
-                  explanations: [
-                    "The more specific selector wins for border-color.",
-                    "This pattern is used for highlighting special cards."
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            header: "Real-World Cases",
-            definitions: [
-              "To style buttons of different variants (primary, secondary, danger) using base and modifier classes.",
-              "To mark form validation states with classes like .error and .success on input fields.",
-              "To create layout utilities like .container, .row, .col in grid frameworks."
-            ]
-          },
-          {
-            header: "Common Errors",
-            examples: [
-              {
-                description: "Using a digit as the first character of a class name, which is invalid CSS.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: ".2col { width: 50%; } /* Invalid selector */",
-                    explanation: "CSS identifiers cannot start with a digit unless escaped. The browser ignores the rule."
-                  },
-                  {
-                    description: "Correct",
-                    code: ".col-2 { width: 50%; }",
-                    explanation: "Use a letter, underscore, or hyphen as the first character."
-                  }
-                ]
-              },
-              {
-                description: "Spelling or case mismatch between HTML and CSS class names.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "/* HTML: <div class='Button'> */\n.button { color: red; } /* No match because case-sensitive */",
-                    explanation: "Class 'Button' does not equal 'button'."
-                  },
-                  {
-                    description: "Correct",
-                    code: "/* HTML: <div class='Button'> */\n.Button { color: red; }",
-                    explanation: "Ensure exact case match, or adopt lowercase convention for both."
-                  }
-                ]
-              },
-              {
-                description: "Assuming multiple class selectors separated by spaces are chained (they are descendants).",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: ".card .featured { border-color: gold; } /* Descendant selector, not chained */",
-                    explanation: "This selects .featured elements that are descendants of .card, not elements that have both classes."
-                  },
-                  {
-                    description: "Correct",
-                    code: ".card.featured { border-color: gold; }",
-                    explanation: "Remove the space to chain classes on the same element."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            header: "References",
-            references: [
-              "MDN Web Docs - Class selectors - https://developer.mozilla.org/en-US/docs/Web/CSS/Class_selectors",
-              "W3C Selectors Level 3 - Class selectors - https://www.w3.org/TR/selectors-3/#class-html",
-              "CSS Syntax Module Level 3 - Identifiers - https://www.w3.org/TR/css-syntax-3/#identifier"
-            ]
-          }
-        ]
-      },
-      {
-        title: "ID Selector",
-        definitions: [
-          "Core Definition: An ID selector matches a single, unique element based on its id attribute value. The ID must be unique within the document, and the selector is prefixed with a hash (#). It is the most specific basic selector and should be used sparingly for unique components or anchors.",
-          "Technical Definition: Per CSS specification, an ID selector is a simple selector that matches an element with a specific id attribute. It is written as # followed by the ID value. Specificity is (1,0,0), which is significantly higher than class and type selectors. ID values are case-sensitive and must be unique within a document for valid HTML.",
-          "Beginner-Friendly Explanation: An ID is like a name tag that only one person in a room can have. In CSS, you write # followed by that name (like #header) to style exactly that one element. You shouldn't give two elements the same ID, because then it's confusing and HTML says it's invalid."
-        ],
-        sublists: [
-          {
-            header: "Syntax",
-            syntax: {
-              codeExamples: [
-                {
-                  description: "Basic ID selector.",
-                  code: "#main-header {\n  background-color: #333;\n  color: white;\n  padding: 10px;\n}",
-                  explanations: [
-                    "Targets the element with id='main-header'.",
-                    "Applies dark background and white text.",
-                    "Only one such element should exist."
-                  ]
-                },
-                {
-                  description: "ID with descendant selector.",
-                  code: "#sidebar a {\n  text-decoration: none;\n  color: #0066cc;\n}",
-                  explanations: [
-                    "Targets all <a> elements that are descendants of the element with id='sidebar'.",
-                    "The ID part contributes specificity (1,0,0), while the type part adds (0,0,1) for total (1,0,1).",
-                    "Allows styling within a unique container."
-                  ]
-                },
-                {
-                  description: "ID combined with class for additional specificity.",
-                  code: "#submit.button {\n  background-color: green;\n}",
-                  explanations: [
-                    "Matches an element that has both id='submit' and class='button'.",
-                    "Specificity is (1,1,0).",
-                    "Not commonly used, but shows chaining."
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            header: "Examples",
-            examples: [
-              {
-                description: "Styling a unique page header.",
-                codeExample: {
-                  code: "#page-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  border-bottom: 2px solid #ccc;\n}\n#page-header .logo {\n  font-size: 24px;\n  font-weight: bold;\n}",
-                  explanations: [
-                    "Styles the element with id='page-header' as a flex container.",
-                    "Nested selector targets .logo elements within that header.",
-                    "Demonstrates scoped styling using an ID as root."
-                  ]
-                },
-                outputExample: {
-                  outputCode: "A header bar with content spread horizontally, logo text large and bold, and a bottom border.",
-                  explanations: [
-                    "Flexbox layout applies only to the header element.",
-                    "Logo style is scoped to prevent affecting other .logo elements elsewhere."
-                  ]
-                }
-              },
-              {
-                description: "Overriding with ID specificity.",
-                codeExample: {
-                  code: ".warning {\n  color: orange;\n}\n#critical-warning {\n  color: red;\n  font-weight: bold;\n}",
-                  explanations: [
-                    "All elements with class 'warning' get orange text.",
-                    "The element with id='critical-warning' also has class 'warning' but gets red bold text due to higher ID specificity.",
-                    "This demonstrates how IDs win over classes."
-                  ]
-                },
-                outputExample: {
-                  outputCode: "A div with class='warning' and id='critical-warning' appears red and bold, not orange.",
-                  explanations: [
-                    "Specificity of #critical-warning is (1,0,0) vs .warning (0,1,0).",
-                    "Even if the class rule comes later, ID rule overrides."
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            header: "Real-World Cases",
-            definitions: [
-              "To style the main navigation bar that appears once per page, e.g., #navbar.",
-              "To target a specific modal dialog like #login-modal for unique overlays.",
-              "To define anchor points: <h2 id='section1'> and then link with href='#section1'."
-            ]
-          },
-          {
-            header: "Common Errors",
-            examples: [
-              {
-                description: "Using the same ID on multiple elements, causing CSS to apply to all but JavaScript to break.",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "<!-- HTML -->\n<div id='main'>First</div>\n<div id='main'>Second</div>\n/* CSS */\n#main { color: red; } /* Both divs get red, but document invalid */",
-                    explanation: "IDs must be unique. Browsers may still apply CSS to all, but behavior is undefined and can cause issues with JavaScript and anchors."
-                  },
-                  {
-                    description: "Correct",
-                    code: "<!-- HTML -->\n<div class='main'>First</div>\n<div class='main'>Second</div>\n/* CSS */\n.main { color: red; }",
-                    explanation: "Use classes for multiple elements; reserve IDs for truly unique elements."
-                  }
-                ]
-              },
-              {
-                description: "Using an ID selector for a component that appears multiple times (e.g., in a loop).",
-                codeExamples: [
-                  {
-                    description: "Incorrect",
-                    code: "/* In a PHP loop generating cards */\n<div id='card'>...</div>\n<!-- repeated -->\n#card { border: 1px solid #000; } /* Only first may be styled; invalid HTML */",
-                    explanation: "Cannot reuse ID. Should use a class like .card."
-                  },
-                  {
-                    description: "Correct",
-                    code: "/* In loop */\n<div class='card'>...</div>\n.card { border: 1px solid #000; }",
-                    explanation: "Class selector applies to all generated cards."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            header: "References",
-            references: [
-              "MDN Web Docs - ID selectors - https://developer.mozilla.org/en-US/docs/Web/CSS/ID_selectors",
-              "W3C Selectors Level 3 - ID selectors - https://www.w3.org/TR/selectors-3/#id-selectors",
-              "HTML Living Standard - The id attribute - https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute"
-            ]
-          }
-        ]
-      },
-    ]
-  }
+const generalSyntaxes = [
+    '**`{ }`** - Contains the CSS declarations.',
+    '**`property`** - Specifies the style characteristic.',
+    '**`value`** - Specifies the desired style.'
 ]
+
+const Universal = `* {\n    color: blue;\n}`
+const Element   = `p {\n\tcolor: green;\n}`
+const Classes   = `.highlight {\n\tcolor: red;\n\tfont-weight: bold;\n}`
+const ID        = `#main-title {\n\tcolor: blue;\n\ttext-align: center;\n}\n#special {\n\tcolor: red;\n\tfont-weight: bold;\n}`
+const Grouping  = `h1, h2, p {\n\tcolor: purple;\n}`
+const Compound  = `p.highlight {\n    color: red;\n}`
+const Example   = `p {\n\tcolor: green;\n}\n\n.heading {\n\tcolor: blue;\n}\n\n#title {\n\tcolor: red;\n}`
+const FullExample = `/* Universal Selector */\n* {\n    font-family: Arial, sans-serif;\n}\n
+/* Element Selector */\np {\n    font-size: 18px;\n}\n
+/* Class Selector */\n.highlight {\n    color: blue;\n    font-weight: bold;\n}\n
+/* ID Selector */\n#title {\n    color: red;\n    text-align: center;\n}`
+
+const S1 = styled.div`${Universal}`
+const S2 = styled.div`${Element}`
+const S3 = styled.div`${Classes}`
+const S4 = styled.div`${ID}`
+const S5 = styled.div`${Grouping}`
+const S6 = styled.div`${Compound}`
+const S7 = styled.div`${Example}`
+const S8 = styled.div`${FullExample}`
+
+// const CSS = styled.div<{ $style?: string }>`${(props) => props.$style || ''}`;
+
+export const CSSSelectors: Components[] = [TDE('What are CSS Selectors?', [
+    '**CSS Selectors** are patterns used to identify and target specific HTML elements in a web page so that CSS styles can be applied to them.',
+    'CSS stands for **Cascading Style Sheets**. It controls the appearance and layout of HTML elements, including their colors, fonts, sizes, spacing, borders, and positioning.',
+    'Selectors tell the browser *which HTML elements should receive particular styles*.',
+    'According to MDN, CSS basic selectors include the universal, type, class, ID, and attribute selectors.'], {
+        ...codeExample(`p {\n\tcolor: blue;\n}`, [
+            '`p` is the CSS selector.',
+            '`color` is the CSS property.',
+            '`blue` is the property value.',
+            'The browser applies the specified style to all matching paragraph elements.'
+        ]), ...outputExample(``, 'All paragraph texts (`<p>`) on the page appear blue.')
+    }
+), {
+    ...TDE('Basic CSS Syntax and Components', '', {
+        ...syntax(`selector {\n\tproperty: value;\n}`, [
+            '**Selector** - Identifies the HTML element to style.',
+            '**`{`** - Marks the beginning of the CSS declaration block.',
+            '**Property** - Specifies which style characteristic to change.',
+            '**`:`** - Separates the property from its value.',
+            '**Value** - Specifies the desired style.',
+            '**`;`** - Terminates a CSS declaration.',
+            '**`}`** - Marks the end of the declaration block.'
+        ])
+    }), lists: [{example: {
+        codeExamples: [
+            code(`<h1>Hello World!</h1>`, '', 'HTML'),
+            code(`h1 {\n\tcolor: red;\n\tfont-size: 30px;\n}`, '', 'CSS')
+        ], ...outputExample(<h1 style={{color: 'red', fontSize: '30px'}}>Hello World!</h1>, [
+            '`h1` selects all heading-one elements.',
+            '`color: red;` changes their text color to red.',
+            '`font-size: 30px;` sets their text size to 30 pixels.',
+            'Each declaration ends with a semicolon.'
+        ])
+    }}]
+}, TDList('Types of CSS Basic Selectors', <>There are five fundamental CSS selector types:<ol>
+        <li>Universal Selector (`*`)</li>
+        <li>Element or Type Selector (`elementname`)</li>
+        <li>Class Selector (`.classname`)</li>
+        <li>ID Selector (`#idname`)</li>
+    </ol></>, [
+    TDSCOE('A. Universal Selector (`*`)', 'The Universal Selector selects all HTML elements on a webpage, regardless of their element names, classes, or IDs.', 
+        codeSyntax(`* {\n\tproperty: value;\n}`, ['**`*`** - Asterisk symbol representing all elements.', ...generalSyntaxes]), [
+        code(`<h1>Welcome</h1>\n<p>This is a paragraph.</p>\n<button>Click Me</button>`, '', 'HTML'),
+        code(Universal, '', 'CSS')
+    ], output(<S1><h1>Welcome</h1><p>This is a paragraph.</p><button>Click Me</button></S1>), [
+        'The `*` selector targets every element in the HTML document. Therefore, the heading, paragraph, and button text all become blue.',
+        '**Common use:** Applying general styles or CSS resets to all elements.'
+    ]), {...TDSCOE('B. Element or Type Selector', [
+        'An Element Selector, also called a Type Selector or Tag Selector, selects HTML elements based on their tag names.',
+        'It applies the same CSS styles to all elements with the specified HTML tag.'
+    ], codeSyntax(`elementname {\n\tproperty: value;\n}`, ['**`elementname`** - The HTML tag name to target.', ...generalSyntaxes]), [
+        code(`<h1>My Website</h1>\n\n<p>First paragraph.</p>\n<p>Second paragraph.</p>\n<p>Third paragraph.</p>`, '', 'HTML'),
+        code(Element, '', 'CSS')
+    ], output(<S2><h1>My Website</h1><p className="text-[green]">First paragraph.</p><p className="text-[green]">Second paragraph.</p><p className="text-[green]">Third paragraph.</p></S2>), [
+        '`p` selects all paragraph elements.',
+        '`color: green;` changes the text color to green.',
+        'The heading remains unaffected because it is an `<h1>` element, not a `<p>` element.'
+    ]), ...table(
+        ['Selector', 'Target HTML element'],
+        [['`h1`', 'All first-level headings'], ['`h2`', 'All second-level headings'], ['`p`', 'All paragraphs'], ['`div`', 'All division elements'],
+        ['`span`', 'All span elements'], ['`a`', 'All hyperlinks'], ['`img`', 'All images'], ['`button`', 'All buttons']], '', 'Common examples of Element Selectors:'
+    )}, TDE('C. Class Selector (`.`)', [
+        'A Class Selector selects HTML elements based on the value of their `class` attribute.',
+        'It is commonly used when multiple HTML elements need to share the same styling.',
+        'A class selector begins with a period (`.`) followed by the class name.'
+    ], [{
+        ...syntax(`.classname {\n\tproperty: value;\n}`, ['**`.`** - Period symbol indicating a class selector.', ...generalSyntaxes]), 
+        codeExamples: [
+            code(`<h1 class="highlight">Welcome</h1>\n\n<p class="highlight">This paragraph is highlighted.</p>\n<p>This paragraph is normal.</p>`, '', 'HTML'),
+            code(Classes, '', 'CSS')
+        ], ...outputExample(<S3><h1 className="highlight">Welcome</h1><p className="highlight">This paragraph is highlighted.</p><p>This paragraph is normal.</p></S3>, [
+        '`.highlight` selects all elements with `class="highlight"`.',
+        '`color: red;` changes their text color to red.',
+        '`font-weight: bold;` makes their text bold.',
+        'The third paragraph is unaffected because it does not have the `highlight` class.'
+    ]), explanation: <>Important notes:<ul><li>Multiple elements can share the same class.</li><li>An HTML element can have multiple classes.</li><li>Class names are case-sensitive in CSS.</li></ul></>
+    }, {
+        description: 'Example of multiple classes', codeExamples: [
+            code(`<p class="highlight important">\n    Important announcement!\n</p>`, '', 'HTML'),
+            code(`.highlight {\n\tcolor: red;\n}\n.important {\n\tfont-weight: bold;\n}`, '', 'CSS')
+        ]
+    }]), TDSCOE('D. ID Selector (**`#`**)', [
+        'An ID Selector selects an HTML element based on the value of its `id` attribute.',
+        'It begins with a hash symbol (`#`) followed by the ID name.',
+        'An ID is intended to uniquely identify one element within an HTML document.'
+    ], codeSyntax(`#idname {\n    property: value;\n}`, ['**`#`** - Hash symbol indicating an ID selector.', ...generalSyntaxes]), [
+        code(`<h1 id="main-title">My Website</h1>\n\n<p>Welcome to my website.</p>\n<p id="special">This is a special paragraph.</p>`, '', 'HTML'),
+        code(ID, '', 'CSS')
+    ], output(<S4><h1 id="main-title">My Website</h1><p>Welcome to my website.</p><p id="special">This is a special paragraph.</p></S4>, [
+        '`#main-title` selects the heading with `id="main-title"`.',
+        '`color: blue;` makes the heading blue.',
+        '`text-align: center;` centers the heading.',
+        '`#special` selects the paragraph with `id="special"`.',
+        '`color: red;` makes the paragraph red.',
+        '`font-weight: bold;` makes its text bold.'
+    ]), <>Important notes:<ul>
+        <li>An ID should be unique within an HTML document.</li>
+        <li>An element can have only one `id` attribute value.</li>
+        <li>ID selectors have higher specificity than class and type selectors.</li>
+    </ul></>)
+]), TDList('CSS Selector Combinations', 'Basic selectors can also be combined to make more specific selections.', [
+    TDSCOE('A. Grouping Selector (**`,`**)', 'A Grouping Selector allows multiple selectors to share the same CSS declarations.', 
+    codeSyntax(`selector1, selector2, selector3 {\n    property: value;\n}`), [
+        code(`<h1>Welcome</h1>\n<h2>About Us</h2>\n<p>Learn more about us.</p>`, '', 'HTML'),
+        code(Grouping, '', 'CSS')
+    ], output(<S5><h1>Welcome</h1><h2>About Us</h2><p>Learn more about us.</p></S5>), 
+        'All three selectors share the same declaration. Therefore, the heading, subheading, and paragraph all become purple.'
+    ), TDSCOE('B. Compound Selector', 'A Compound Selector combines multiple simple selectors without spaces to target an element that matches all the specified conditions.', 
+    codeSyntax(`element.classname {\n    property: value;\n}`), [
+        code(`<p class="highlight">Highlighted paragraph.</p>\n\n<h1 class="highlight">Highlighted heading.</h1>`, '', 'HTML'),
+        code(Compound, '', 'CSS')
+    ], output(<S6><p className="highlight">Highlighted paragraph.</p><h1 className="highlight">Highlighted heading.</h1></S6>), [
+        '`p.highlight` selects only paragraph elements that have the `highlight` class.',
+        'The heading is not selected because it is not a paragraph.'
+    ])
+]), {
+    ...TD('CSS Basic Selectors Quick Reference Table', 'This table summarizes the most important selectors and their purposes.'), ...table(
+    ['Selector', 'Name', 'Purpose'],
+    [['`*`', 'Universal', 'Selects all elements.'],
+    ['`p`', 'Element / Type', 'Selects all paragraph elements.'],
+    ['`.name`', 'Class', 'Selects elements with a specified class.'],
+    ['`#name`', 'ID', 'Selects an element with a specified ID.'],
+    ['`h1, p`', 'Grouping', 'Selects both headings and paragraphs.'],
+    ['`p.highlight`', 'Compound', 'Selects paragraphs with the specified class.']])
+}, {
+    title: 'Differences Between the Five Basic CSS Selectors', ...table(
+    ['Selector', 'Symbol', 'HTML attribute or target', 'Main purpose'],
+    [['Universal', '`*`', 'All elements', 'Apply styles globally.'],
+    ['Element', 'No special symbol', 'HTML tag name', 'Style elements of a particular type.'],
+    ['Class', '`.`', '`class`', 'Style one or multiple elements sharing a class.'],
+    ['ID', '`#`', '`id`', 'Style an element with a specific ID.']]), lists: [{
+        ...TD('Class Selector vs. ID Selector', 'These two selectors are frequently confused.'), ...table(
+        ['Class Selector', 'ID Selector'],
+        [['Uses a period (`.`).', 'Uses a hash (`#`).'],
+        ['Uses the `class` attribute.', 'Uses the `id` attribute.'],
+        ['Can be applied to multiple elements.', 'Should uniquely identify one element per document.'],
+        ['An element can have multiple classes.', 'An element has one ID value.'],
+        ['Has lower specificity than an ID selector.', 'Has higher specificity than a class selector.']])
+    }, {
+        example: {
+            codeExamples: [
+                code(`<p class="message">First message</p>\n<p class="message">Second message</p>\n<p id="notice">Important notice</p>`, '', 'HTML'),
+                code(`.message {\n    color: blue;\n}\n\n#notice {\n    color: red;\n}`, '', 'CSS'),
+            ], ...outputExample(<><p className="message" style={{color: 'blue'}}>First message</p><p className="message" style={{color: 'blue'}}>Second message</p><p id="notice" style={{color: 'red'}}>Important notice</p></>)
+        }
+}]}, {
+    ...TD('CSS Selector Specificity', 'Specificity is the system browsers use to determine which CSS declaration takes priority when multiple CSS rules target the same element and property.'), ...table(
+    ['Selector Type', 'Specificity Level', 'Examples'],
+    [['Inline styles', 'Highest', '`style="color: red;"`'],
+    ['ID selectors', 'High', '`#heading`'],
+    ['Class, attribute, pseudo-class selectors', 'Medium', '`.title`, `[type="text"]`, `:hover`'],
+    ['Element and pseudo-element selectors', 'Low', '`p`, `h1`, `::before`'],
+    ['Universal selector', 'Zero specificity', '`*`']]), lists: [{example: {
+        codeExamples: [
+            code(`<p id="title" class="heading">\n    Hello World!\n</p>`, '', 'HTML'),
+            code(`p {\n\tcolor: green;\n}\n\n.heading {\n\tcolor: blue;\n}\n\n#title {\n\tcolor: red;\n}`, '', 'CSS')
+        ], ...outputExample(<S7><p id="title" className="heading">Hello World!</p></S7>, [
+            'All three CSS selectors target the same paragraph and specify different text colors.',
+            'The ID selector has higher specificity than the class and element selectors, so red is applied.',
+            'Note: Specificity is not the only factor in the CSS cascade. Origin, importance, cascade layers, scope, and source order can also affect which declaration wins.'
+        ])
+    }}]
+}, {
+    ...TDE('Complete HTML and CSS Example', 'The following example combines the five basic selectors in one webpage.', {
+        codeExamples: [
+            code(`<h1 id="title">CSS Basic Selectors</h1>\n
+<p class="highlight">This is a highlighted paragraph.</p>\n
+<p>This is a normal paragraph.</p>`, '', 'HTML'),
+            code(FullExample, '', 'CSS')
+        ], ...outputExample(<S8><h1 id="title">CSS Basic Selectors</h1><p className="highlight">This is a highlighted paragraph.</p><p>This is a normal paragraph.</p></S8>, [
+            '**`*`** - All elements use Arial font.',
+            '**`p`** - All paragraphs have an 18px font size.',
+            '**`.highlight`** - The highlighted paragraph becomes blue and bold.',
+            '**`#title`** - The main heading becomes red and centered.'
+        ]), explanation: 'The example demonstrates how different CSS selectors can target different HTML elements within one webpage.'
+    })
+}, keyTakeways([
+    'CSS selectors identify which HTML elements receive styling.',
+    'The Universal Selector (`*`) targets all elements.',
+    'The Element Selector targets HTML tags such as `p`, `h1`, and `div`.',
+    'The Class Selector (`.`) targets elements sharing a class name.',
+    'The ID Selector (`#`) targets an element with a particular ID.',
+    'The Attribute Selector (`[]`) targets elements based on their attributes.',
+    'Grouping selectors allow multiple elements to share CSS declarations.',
+    'Compound selectors combine conditions to target specific elements.',
+    'Combinators select elements based on their relationships with other elements.',
+    'Specificity helps determine which CSS rule takes priority.'
+]), links([
+    'MDN – Basic CSS Selectors - [Read MDN Basic CSS Selectors](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors?utm_source=chatgpt.com)',
+    'MDN – CSS Selectors Reference - [Read CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference?utm_source=chatgpt.com)',
+    'MDN – Selectors and Combinators - [Read Selectors and Combinators](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators?utm_source=chatgpt.com)',
+    'MDN – CSS Selector Structure - [Read CSS Selector Structure](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selector_structure?utm_source=chatgpt.com)'
+])]
+/*
+Beginner-friendly explanations of universal, type, class, and ID selectors, with examples.
+A broader reference covering basic selectors, attribute selectors, grouping, and other selector types.
+Detailed explanations of selector relationships, combinators, and pseudo-classes.
+Explains simple, compound, complex, and relative selectors.
+
+**Suggested next study topic:** CSS Advanced Selectors Cheat Sheet, covering pseudo-class selectors (`:hover`, `:focus`, `:first-child`), pseudo-element selectors (`::before`, `::after`), and advanced attribute selectors. These build on the basic selectors discussed above.
+*/

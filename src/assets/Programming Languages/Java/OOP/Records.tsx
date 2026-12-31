@@ -1,985 +1,345 @@
 import { type Components } from "../../../../components/Documentation"
+import { code, codeExample, codeSyntax, java, keyTakeways, links, output, outputExample, syntax, table, TD, TDE, TDList, TDSCOE } from "../../../../components/Reusable"
 
-export const JavaRecords: Components[] = [
-    {
-        title: "Java Records",
-        definitions: [
-            "A special kind of class in Java designed to model immutable data as transparent carriers of a fixed set of values, declared with the `record` keyword.",
-            "A record class (JLS §8.10) is a shallowly immutable, transparent carrier for a fixed set of values called record components; it automatically provides a canonical constructor, accessor methods, `equals`, `hashCode`, and `toString` implementations derived from its components.",
-            "A concise way to create data-holding classes without writing repetitive boilerplate code. You just list what data the class should hold, and Java automatically creates the constructor, getters, and other useful methods for you."
-        ],
-        lists: [
-            {
-                title: "Record Declaration",
-                definitions: [
-                    "The syntactic form using the `record` keyword followed by a name and a header listing the record components in parentheses.",
-                    "A record declaration (JLS §8.10) introduces a record class with a record header that declares the record components; the body may optionally contain additional members.",
-                    "The one-line (or few-line) way to tell Java what data your class should hold: `record Name(Type1 comp1, Type2 comp2) { }`."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "General syntax of a record declaration",
-                                    code: `[accessModifier] record RecordName(ComponentType1 name1, ComponentType2 name2, ...) {
-    // optional body: additional constructors, methods, static members
-}`,
-                                    explanations: [
-                                        "`record` is the keyword that declares a record class.",
-                                        "`RecordName` is the identifier for the record type.",
-                                        "The record header in parentheses lists the record components: each has a type and a name.",
-                                        "The body is optional; if empty, only the implicitly generated members exist.",
-                                        "The record class is implicitly final and extends `java.lang.Record` [citation:1]."
-                                    ]
-                                },
-                                {
-                                    description: "Minimal record declaration",
-                                    code: `public record Point(int x, int y) { }`,
-                                    explanations: [
-                                        "Declares a record named `Point` with two `int` components: `x` and `y`.",
-                                        "The empty body means all members are implicitly generated.",
-                                        "This single line replaces a class with two private final fields, a constructor, accessors, and equals/hashCode/toString."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Basic record declaration and usage",
-                                codeExamples: [
-                                    {
-                                        description: "Complete program demonstrating a simple record",
-                                        code: `public class RecordDemo {
-    // Record declaration: one line for the entire data class
-    public record Point(int x, int y) { }
-    
-    public static void main(String[] args) {
-        // Create instances using the canonical constructor
-        Point p1 = new Point(3, 4);
-        Point p2 = new Point(3, 4);
-        Point p3 = new Point(5, 6);
-        
-        // Access components using accessor methods
-        System.out.println("p1.x = " + p1.x());
-        System.out.println("p1.y = " + p1.y());
-        
-        // toString() is automatically generated
-        System.out.println("p1 = " + p1);
-        
-        // equals() is automatically generated: compares components
-        System.out.println("p1.equals(p2) = " + p1.equals(p2));
-        System.out.println("p1.equals(p3) = " + p1.equals(p3));
-        
-        // hashCode() is automatically generated
-        System.out.println("p1.hashCode() == p2.hashCode() = " + (p1.hashCode() == p2.hashCode()));
+export const JavaRecords: Components[] = [TDE('What are Java Records?', [
+    'A **Java Record** is a special type of class introduced in **Java 14 as a preview feature** and officially released in **Java 16**. It provides a concise way to declare classes that primarily store data.',
+    <>Records automatically generate commonly needed methods, such as:<ul><li>Constructor</li><li>Accessor methods</li><li>`equals()`</li><li>`hashCode()`</li><li>`toString()`</li></ul></>,
+    'Instead of manually writing these methods, developers can declare a record with its components, and Java generates the corresponding implementations.',
+    '**Purpose:** Java Records reduce boilerplate code, improve readability, and provide a convenient way to represent immutable data.'], {
+        description: 'Example of a regular class versus a record', 
+        codeExamples: [
+            code(`public class Student {\n\tprivate final String name;\n\tprivate final int age;\n
+\tpublic Student(String name, int age) {\n\t\tthis.name = name;\n\t\tthis.age = age;\n\t}\n
+\tpublic String getName() {\n\t\treturn name;\n\t}\n
+\tpublic int getAge() {\n\t\treturn age;\n\t}\n}`, '', 'Using a regular Java class'),
+            code(`public record Student(String name, int age) { }`, '', 'Using a Java Record')
+        ], explanation: 'Both examples represent a student with a name and age. However, the record requires significantly less code because Java automatically generates the constructor, accessors, and standard object methods.'
     }
-}`,
-                                        explanations: [
-                                            "Line 3: `public record Point(int x, int y) { }` declares a record with two components.",
-                                            "Line 7: `new Point(3, 4)` invokes the implicitly declared canonical constructor.",
-                                            "Line 8: A second Point with identical components is created.",
-                                            "Line 9: A third Point with different components is created.",
-                                            "Lines 12-13: `p1.x()` and `p1.y()` call the automatically generated accessor methods.",
-                                            "Line 16: `p1` is printed using the automatically generated `toString()`.",
-                                            "Line 19: `equals` compares components: true because both have x=3, y=4.",
-                                            "Line 20: `equals` returns false because components differ.",
-                                            "Line 23: Equal records produce equal hash codes."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `p1.x = 3
-p1.y = 4
-p1 = Point[x=3, y=4]
-p1.equals(p2) = true
-p1.equals(p3) = false
-p1.hashCode() == p2.hashCode() = true`,
-                                    explanations: [
-                                        "Accessors return the component values 3 and 4.",
-                                        "toString() produces the format `Point[x=3, y=4]` including class name and component values.",
-                                        "p1 and p2 have identical components, so equals returns true.",
-                                        "p3 has different components, so equals returns false.",
-                                        "Because p1 and p2 are equal, their hash codes are also equal.",
-                                        "Output confirms all automatically generated members work correctly."
-                                    ]
-                                },
-                                explanations: [
-                                    "The record declaration eliminates the need for explicit fields, constructor, accessors, equals, hashCode, and toString.",
-                                    "All instances are created through the canonical constructor.",
-                                    "Component access uses the component name as the method name (no `get` prefix)."
-                                ]
-                            },
-                            {
-                                description: "Record implementing an interface",
-                                codeExamples: [
-                                    {
-                                        description: "Record that implements a named interface",
-                                        code: `public class InterfaceRecordDemo {
-    // Interface with a method
-    interface Named {
-        String name();
-    }
-    
-    // Record implementing the interface: accessor satisfies the contract
-    record Person(String name, int age) implements Named { }
-    
-    public static void main(String[] args) {
-        Person person = new Person("Alice", 30);
-        
-        // The record's accessor fulfills the interface method
-        Named named = person;
-        System.out.println("Name via interface: " + named.name());
-        System.out.println("Age: " + person.age());
-        System.out.println("Full: " + person);
-    }
-}`,
-                                        explanations: [
-                                            "Lines 3-5: Interface `Named` declares a method `name()`.",
-                                            "Line 8: Record `Person` has components `name` and `age` and implements `Named`.",
-                                            "The implicitly generated accessor `name()` satisfies the interface contract [citation:6].",
-                                            "Line 13: A Person instance is created.",
-                                            "Line 16: The record is treated as a Named, and the accessor is called polymorphically.",
-                                            "Lines 17-18: Direct accessor calls and toString are demonstrated."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Name via interface: Alice
-Age: 30
-Full: Person[name=Alice, age=30]`,
-                                    explanations: [
-                                        "The accessor `name()` returns \"Alice\" and fulfills the Named interface.",
-                                        "The `age()` accessor returns 30.",
-                                        "toString() formats the record with all components.",
-                                        "Output confirms records integrate cleanly with interfaces."
-                                    ]
-                                },
-                                explanations: [
-                                    "Records can implement interfaces naturally.",
-                                    "The component accessor is the same method required by the interface.",
-                                    "This makes records suitable for use in polymorphic contexts."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Modeling API request and response payloads where the data should be immutable from creation.",
-                            "Representing value objects in domain-driven design (e.g., Money, Address, Coordinates).",
-                            "Creating configuration snapshots that should not change after loading.",
-                            "Defining algebraic data type variants in conjunction with sealed interfaces.",
-                            "Replacing verbose DTO classes in enterprise applications."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "JEP 395: Records - https://openjdk.org/jeps/395",
-                            "Java Language Specification §8.10: Record Classes - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Record Components",
-                definitions: [
-                    "The named values declared in the record header that define the data the record carries.",
-                    "Record components (JLS §8.10.1) are the variables declared in the record header; each component gives rise to a private final field, a public accessor method, and a constructor parameter, all with the same name and type.",
-                    "The list of things the record holds. If you write `record Book(String title, int pages)`, then `title` and `pages` are the components."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Component declaration in the record header",
-                                    code: `record RecordName(Type1 component1, Type2 component2, Type3 component3) { }`,
-                                    explanations: [
-                                        "Components are declared inside parentheses after the record name.",
-                                        "Each component has a type followed by a name.",
-                                        "Multiple components are separated by commas.",
-                                        "Component names must be unique within the record header."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Multiple components with different types",
-                                codeExamples: [
-                                    {
-                                        description: "Record with diverse component types",
-                                        code: `public class ComponentDemo {
-    record Employee(String name, int id, double salary, boolean active) { }
-    
-    public static void main(String[] args) {
-        Employee emp = new Employee("Bob", 101, 75000.0, true);
-        
-        // Access each component via its accessor
-        System.out.println("Name: " + emp.name());
-        System.out.println("ID: " + emp.id());
-        System.out.println("Salary: " + emp.salary());
-        System.out.println("Active: " + emp.active());
-    }
-}`,
-                                        explanations: [
-                                            "Line 2: Record `Employee` declares four components of different types.",
-                                            "Line 5: The canonical constructor is called with four arguments in declaration order.",
-                                            "Lines 8-11: Each component is accessed via its accessor method.",
-                                            "The accessor names match the component names exactly."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Name: Bob
-ID: 101
-Salary: 75000.0
-Active: true`,
-                                    explanations: [
-                                        "Each accessor returns the value passed to the constructor.",
-                                        "The order of component declaration determines constructor parameter order.",
-                                        "Output confirms all four components are stored and accessible."
-                                    ]
-                                },
-                                explanations: [
-                                    "Components can be of any type: primitives, String, custom objects, arrays, etc.",
-                                    "The component order in the header defines the constructor signature.",
-                                    "Accessors are named after the components, not with get prefixes."
-                                ]
-                            },
-                            {
-                                description: "Demonstrating component order matters",
-                                codeExamples: [
-                                    {
-                                        description: "Records with same types but different component order",
-                                        code: `public class OrderMatters {
-    record PointXY(int x, int y) { }
-    record PointYX(int y, int x) { }
-    
-    public static void main(String[] args) {
-        PointXY xy = new PointXY(3, 4);
-        PointYX yx = new PointYX(3, 4);
-        
-        System.out.println("xy.x() = " + xy.x() + ", xy.y() = " + xy.y());
-        System.out.println("yx.y() = " + yx.y() + ", yx.x() = " + yx.x());
-        System.out.println("xy = " + xy);
-        System.out.println("yx = " + yx);
-    }
-}`,
-                                        explanations: [
-                                            "Line 2: `PointXY` declares x first, then y.",
-                                            "Line 3: `PointYX` declares y first, then x.",
-                                            "Line 6: `new PointXY(3, 4)` assigns 3 to x and 4 to y.",
-                                            "Line 7: `new PointYX(3, 4)` assigns 3 to y and 4 to x.",
-                                            "Lines 9-10: Accessors reveal the different assignments.",
-                                            "Lines 11-12: toString reflects the component order."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `xy.x() = 3, xy.y() = 4
-yx.y() = 3, yx.x() = 4
-xy = PointXY[x=3, y=4]
-yx = PointYX[y=3, x=4]`,
-                                    explanations: [
-                                        "PointXY assigns 3 to x and 4 to y.",
-                                        "PointYX assigns 3 to y and 4 to x because the parameter order follows the component order.",
-                                        "The records are not equal because their types differ and component assignments differ.",
-                                        "Output demonstrates that component order is semantically significant."
-                                    ]
-                                },
-                                explanations: [
-                                    "Component order determines constructor parameter order.",
-                                    "Two records with the same types but different component order are distinct types.",
-                                    "This is why careful naming and ordering of components matters."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Modeling geographic coordinates (latitude, longitude) where order matters.",
-                            "Representing database rows where column order corresponds to component order.",
-                            "Defining API pagination parameters (page, size, sortField, sortDirection).",
-                            "Modeling financial transactions (amount, currency, timestamp, description).",
-                            "Representing RGB color values (red, green, blue)."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Java Language Specification §8.10.1: Record Components - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10.1",
-                            "JEP 395: Records - https://openjdk.org/jeps/395"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Generated Accessors",
-                definitions: [
-                    "The public methods automatically created for each record component, with the same name and return type as the component.",
-                    "Accessor methods (JLS §8.10.3) implicitly declared for each record component; each returns the value of the corresponding private final field, unless explicitly overridden.",
-                    "The automatic \"getters\" for a record. Unlike JavaBeans, they don't start with `get`; they just use the component name directly, like `name()` instead of `getName()`."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Implicitly generated accessor usage",
-                                    code: `record Point(int x, int y) { }
+), TDE('Basic Java Record Syntax and Example', '', [{
+    ...syntax(`public record RecordName(\n\tDataType component1,\n\tDataType component2,\n\tDataType component3\n) {\n\t// Optional record body\n}`, [
+        '**`public`** - Access modifier that allows the record to be accessed from other classes, subject to package and module accessibility.',
+        '**`record`** - Keyword used to declare a Java Record.',
+        '**`RecordName`** - Name of the record.',
+        '**`DataType`** - Type of data stored in a component.',
+        '**`component1`** - Name of the first record component.',
+        '**`component2`** - Name of the second record component.',
+        '**`()`** - Contains the record components.',
+        '**`{}`** - Contains optional constructors, methods, and other permitted declarations.'
+    ]), explanation: '**Important:** Record component names must be unique within the record, and a record cannot extend another class because all records implicitly extend `java.lang.Record`.'
+    }, {
+        codeExamples: [
+            code(`public record Student(String name, int age) { }`),
+            code(java(`Student student = new Student("John", 20);
 
-// Usage:
-Point p = new Point(3, 4);
-int xVal = p.x();  // accessor call
-int yVal = p.y();  // accessor call`,
-                                    explanations: [
-                                        "For each component, an accessor with the same name is generated.",
-                                        "The accessor takes no parameters and returns the component type.",
-                                        "Accessors are public by default.",
-                                        "The accessor returns the value of the private final field."
-                                    ]
-                                },
-                                {
-                                    description: "Explicitly overriding an accessor",
-                                    code: `record Point(int x, int y) {
-    // Override the accessor for defensive copying or derivation
-    @Override
-    public int x() {
-        return x;  // could return a derived value
+        System.out.println(student.name());
+        System.out.println(student.age());`), '', 'Creating and using the record')
+        ], ...outputExample(`John\n20`, [
+            '`Student` declares a record.',
+            '`String name` defines a component that stores the student\'s name.',
+            '`int age` defines a component that stores the student\'s age.',
+            '`new Student("John", 20)` creates a record instance.',
+            '`student.name()` retrieves the name.',
+            '`student.age()` retrieves the age.'
+        ]), explanation: 'Notice that Java Records use accessor methods named after their components, not the conventional `getName()` and `getAge()` methods.'
     }
-}`,
-                                    explanations: [
-                                        "An accessor can be explicitly declared in the record body.",
-                                        "The explicit accessor replaces the implicit one.",
-                                        "This is useful for defensive copying of mutable components [citation:3].",
-                                        "The @Override annotation documents the intent."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Basic accessor usage",
-                                codeExamples: [
-                                    {
-                                        description: "Calling generated accessors",
-                                        code: `public class AccessorDemo {
-    record Book(String title, int pages) { }
-    
-    public static void main(String[] args) {
-        Book book = new Book("Effective Java", 400);
-        
-        // Generated accessors: title() and pages()
-        String t = book.title();
-        int p = book.pages();
-        
-        System.out.println("Title: " + t);
-        System.out.println("Pages: " + p);
+]), {
+    ...TDE('Automatically Generated Record Methods', 'One of the main advantages of Java Records is that the compiler automatically provides several methods.', 
+        {...codeExample(`public record Student(String name, int age) { }`, '', 'Consider the following record')}), lists: [
+        TDSCOE('A. Accessor Methods', 'Accessor methods retrieve the values of individual record components.', 
+            `recordObject.componentName();`, java(`Student student = new Student("John", 20);\n\n\t\tSystem.out.println(student.name());\n\t\tSystem.out.println(student.age());`),
+            `John\n20`, [
+                'Java automatically generates public accessor methods for each record component.',
+                'For `name`, Java generates `name()`. For `age`, Java generates `age()`.',
+                'Unlike ordinary Java classes, records do not automatically use the `get` prefix.',
+            ]
+        ), TDSCOE('B. `toString()` – Convert a Record into a String', 'Returns a string representation of the record containing its component names and values.', 
+            `recordObject.toString();`, java(`Student student = new Student("John", 20);\n\n\t\tSystem.out.println(student.toString());`),
+            `Student[name=John, age=20]`, [
+                'Java automatically generates the `toString()` method. It displays the record name and its component values.',
+                'You do not need to manually create this method.'
+            ]
+        ), TDSCOE('C. `equals()` – Compare Record Objects', 'Determines whether two record objects are equal based on their record type and component values.', 
+            `object1.equals(object2);`, java(`Student student1 = new Student("John", 20);\n\t\tStudent student2 = new Student("John", 20);\n\t\tStudent student3 = new Student("Peter", 21);\n
+\t\tSystem.out.println(student1.equals(student2));\n\t\tSystem.out.println(student1.equals(student3));`),
+            `true\nfalse`, [
+                '`student1` and `student2` have the same record type and component values, so they are equal.',
+                '`student1` and `student3` have different component values, so they are not equal.',
+                'Unlike the default `equals()` behavior of an ordinary Java class, a record automatically compares its component values.',
+            ]
+        ), TDSCOE('D. `hashCode()` – Generate a Hash Code', 'Returns a hash code calculated from the record\'s component values.', 
+            `recordObject.hashCode();`, java(`Student student1 = new Student("John", 20);\n\t\tStudent student2 = new Student("John", 20);\n\n\t\tSystem.out.println(student1.hashCode() == student2.hashCode());`),
+            `true`, [
+                'Because both records contain equal component values, they produce equal hash codes.',
+                'This method is useful when records are stored in hash-based collections, such as `HashSet` and `HashMap`.',
+                '**Important:** Equal objects must have equal hash codes, but different objects can sometimes have the same hash code.'
+            ]
+        )
+    ]
+}, TDList('Java Record Constructors', ['A constructor initializes the values of a record\'s components.', 'Java Records support different constructor approaches.'], [
+    TDSCOE('Canonical Constructor', 'The canonical constructor is the constructor whose parameters correspond exactly to all the components declared in the record header, in the same order and with the same types.', 
+        `public record RecordName(String name, int age) {
+    public RecordName(String name, int age) {
+        this.name = name;
+        this.age = age;
     }
-}`,
-                                        explanations: [
-                                            "Line 2: Record Book with components title and pages.",
-                                            "Line 5: A Book instance is created.",
-                                            "Lines 8-9: The generated accessors `title()` and `pages()` are called.",
-                                            "Lines 11-12: The returned values are printed."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Title: Effective Java
-Pages: 400`,
-                                    explanations: [
-                                        "`title()` returns the String component value.",
-                                        "`pages()` returns the int component value.",
-                                        "Output confirms accessors retrieve the constructor arguments."
-                                    ]
-                                },
-                                explanations: [
-                                    "Accessors are the only way to read record components (fields are private).",
-                                    "The accessor names match component names exactly.",
-                                    "No `get` prefix is used, distinguishing records from JavaBeans."
-                                ]
-                            },
-                            {
-                                description: "Overriding an accessor for defensive copying",
-                                codeExamples: [
-                                    {
-                                        description: "Record with array component and defensive copy in accessor",
-                                        code: `import java.util.Arrays;
-
-public class DefensiveAccessor {
-    record Data(int[] values) {
-        // Defensive copy in the compact constructor
-        public Data {
-            values = Arrays.copyOf(values, values.length);
-        }
-        
-        // Override accessor to return a copy, protecting internal state
-        @Override
-        public int[] values() {
-            return Arrays.copyOf(values, values.length);
-        }
+}`, java(`Student student = new Student("John", 20);\n
+        System.out.println(student.name());
+        System.out.println(student.age());`, `public record Student(String name, int age) {
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
     }
-    
-    public static void main(String[] args) {
-        int[] original = {1, 2, 3};
-        Data data = new Data(original);
-        
-        // Modify original array: should not affect record
-        original[0] = 999;
-        
-        int[] retrieved = data.values();
-        System.out.println("Record values: " + Arrays.toString(retrieved));
-        
-        // Modify retrieved array: should not affect record
-        retrieved[1] = 888;
-        
-        System.out.println("Record values after external modification: " + 
-            Arrays.toString(data.values()));
-    }
-}`,
-                                        explanations: [
-                                            "Line 4: Record Data has an array component `values`.",
-                                            "Lines 6-8: Compact constructor makes a defensive copy of the input array.",
-                                            "Lines 11-14: Overridden accessor returns a copy, not the internal array.",
-                                            "Lines 18-19: Original array is modified after record creation.",
-                                            "Line 22: Accessor returns the record's internal values (unchanged by external modification).",
-                                            "Line 25: Retrieved array is modified.",
-                                            "Lines 27-28: Accessor again returns a copy, showing internal state is protected."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Record values: [1, 2, 3]
-Record values after external modification: [1, 2, 3]`,
-                                    explanations: [
-                                        "The original array modification to index 0 (999) does not affect the record because the constructor copied it.",
-                                        "The retrieved array modification to index 1 (888) does not affect the record because the accessor returns a copy.",
-                                        "Output confirms defensive copying protects the record's immutability."
-                                    ]
-                                },
-                                explanations: [
-                                    "Mutable components (like arrays) break shallow immutability unless defensive copies are made.",
-                                    "Overriding the accessor is necessary when the component type is mutable.",
-                                    "The compact constructor handles input copying; the accessor handles output copying."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Exposing date or time objects that should not be mutated by callers.",
-                            "Returning copies of arrays or collections from records that hold them.",
-                            "Providing computed accessors that derive a value from stored components.",
-                            "Fulfilling interface contracts where the method name matches a component name.",
-                            "Adapting records to frameworks that expect specific accessor naming conventions."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Java Language Specification §8.10.3: Record Class Members - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10.3",
-                            "OpenJDK: Why aren't accessor methods generated as final? - https://mail.openjdk.org/pipermail/amber-dev/2020-April/005892.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Canonical Constructors",
-                definitions: [
-                    "The implicitly or explicitly declared constructor whose parameter list exactly matches the record header and initializes all component fields.",
-                    "The canonical constructor (JLS §8.10.4) is the constructor whose signature matches the record descriptor; it is the only constructor that can assign the final component fields directly.",
-                    "The main constructor for a record. It takes all the components as arguments in order and assigns them to the fields. If you don't write it, Java writes it for you."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Implicit canonical constructor (no explicit declaration)",
-                                    code: `record Point(int x, int y) { }
-// Implicit canonical constructor: Point(int x, int y)`,
-                                    explanations: [
-                                        "If no canonical constructor is declared, one is implicitly generated.",
-                                        "The implicit constructor has the same access modifier as the record class.",
-                                        "It initializes each component field with the corresponding parameter."
-                                    ]
-                                },
-                                {
-                                    description: "Explicit canonical constructor (full form)",
-                                    code: `record Point(int x, int y) {
-    public Point(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-}`,
-                                    explanations: [
-                                        "An explicit canonical constructor declares all parameters in the same order as the components.",
-                                        "The body assigns each parameter to the corresponding field.",
-                                        "The constructor must have at least the same access as the record class [citation:12]."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Implicit canonical constructor in action",
-                                codeExamples: [
-                                    {
-                                        description: "Record relying on the implicit canonical constructor",
-                                        code: `public class ImplicitCanonicalDemo {
-    record User(String username, String email) { }
-    
-    public static void main(String[] args) {
-        // The canonical constructor is implicitly available
-        User user = new User("alice", "alice@example.com");
-        
-        System.out.println("User: " + user);
-        System.out.println("Username: " + user.username());
-        System.out.println("Email: " + user.email());
-    }
-}`,
-                                        explanations: [
-                                            "Line 2: Record User with no explicit constructor.",
-                                            "Line 5: The implicit canonical constructor is invoked with two arguments.",
-                                            "Lines 7-9: Accessors and toString demonstrate the record is fully initialized.",
-                                            "The implicit constructor has public access because the record is public."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `User: User[username=alice, email=alice@example.com]
-Username: alice
-Email: alice@example.com`,
-                                    explanations: [
-                                        "The implicit canonical constructor assigned the arguments to the component fields.",
-                                        "toString and accessors reflect the constructor arguments.",
-                                        "Output confirms the implicit constructor works as expected."
-                                    ]
-                                },
-                                explanations: [
-                                    "The implicit canonical constructor is generated automatically.",
-                                    "It has the same access modifier as the record class.",
-                                    "It initializes all component fields in declaration order."
-                                ]
-                            },
-                            {
-                                description: "Explicit canonical constructor with validation",
-                                codeExamples: [
-                                    {
-                                        description: "Full canonical constructor performing validation",
-                                        code: `public class ExplicitCanonicalDemo {
-    record PositivePoint(int x, int y) {
-        // Explicit canonical constructor with validation
-        public PositivePoint(int x, int y) {
-            if (x < 0 || y < 0) {
-                throw new IllegalArgumentException("Coordinates must be non-negative");
-            }
-            this.x = x;
-            this.y = y;
-        }
-    }
-    
-    public static void main(String[] args) {
-        PositivePoint valid = new PositivePoint(3, 4);
-        System.out.println("Valid: " + valid);
-        
-        try {
-            PositivePoint invalid = new PositivePoint(-1, 5);
-            System.out.println("Should not reach here: " + invalid);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Caught: " + e.getMessage());
-        }
-    }
-}`,
-                                        explanations: [
-                                            "Lines 4-10: Explicit canonical constructor with the same parameter list as the components.",
-                                            "Lines 5-7: Validation checks for negative coordinates and throws an exception.",
-                                            "Lines 8-9: Valid values are assigned to the component fields.",
-                                            "Line 14: A valid instance is created successfully.",
-                                            "Lines 17-19: Attempting to create an invalid instance throws an exception.",
-                                            "Line 20: The exception is caught and its message printed."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Valid: PositivePoint[x=3, y=4]
-Caught: Coordinates must be non-negative`,
-                                    explanations: [
-                                        "The valid point passes validation and is constructed normally.",
-                                        "The invalid point triggers the validation exception.",
-                                        "The catch block prints the exception message.",
-                                        "Output confirms the explicit canonical constructor validates input."
-                                    ]
-                                },
-                                explanations: [
-                                    "An explicit canonical constructor must repeat the parameter list.",
-                                    "Validation occurs before field assignment, ensuring invalid objects are never created.",
-                                    "The constructor throws an exception for invalid input, maintaining the record's invariants."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Validating constructor arguments in value objects (e.g., ensuring ranges, non-null fields).",
-                            "Normalizing input values (e.g., trimming strings, converting to a canonical form).",
-                            "Performing defensive copies of mutable input components.",
-                            "Implementing domain constraints directly in the data carrier.",
-                            "Providing controlled construction paths for records used in security-sensitive contexts."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Java Language Specification §8.10.4: Record Constructor Declarations - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10.4",
-                            "JEP 395: Records - https://openjdk.org/jeps/395"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Compact Constructors",
-                definitions: [
-                    "A special constructor syntax for records where the parameter list is omitted, and the body validates or transforms the implicit parameters before field assignment.",
-                    "A compact constructor (JLS §8.10.4.2) is a canonical constructor declared without a formal parameter list; its body may reassign the implicitly declared parameters, which are then assigned to the component fields.",
-                    "A shorter way to write a record constructor. You skip the parameter list (it's assumed), and just write the validation or setup code. The parameters are still available by their component names."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "General syntax of a compact constructor",
-                                    code: `record RecordName(Type1 comp1, Type2 comp2) {
-    // Compact constructor: no parameter list
+}`),
+        output(`John\n20`, [
+            '`Student(String name, int age)` is the canonical constructor.',
+            '`this.name = name` assigns the parameter to the record component.',
+            '`this.age = age` assigns the age parameter to the record component.',
+        ]), 'The canonical constructor can be written explicitly, or Java can generate it automatically.'
+    ), TDSCOE('Compact Constructor', 'A compact constructor is a shorter form of the canonical constructor. It allows developers to validate or normalize component values without explicitly declaring constructor parameters or assigning them to fields.', 
+        `public record RecordName(String name, int age) {
     public RecordName {
-        // parameters comp1 and comp2 are implicitly available
-        // validation or transformation logic here
-        // implicit assignment to fields happens at the end
+        // Validation or normalization
     }
-}`,
-                                    explanations: [
-                                        "The constructor is declared with just the record name and no parentheses.",
-                                        "The parameters corresponding to the components are implicitly declared and in scope.",
-                                        "The body can validate or modify the parameters.",
-                                        "At the end of the body, the (possibly modified) parameters are assigned to the fields."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Compact constructor for validation",
-                                codeExamples: [
-                                    {
-                                        description: "Using a compact constructor to validate and normalize",
-                                        code: `public class CompactConstructorDemo {
-    record Range(int min, int max) {
-        // Compact constructor: validate and normalize
-        public Range {
-            if (min > max) {
-                // Swap to ensure min <= max
-                int temp = min;
-                min = max;
-                max = temp;
-            }
+}`, java(`Student student = new Student("John", 20);\n\n\t\tSystem.out.println(student);`, 
+    `public record Student(String name, int age) {
+    public Student {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                "Name cannot be empty"
+            );
+        }
+
+        if (age < 0) {
+            throw new IllegalArgumentException(
+                "Age cannot be negative"
+            );
         }
     }
-    
-    public static void main(String[] args) {
-        Range r1 = new Range(10, 5);  // min > max: normalized
-        Range r2 = new Range(3, 8);   // already valid
-        
-        System.out.println("r1 = " + r1);
-        System.out.println("r2 = " + r2);
+}`),
+        output(`Student[name=John, age=20]`, [
+            'The compact constructor validates the submitted values.',
+            'It rejects an empty name.',
+            'It rejects a negative age.',
+            'Java automatically assigns the constructor parameters to the record components after the compact constructor completes normally.'
+        ]), 'You do not need to write `this.name = name` or `this.age = age` in a compact constructor.'
+    ), TDSCOE('Custom (Overloaded) Constructor', [
+        'An overloaded constructor is an additional constructor with a different parameter list from the canonical constructor.',
+        'In a record, an additional non-canonical constructor must delegate to another constructor, normally the canonical constructor, using `this()`.'
+    ], `public record RecordName(String name, int age) {\n\tpublic RecordName(String name) {\n\t\tthis(name, 18);\n\t}\n}`, 
+        java(`Student student = new Student("John");\n\n\t\tSystem.out.println(student.name());\n\t\tSystem.out.println(student.age());`, 
+        `public record Student(String name, int age) {\n\tpublic Student(String name) {\n\t\tthis(name, 18);\n\t}\n}`),
+        output(`John\n18`, [
+            '`Student(String name)` is the overloaded constructor.',
+            '`this(name, 18)` calls the canonical constructor.',
+            'The name is supplied by the user.',
+            'The age is automatically assigned the value `18` by this constructor.'
+        ])
+    ), table(
+    ['Constructor', 'Main purpose'],
+    [['Canonical', 'Initializes all record components.'],
+    ['Compact', 'Validates or normalizes component values.'],
+    ['Overloaded', 'Provides an alternative way to create a record instance.']], '', 'Constructor comparison')
+]), TDSCOE('Custom Methods Inside Java Records', [
+    'Java Records can contain custom methods that perform operations using their components.',
+    'Although records are designed primarily to store data, they can also contain methods for processing that data.'
+    ], `public record RecordName(DataType component) {\n\tpublic ReturnType methodName() {\n\t\t// Statements\n\t}\n}`, 
+    java(`Student student = new Student("John", 20);\n\n\t\tSystem.out.println(student.getDetails());`, 
+        `public record Student(String name, int age) {\n\tpublic String getDetails() {\n\t\treturn name + " is " + age + " years old.";\n\t}\n}`),
+    output(`John is 20 years old.`, [
+        '`getDetails()` is a custom method.',
+        '`name` and `age` refer to the record components.',
+        'The method combines the component values into a sentence.',
+        'The method returns a `String`.'
+    ]), '**Important:** Custom methods can be added to records, but you cannot declare additional non-static instance fields beyond the record components.'
+), TDSCOE('Generic Java Records', 'A Generic Record is a record that uses type parameters, allowing it to store different data types while maintaining compile-time type safety.', 
+    codeSyntax(`public record RecordName<T>(T component) { }`, [
+        '**`T`** - Generic type parameter.',
+        '**`RecordName`** - Name of the record.',
+        '**`T component`** - Component that stores a value of the specified type.'
+    ]), java(`Box<String> stringBox = new Box<>("Hello");\n\t\tBox<Integer> integerBox = new Box<>(100);\n\n\t\tSystem.out.println(stringBox.value());\n\t\tSystem.out.println(integerBox.value());`, 
+        `public record Box<T>(T value) { }`),
+    output(`Hello\n100`, [
+        '`Box<T>` declares a generic record.',
+        '`Box<String>` creates a record that stores a String.',
+        '`Box<Integer>` creates a record that stores an Integer.',
+        '`value()` retrieves the stored value.'
+    ]), 'Generic records are useful when creating reusable data structures that can hold different types of values.'
+), TDSCOE('Java Records Implementing Interfaces', [
+    'A Java Record can implement one or more interfaces, allowing it to provide implementations of methods declared in those interfaces.',
+    'However, a record cannot extend another class because it already implicitly extends `java.lang.Record`.'
+    ], 
+    `public record RecordName(DataType component)\n\timplements InterfaceName {\n\n\t// Implement interface methods\n}`, 
+    java(`Student student = new Student("John", 20);\n\n\t\tstudent.print();`, `interface Printable {\n\tvoid print();\n}\n
+public record Student(String name, int age) implements Printable {\n\n\t@Override\n\tpublic void print() {\n\t\tSystem.out.println(name + " - " + age);\n\t}\n}`),
+    output(`John - 20`, [
+        '`Printable` defines a method named `print()`.',
+        '`Student` implements the `Printable` interface.',
+        '`@Override` indicates that the method implements an interface method.',
+        '`print()` displays the student\'s information.'
+    ]), 'This allows records to participate in interface-based programming and polymorphism.'
+), TDSCOE('Static Fields and Static Methods in Records', 'Java Records can contain static fields and static methods. These belong to the record class rather than individual record objects.', 
+    `public record RecordName(DataType component) {
+    public static final DataType CONSTANT = value;\n
+    public static ReturnType methodName() {
+        // Statements
     }
-}`,
-                                        explanations: [
-                                            "Lines 4-10: Compact constructor for Range.",
-                                            "Lines 5-9: If min > max, the values are swapped using the implicit parameters.",
-                                            "The reassigned parameters are then assigned to the final fields.",
-                                            "Line 14: `new Range(10, 5)` triggers normalization: min becomes 5, max becomes 10.",
-                                            "Line 15: `new Range(3, 8)` passes through unchanged.",
-                                            "Lines 17-18: Output shows the normalized records."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `r1 = Range[min=5, max=10]
-r2 = Range[min=3, max=8]`,
-                                    explanations: [
-                                        "Range(10, 5) is normalized to Range(5, 10) because min > max.",
-                                        "Range(3, 8) remains unchanged because min <= max.",
-                                        "Output confirms the compact constructor normalized the first record."
-                                    ]
-                                },
-                                explanations: [
-                                    "The compact constructor avoids repeating `(int min, int max)` in the signature.",
-                                    "The implicit parameters can be reassigned to transform the stored values.",
-                                    "The final field assignment happens automatically after the body executes."
-                                ]
-                            },
-                            {
-                                description: "Compact constructor with defensive copying",
-                                codeExamples: [
-                                    {
-                                        description: "Compact constructor protecting against mutable component aliasing",
-                                        code: `import java.util.Arrays;
+}`, java(`System.out.println(Student.SCHOOL);\n\t\tSystem.out.println(Student.getSchool());`, `public record Student(String name, int age) {
+    public static final String SCHOOL = "ABC University";\n\n\tpublic static String getSchool() {\n\t\treturn SCHOOL;\n\t}\n}`),
+    output(`ABC University\nABC University`, [
+        '`static final` declares a class-level constant.',
+        '`SCHOOL` stores the school\'s name.',
+        '`getSchool()` is a static method.',
+        '`Student.SCHOOL` accesses the constant without creating a record object.',
+        '`Student.getSchool()` calls the static method directly.'
+    ])
+), TDE('Immutability in Java Records', [
+    'Immutability means that an object\'s state cannot be changed after its construction.',
+    'Java Records are designed to be **shallowly immutable**. Their component fields are automatically declared `private final`.',
+    'This means that you cannot reassign a record component after the object has been constructed.'
+    ], [{
+        ...codeExample(java(`Student student = new Student("John", 20);\n\n\t\tSystem.out.println(student.name());\n\n\t\t// student.name = "Peter";`, 
+            `public record Student(String name, int age) { }`)),
+        ...outputExample(`John`, 'The component `name` cannot be reassigned because its underlying field is final.')
+    }, {description: 'For example, this statement would produce a compilation error',
+        ...codeExample(`student.name = "Peter";`, 'Records do not provide setter methods automatically.')
+    }, {
+        description: 'Important distinction: Shallow immutability',
+        codeExamples: [
+            code(`import java.util.List;\n\npublic record Team(List<String> members) { }`, 'If a record contains a mutable object, such as an array or a list, the reference cannot be reassigned, but the referenced object\'s contents may still be modified.'),
+            code(`Team team = new Team(\n\tnew java.util.ArrayList<>(List.of("John", "Peter"))\n);\n
+team.members().add("Mary");\n
+System.out.println(team.members());`, 'The following operation is possible'),
+        ], ...outputExample(`[John, Peter, Mary]`, [
+            'The record\'s component reference remains unchanged, but the underlying list is modified.',
+            'If deep immutability is required, use immutable or defensive copies of mutable components.'
+        ])
+    }]
+), {
+    ...TD('Important Rules and Restrictions of Java Records', 'Java Records have specific language restrictions.'), ...table(
+    ['Rule', 'Explanation'],
+    [['Records are implicitly final.', 'They cannot be extended by another class.'],
+    ['Records extend `java.lang.Record`.', 'They cannot explicitly extend another class.'],
+    ['Record components are final.', 'Their references cannot be reassigned after construction.'],
+    ['Records cannot declare additional instance fields.', 'Instance state must be represented by record components.'],
+    ['Records can implement interfaces.', 'They can implement one or more interfaces.'],
+    ['Records can contain methods.', 'Custom instance and static methods are allowed.'],
+    ['Records can contain constructors.', 'Canonical, compact, and overloaded constructors are supported.'],
+    ['Records can be generic.', 'They can use type parameters.'],
+    ['Records can be nested.', 'They can be declared inside other classes.']])
+}, {
+    ...TD('Java Records Quick Reference Cheat Sheet', 'Common syntax and methods at a glance.'), ...table(
+    ['Feature', 'Syntax'],
+    [['Declare a record', '`record Student(String name, int age) {}`'],
+    ['Create an object', '`new Student("John", 20)`'],
+    ['Access a component', '`student.name()`'],
+    ['Access another component', '`student.age()`'],
+    ['Convert to string', '`student.toString()`'],
+    ['Compare objects', '`student1.equals(student2)`'],
+    ['Generate hash code', '`student.hashCode()`'],
+    ['Canonical constructor', '`Student(String name, int age) { ... }`'],
+    ['Compact constructor', '`Student { ... }`'],
+    ['Overloaded constructor', '`Student(String name) { this(name, 18); }`'],
+    ['Custom method', '`public String getDetails() { ... }`'],
+    ['Generic record', '`record Box<T>(T value) {}`'],
+    ['Implement interface', '`record Student(String name) implements Printable {}`'],
+    ['Static constant', '`static final String SCHOOL = "ABC";`'],
+    ['Static method', '`static String getSchool() { ... }`']]
+)
+}, {
+    title: 'Difference Between Java Classes and Java Records', ...table(
+    ['Feature', 'Regular Java Class', 'Java Record'],
+    [['Declaration', '`class Student`', '`record Student`'],
+    ['Constructor', 'Usually manually declared', 'Automatically generated'],
+    ['Fields', 'Can declare instance fields', 'Uses declared record components'],
+    ['Accessors', 'Usually manually created', 'Automatically generated'],
+    ['Getters', 'Commonly use `getName()`', 'Uses `name()`'],
+    ['Setters', 'Can be created', 'Cannot reassign record components'],
+    ['`equals()`', 'Can be overridden', 'Automatically generated'],
+    ['`hashCode()`', 'Can be overridden', 'Automatically generated'],
+    ['`toString()`', 'Can be overridden', 'Automatically generated'],
+    ['Inheritance', 'Can extend an eligible class', 'Cannot extend another class'],
+    ['Interfaces', 'Can implement interfaces', 'Can implement interfaces'],
+    ['Methods', 'Supported', 'Supported'],
+    ['Primary purpose', 'General-purpose object modeling', 'Data representation']])
+}, TDSCOE('Complete Java Record Example', 'This example combines record declaration, constructors, accessor methods, custom methods, and automatically generated methods.', 
+    ``, [
+        code(`public record Student(String name, int age) {
+    // Compact constructor
+    public Student {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                "Name cannot be empty"
+            );
+        }
 
-public class DefensiveCompactDemo {
-    record Data(int[] values) {
-        // Compact constructor: defensive copy of input
-        public Data {
-            values = Arrays.copyOf(values, values.length);
+        if (age < 0) {
+            throw new IllegalArgumentException(
+                "Age cannot be negative"
+            );
         }
     }
-    
-    public static void main(String[] args) {
-        int[] original = {1, 2, 3};
-        Data data = new Data(original);
-        
-        // Modify the original array
-        original[0] = 999;
-        
-        // The record's internal array is unaffected
-        System.out.println("Record values: " + Arrays.toString(data.values()));
-        System.out.println("Original array: " + Arrays.toString(original));
-    }
-}`,
-                                        explanations: [
-                                            "Lines 4-8: Record Data with an array component.",
-                                            "Lines 6-7: Compact constructor replaces the implicit parameter with a defensive copy.",
-                                            "Line 14: The original array is modified after record creation.",
-                                            "Line 17: The record's accessor returns the internal copy, which is unchanged.",
-                                            "Line 18: The original array shows the modification, proving separation."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Record values: [1, 2, 3]
-Original array: [999, 2, 3]`,
-                                    explanations: [
-                                        "The compact constructor copied the input array before assignment.",
-                                        "Modifying the original array does not affect the record's internal state.",
-                                        "Output confirms defensive copying protects the record's immutability."
-                                    ]
-                                },
-                                explanations: [
-                                    "Compact constructors are ideal for defensive copying of mutable components.",
-                                    "The implicit parameter name (`values`) can be reassigned to the copied array.",
-                                    "The final field receives the defensive copy, not the original reference."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Validating and normalizing user input in DTOs (e.g., trimming strings, lowercasing emails).",
-                            "Ensuring range constraints on numeric components.",
-                            "Performing defensive copies of arrays or mutable collections.",
-                            "Converting input to a canonical representation (e.g., sorting lists, normalizing dates).",
-                            "Enforcing domain invariants at the point of construction."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Java Language Specification §8.10.4.2: Compact Record Constructors - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10.4.2",
-                            "InfoWorld: Introduction to Java records - https://www.infoworld.com/article/4058874"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Immutable Data Modeling",
-                definitions: [
-                    "The practice of designing data types whose state cannot be modified after creation, which records support by making component fields private and final.",
-                    "Immutability (JLS §4.12.4) means that once an object is constructed, its observable state cannot change; records achieve this by declaring component fields as private final and providing no mutator methods.",
-                    "Records are naturally immutable: once you create one, you can't change its data. This makes your code safer because you don't have to worry about accidental changes."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Records are immutable by default",
-                                    code: `record Point(int x, int y) { }
-// The fields x and y are private final.
-// No setter methods are generated.
-// The record cannot be modified after construction.`,
-                                    explanations: [
-                                        "Record component fields are implicitly private and final.",
-                                        "No setter methods are generated.",
-                                        "There is no way to modify the component fields after construction.",
-                                        "The only way to get a different value is to create a new record."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Immutability in practice",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating that record state cannot be modified",
-                                        code: `public class ImmutabilityDemo {
-    record Config(String host, int port) { }
-    
-    public static void main(String[] args) {
-        Config config = new Config("localhost", 8080);
-        
-        System.out.println("Original: " + config);
-        
-        // There is no setter method:
-        // config.host("example.com");  // No such method exists
-        
-        // To "change" a value, create a new record:
-        Config newConfig = new Config("example.com", config.port());
-        System.out.println("New: " + newConfig);
-        
-        // The original is unchanged
-        System.out.println("Original still: " + config);
-    }
-}`,
-                                        explanations: [
-                                            "Line 2: Record Config with host and port components.",
-                                            "Line 5: A Config instance is created.",
-                                            "Line 7: The original config is printed.",
-                                            "Line 10: There is no setter; attempting to call one would be a compile error.",
-                                            "Line 13: A new Config is created with a different host, reusing the port from the original.",
-                                            "Line 14: The new config is printed.",
-                                            "Line 17: The original config remains unchanged."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Original: Config[host=localhost, port=8080]
-New: Config[host=example.com, port=8080]
-Original still: Config[host=localhost, port=8080]`,
-                                    explanations: [
-                                        "The original config cannot be modified.",
-                                        "Creating a new record with different values leaves the original intact.",
-                                        "Output confirms records are immutable."
-                                    ]
-                                },
-                                explanations: [
-                                    "Records provide no mutation methods.",
-                                    "To \"modify\" a record, you create a new one with the desired changes.",
-                                    "This pattern (often called \"copy with modification\") is common in functional programming."
-                                ]
-                            },
-                            {
-                                description: "Shallow immutability limitation with mutable components",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating that shallow immutability does not protect mutable components",
-                                        code: `import java.util.ArrayList;
-import java.util.List;
 
-public class ShallowImmutability {
-    record Team(String name, List<String> members) { }
-    
-    public static void main(String[] args) {
-        List<String> memberList = new ArrayList<>();
-        memberList.add("Alice");
-        memberList.add("Bob");
-        
-        Team team = new Team("Dev", memberList);
-        
-        System.out.println("Before: " + team);
-        
-        // Modifying the original list modifies the record's component!
-        memberList.add("Charlie");
-        
-        System.out.println("After external modification: " + team);
-        
-        // Even modifying through the accessor:
-        team.members().add("Dave");
-        
-        System.out.println("After accessor modification: " + team);
+    // Custom method
+    public String getDetails() {
+        return "Name: " + name + ", Age: " + age;
     }
-}`,
-                                        explanations: [
-                                            "Lines 7-9: A mutable ArrayList is created and populated.",
-                                            "Line 11: The list is passed to the Team record constructor.",
-                                            "Line 15: The original list is modified after record creation.",
-                                            "Line 17: The record's members component reflects the change because it holds the same reference.",
-                                            "Line 20: The accessor returns the internal list, which can be modified.",
-                                            "Line 22: The record now shows both external modifications."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Before: Team[name=Dev, members=[Alice, Bob]]
-After external modification: Team[name=Dev, members=[Alice, Bob, Charlie]]
-After accessor modification: Team[name=Dev, members=[Alice, Bob, Charlie, Dave]]`,
-                                    explanations: [
-                                        "The record holds a reference to the original list.",
-                                        "Modifying the original list changes what the record sees.",
-                                        "The accessor returns the same list, which can be further modified.",
-                                        "Output demonstrates that records are only shallowly immutable; defensive copying is required for deep immutability."
-                                    ]
-                                },
-                                explanations: [
-                                    "Shallow immutability means the reference cannot change, but the referenced object can.",
-                                    "For true immutability with mutable components, use defensive copying in the compact constructor and accessor.",
-                                    "This is a critical distinction when modeling data with records."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Modeling configuration data that should not change during application runtime.",
-                            "Representing value objects in domain-driven design (e.g., Money, Quantity, Email).",
-                            "Creating thread-safe data carriers for concurrent applications.",
-                            "Using records as keys in HashMap or elements in HashSet where stability is essential.",
-                            "Modeling events in event-driven architectures where each event is an immutable fact."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Java Language Specification §4.12.4: final Variables - https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.4",
-                            "Inside.java: Model Data Immutably and Transparently - https://inside.java/2024/05/27/dop-v1-1-immutable-transparent-data/",
-                            "Oracle Java Tutorials: Records - https://dev.java/learn/records/"
-                        ]
-                    }
-                ]
-            }
-        ]
-    }
-]
+}`, '', 'Student.java'),
+        code(java(`// Create record objects
+        Student student1 = new Student("John", 20);
+        Student student2 = new Student("John", 20);
+        Student student3 = new Student("Peter", 21);
+
+        // Accessor methods
+        System.out.println(student1.name());
+        System.out.println(student1.age());
+
+        // Custom method
+        System.out.println(student1.getDetails());
+
+        // Automatically generated toString()
+        System.out.println(student1);
+
+        // Automatically generated equals()
+        System.out.println(student1.equals(student2));
+        System.out.println(student1.equals(student3));
+
+        // Automatically generated hashCode()
+        System.out.println(
+            student1.hashCode() == student2.hashCode()
+        );`), '', 'Main.java')
+    ],
+    output(`John\n20\nName: John, Age: 20\nStudent[name=John, age=20]\ntrue\nfalse\ntrue`, [
+    '**`John`** - Retrieved through `name()`.',
+    '**`20`** - Retrieved through `age()`.',
+    '**`Name: John, Age: 20`** - Returned by the custom `getDetails()` method.',
+    '**`Student[name=John, age=20]`** - Generated by `toString()`.',
+    '**`true`** - The first two records have equal component values.',
+    '**`false`** - The first and third records have different component values.',
+    '**`true`** - Equal record objects have equal hash codes.'
+    ])
+), keyTakeways([
+    'Java Records were introduced in Java 14 as a preview feature.',
+    'Java Records became a permanent language feature in Java 16.',
+    'Records are special classes designed primarily for storing data.',
+    'The `record` keyword declares a record.',
+    'Record components define the data stored in a record.',
+    'Java automatically generates a canonical constructor.',
+    'Accessor methods retrieve component values.',
+    '`toString()` displays the record\'s contents.',
+    '`equals()` compares record objects based on component values.',
+    '`hashCode()` generates a hash code based on component values.',
+    'Records support canonical, compact, and overloaded constructors.',
+    'Records can contain custom methods and static members.',
+    'Records can implement interfaces and use generics.',
+    'Records are shallowly immutable because their component fields are final.',
+    'Records cannot extend other classes or declare additional instance fields.',
+]), links([
+    'Java Record Classes - [Oracle – Record Classes Documentation](https://docs.oracle.com/en/java/javase/24/language/records.html?utm_source=chatgpt.com) - Explains record declarations, components, constructors, and automatically generated methods.',
+    'Java Record API - [Oracle – java.lang.Record API](https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Record.html?utm_source=chatgpt.com) - Explains the base class of all Java Records.',
+    'Java Language Specification – Record Classes - [Oracle – Java Record Language Specification](https://docs.oracle.com/en/java/javase/16/docs/specs/records-jls.html?utm_source=chatgpt.com) - Provides the formal language rules governing record declarations and behavior.',
+    'JEP 395 – Records - [OpenJDK – Records](https://openjdk.org/jeps/395?utm_source=chatgpt.com) - Explains the design goals and introduction of records as a permanent Java feature.'
+])]
+/*
+Compatibility note: Java Records are supported without preview flags starting with JDK 16. The examples in this guide use standard Java record syntax.
+**Recommended next topic:** Java Enums Cheat Sheet — definitions, syntax, constructors, methods, examples, outputs, and explanations.
+*/

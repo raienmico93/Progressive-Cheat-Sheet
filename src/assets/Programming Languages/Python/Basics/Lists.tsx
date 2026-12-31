@@ -1,5 +1,5 @@
 import { type Components } from "../../../../components/Documentation";
-import { codeExample, codeSyntax, keyTakeways, links, outputExample, syntax, table, TD, TDE, TDSCOAllE, TDSCOE } from "../../../../components/Reusable";
+import { codeExample, codeSyntax, keyTakeways, links, output, outputExample, syntax, table, TD, TDE, TDSCOE } from "../../../../components/Reusable";
 
 export const PythonLists: Components[] = [
     TDE('What are Python Lists?', [
@@ -25,23 +25,23 @@ export const PythonLists: Components[] = [
         ], '**Important:** Python uses zero-based indexing. This means the first element has index `0`, the second has index `1`, and so on.'
     )
 }, {
-    title: 'Syntax of Python Lists', lists: [TDSCOAllE(
-        'A. Basic List Syntax', 'Creates a list containing one or more elements.', 'list_name = [element1, element2, ..., elementN]',[
-                '**`list_name`** - Name assigned to the list.', '**`=`** - Assignment operator.', '**`[]`** - Square brackets that define the list.',
-                '**`element1`** - First element of the list.', '**`element2`** - Second element of the list.', '**`elementN`** - nth element of the list.',
-                '**`,`** - Separates individual elements.'
-            ],
-        `fruits = ["Apple", "Banana", "Orange"]\n\nprint(fruits)`, null, `['Apple', 'Banana', 'Orange']`,null, 'The program creates a list named `fruits` containing three string elements. The `print()` function displays all the elements.'
+    title: 'Syntax of Python Lists', lists: [TDSCOE(
+        'A. Basic List Syntax', 'Creates a list containing one or more elements.', codeSyntax('list_name = [element1, element2, ..., elementN]',[
+            '**`list_name`** - Name assigned to the list.', '**`=`** - Assignment operator.', '**`[]`** - Square brackets that define the list.',
+            '**`element1`** - First element of the list.', '**`element2`** - Second element of the list.', '**`elementN`** - nth element of the list.',
+            '**`,`** - Separates individual elements.'
+        ]),
+        `fruits = ["Apple", "Banana", "Orange"]\n\nprint(fruits)`, output(`['Apple', 'Banana', 'Orange']`, 'The program creates a list named `fruits` containing three string elements. The `print()` function displays all the elements.')
     ), TDSCOE(
         'B. Creating an Empty List', 'Creates a list without any elements.', 'list_name = []',
         `students = []\n\nprint(students)`, `[]`, 'The variable `students` contains an empty list. Elements can be added later using list methods such as `append()`.'
-    ), TDSCOAllE(
-        'C. Creating a List Using the `list()` Constructor', 'Creates a list using Python\'s built-in `list()` constructor.', 'list_name = list(iterable)',[
-                '`list_name` – Variable that stores the list.',
-                '`list()` – Built-in list constructor.',
-                '`iterable` – An object whose elements can be iterated over, such as a string, tuple, or range.'
-            ],
-        `letters = list("PYTHON")\n\nprint(letters)`,null, `['P', 'Y', 'T', 'H', 'O', 'N']`,null, 'The `list()` constructor converts the string `"PYTHON"` into a list containing individual characters.'
+    ), TDSCOE(
+        'C. Creating a List Using the `list()` Constructor', 'Creates a list using Python\'s built-in `list()` constructor.', codeSyntax('list_name = list(iterable)',[
+            '`list_name` – Variable that stores the list.',
+            '`list()` – Built-in list constructor.',
+            '`iterable` – An object whose elements can be iterated over, such as a string, tuple, or range.'
+        ]),
+        `letters = list("PYTHON")\n\nprint(letters)`, output(`['P', 'Y', 'T', 'H', 'O', 'N']`, 'The `list()` constructor converts the string `"PYTHON"` into a list containing individual characters.'), 
     ), ]
 }, {
     ...TD('Accessing List Elements', 'List elements can be accessed using their index positions.'), lists: [
@@ -158,7 +158,7 @@ export const PythonLists: Components[] = [
         `list1 = [1, 2, 3]\nlist2 = [4, 5, 6]\n\nresult = list1 + list2\nprint(result)`,`[1, 2, 3, 4, 5, 6]`,'The `+` operator joins the elements of both lists into a new list.'
     ), TDSCOE(
         'B. Repetition (`*`)', 'Repeats the elements of a list a specified number of times.', `new_list = list_name * number`,
-        `numbers = [1, 2]result = numbers * 3print(result)`, `[1, 2, 1, 2, 1, 2]`, 'The `*` operator repeats the original list three times.'
+        `numbers = [1, 2]\n\nresult = numbers * 3\n\nprint(result)`, `[1, 2, 1, 2, 1, 2]`, 'The `*` operator repeats the original list three times.'
     ), TDSCOE(
         'C. Membership (`in`)', 'Checks whether a specified element exists in a list.', `element in list_name`,
         `fruits = ["Apple", "Banana", "Orange"]\n\nprint("Banana" in fruits)\nprint("Mango" in fruits)`,`True\nFalse`,'`"Banana"` exists in the list, while `"Mango"` does not.'

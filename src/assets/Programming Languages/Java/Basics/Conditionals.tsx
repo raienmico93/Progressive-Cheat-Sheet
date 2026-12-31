@@ -1,13 +1,13 @@
 import { type Components } from "../../../../components/Documentation"
 import { code, codeExample, java, keyTakeways, links, output, outputExample, syntax, table, TD, TDE, TDSCOE } from "../../../../components/Reusable"
 
-const IF = `if (condition) {\n    // Statements executed if condition is true\n}`;
-const IFELSE = `if (condition) {\n\t// Statements if condition is true\n} else {\n\t// Statements if condition is false\n}`;
+const IF = `if (condition) {\n    // Executed if it is true\n}`;
+const IFELSE = `if (condition) {\n\t// Executed if it is true\n} else {\n\t// Executed if it is false\n}`;
 const IFELSEIF = `if (condition1) {\n\t// Statements if condition1 is true
 } else if (condition2) {\n\t// Statements if condition2 is true
 } else if (condition3) {\n\t// Statements if condition3 is true
 } else {\n\t// Statements if all conditions are false\n}`;
-const NESTEDIF = `if (condition1) {\n\n    if (condition2) {\n        // Statements if both conditions are true\n    }\n\n}`
+const NESTEDIF = `if (condition1) {\n\n\tif (condition2) {\n\t\t// Executed if both \n\t\t// conditions are true\n    }\n\n}`
 const SWITCH = `switch (expression) {\n
 \tcase value1:\n\t\t// Statements\n\t\tbreak;\n
 \tcase value2:\n\t\t// Statements\n\t\tbreak;\n
@@ -23,7 +23,7 @@ const switchComponents = [
     '**`default`** - Executes when no case matches.  ',
     '**`{ }`** - Encloses the switch statement.  '
 ]
-const TERNARY = `variable = (condition) ? valueIfTrue : valueIfFalse;`
+const TERNARY = `variable = (condition) ?\n\tvalueIfTrue : \n\tvalueIfFalse;`
 
 export const JavaConditionals: Components[] = [TD(
     'What are Java Conditional Statements?', [
@@ -85,7 +85,7 @@ export const JavaConditionals: Components[] = [TD(
                 '**`(condition)`** - Boolean expression being evaluated.',
                 '**`{ }`** - Defines the block of code to execute.',
                 '**Statements** - Instructions performed when the condition is true.'
-            ]), ...codeExample(java(`\t\tint age = 20;\n\n\t\tif (age >= 18) {\n\t\t\tSystem.out.println("You are an adult.");\n\t\t}`)),
+            ]), ...codeExample(java(`int age = 20;\n\n\t\tif (age >= 18) {\n\t\t\tSystem.out.println("You are an adult.");\n\t\t}`)),
             ...outputExample(`You are an adult.`, [
                 'The variable `age` is assigned a value of `20`.',
                 'The `if` statement checks whether `age >= 18`.',
@@ -102,8 +102,8 @@ export const JavaConditionals: Components[] = [TD(
                 '**First `{ }`** - Contains statements executed when the condition is true.',
                 '**`else`** - Specifies the alternative execution path.',
                 '**Second `{ }`** - Contains statements executed when the condition is false.'
-            ]), ...codeExample(java(`\t\tint number = 7;\n
-        if (number % 2 == 0) {\t\t\tSystem.out.println("The number is even.");\t\t} else {\t\t\tSystem.out.println("The number is odd.");\t\t}`)),
+            ]), ...codeExample(java(`int number = 7;\n
+        if (number % 2 == 0) {\n\t\t\tSystem.out.println("The number is even.");\n\t\t} else {\n\t\t\tSystem.out.println("The number is odd.");\n\t\t}`)),
             ...outputExample(`The number is odd.`, [
                 'The variable `number` contains the value `7`.',
                 'The modulo operator (`%`) calculates the remainder after division.',
@@ -149,7 +149,7 @@ export const JavaConditionals: Components[] = [TD(
                 '**`condition2`** - Second Boolean expression.',
                 '**Inner `{ }`** - Contains statements executed when the inner condition is true.',
                 '**Outer `{ }`** - Contains the nested conditional structure.'
-            ]), ...codeExample(java(`\t\tint age = 20;
+            ]), ...codeExample(java(`int age = 20;
 \t\tboolean hasID = true;\n
 \t\tif (age >= 18) {\n
 \t\t\tif (hasID) {
@@ -169,7 +169,7 @@ export const JavaConditionals: Components[] = [TD(
         'The `switch` statement is a conditional structure that allows a program to select one execution path from several possible alternatives based on the value of an expression.',
         'It is especially useful when comparing one variable against several specific values.'
     ], {
-            ...syntax(SWITCH, switchComponents), ...codeExample(java(`\t\tint day = 3;\n\n\t\tswitch (day) {\n
+            ...syntax(SWITCH, switchComponents), ...codeExample(java(`int day = 3;\n\n\t\tswitch (day) {\n
 \t\t\tcase 1:\n\t\t\t\tSystem.out.println("Monday");\n\t\t\t\tbreak;\n
 \t\t\tcase 2:\n\t\t\t\tSystem.out.println("Tuesday");\n\t\t\t\tbreak;\n
 \t\t\tcase 3:\n\t\t\t\tSystem.out.println("Wednesday");\n\t\t\t\tbreak;\n
@@ -196,7 +196,7 @@ export const JavaConditionals: Components[] = [TD(
                 '**`valueIfTrue`** - Value selected when the condition is true.',
                 '**`:`** - Separates the true and false results.',
                 '**`valueIfFalse`** - Value selected when the condition is false.'
-            ]), codeExamples: [code(java(`\t\tint age = 20;\n
+            ]), codeExamples: [code(java(`int age = 20;\n
 \t\tString result = (age >= 18)
 \t\t                ? "Adult"
 \t\t                : "Minor";\n
@@ -227,7 +227,7 @@ System.out.println(result);`, null, 'Equivalent `if-else` version')],
         'This example combines conditional statements to demonstrate how Java makes decisions in a practical program.',
         '**Scenario:** A program evaluates a student\'s numerical grade and displays the corresponding remark.'
     ], {
-        ...codeExample(java(`\t\tint grade = 92;\n
+        ...codeExample(java(`int grade = 92;\n
 \t\tif (grade >= 90 && grade <= 100) {\n\t\t    System.out.println("Grade: A\\nRemark: Excellent");
 \t\t} else if (grade >= 80 && grade < 90) {\n\t\t    System.out.println("Grade: B\\nRemark: Very Good");
 \t\t} else if (grade >= 75 && grade < 80) {\n\t\t    System.out.println("Grade: C\\nRemark: Passed");
@@ -299,7 +299,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
 ), {
     title: 'Examples of Java Switch Statement', lists: [TDSCOE(
         'Simple Switch Statement', 'A simple switch statement checks a variable against several possible values and executes the matching case.', ``,
-        java(`\t\tint number = 2;\n\n\t\tswitch (number) {
+        java(`int number = 2;\n\n\t\tswitch (number) {
 \t\t\tcase 1:\n\t\t\t\tSystem.out.println("One");\n\t\t\t\tbreak;\n
 \t\t\tcase 2:\n\t\t\t\tSystem.out.println("Two");\n\t\t\t\tbreak;\n
 \t\t\tcase 3:\n\t\t\t\tSystem.out.println("Three");\n\t\t\t\tbreak;\n
@@ -314,7 +314,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
         ]
     ), TDSCOE(
         'Switch Statement with Default Case', 'The `default` case executes when none of the specified case values matches the expression.', ``,
-        java(`\t\tint number = 5;\n\n\t\tswitch (number) {
+        java(`int number = 5;\n\n\t\tswitch (number) {
 \t\t\tcase 1:\n\t\t\t\tSystem.out.println("Monday");\n\t\t\t\tbreak;\n
 \t\t\tcase 2:\n\t\t\t\tSystem.out.println("Tuesday");\n\t\t\t\tbreak;\n
 \t\t\tcase 3:\n\t\t\t\tSystem.out.println("Wednesday");\n\t\t\t\tbreak;\n
@@ -327,7 +327,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
         ]
     ), TDSCOE(
         'Switch Statement Using String', 'A switch statement can evaluate a `String` variable and compare it with different text values.', ``,
-        java(`\t\tString grade = "A";\n\n\t\tswitch (grade) {
+        java(`String grade = "A";\n\n\t\tswitch (grade) {
 \t\t\tcase "A":\n\t\t\t\tSystem.out.println("Excellent");\n\t\t\t\tbreak;\n
 \t\t\tcase "B":\n\t\t\t\tSystem.out.println("Very Good");\n\t\t\t\tbreak;\n
 \t\t\tcase "C":\n\t\t\t\tSystem.out.println("Good");\n\t\t\t\tbreak;\n
@@ -342,7 +342,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
         ]
     ), TDSCOE(
         'Switch Statement Using Character', 'A switch statement can evaluate a `char` variable and execute a case that matches its character value.', ``,
-        java(`\t\tchar letter = 'B';\n\n\t\tswitch (letter) {
+        java(`char letter = 'B';\n\n\t\tswitch (letter) {
 \t\t\tcase 'A':\n\t\t\t\tSystem.out.println("Apple");\n\t\t\t\tbreak;\n
 \t\t\tcase 'B':\n\t\t\t\tSystem.out.println("Banana");\n\t\t\t\tbreak;\n
 \t\t\tcase 'C':\n\t\t\t\tSystem.out.println("Cherry");\n\t\t\t\tbreak;\n
@@ -356,7 +356,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
         ]
     ), TDSCOE(
         'Switch Statement with Multiple Cases', 'Multiple case labels can share the same statements when different values should produce the same result.', ``,
-        java(`\t\tint day = 6;\n\n\t\tswitch (day) {
+        java(`int day = 6;\n\n\t\tswitch (day) {
 \t\t\tcase 1:\n\t\t\tcase 2:\n\t\t\tcase 3:\n\t\t\tcase 4:\n\t\t\tcase 5:\n\t\t\t\tSystem.out.println("Weekday");\n\t\t\t\tbreak;\n
 \t\t\tcase 6:\n\t\t\tcase 7:\n\t\t\t\tSystem.out.println("Weekend");\n\t\t\t\tbreak;\n
 \t\t\tdefault:\n\t\t\t\tSystem.out.println("Invalid day");\n\t\t}`), `Weekend`, [
@@ -369,7 +369,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
         ]
     ), TDSCOE(
         'Switch Statement Without Break', 'A switch statement without a `break` may continue executing the statements under subsequent case labels. This behavior is called *fall-through*.', ``,
-        java(`\t\tint number = 1;\n\n\t\tswitch (number) {
+        java(`int number = 1;\n\n\t\tswitch (number) {
 \t\t\tcase 1:\n\t\t\t\tSystem.out.println("One");\n
 \t\t\tcase 2:\n\t\t\t\tSystem.out.println("Two");\n
 \t\t\tcase 3:\n\t\t\t\tSystem.out.println("Three");\n
@@ -406,7 +406,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
     lists: [TDE('A. Switch Statement Using Arrow Syntax (**`->`**)', 
         'Arrow syntax is a modern form of switch statement that uses `->` instead of `:`. It does not require `break` to prevent fall-through between cases.', {
             ...syntax(`switch (expression) {\n    case value1 -> statement1;\n    case value2 -> statement2;\n    case value3 -> statement3;\n    default -> statement4;\n}`),
-            ...codeExample(java(`\t\tint day = 2;\n\n\t\tswitch (day) {
+            ...codeExample(java(`int day = 2;\n\n\t\tswitch (day) {
 \t\t\tcase 1 -> System.out.println("Monday");
 \t\t\tcase 2 -> System.out.println("Tuesday");
 \t\t\tcase 3 -> System.out.println("Wednesday");
@@ -422,7 +422,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
     ), TDE('B. Switch Expression', 
         'A switch expression is a modern form of switch that returns a value. Unlike a traditional switch statement, it can be assigned directly to a variable.', {
             ...syntax(`dataType variable = switch (expression) {\n\tcase value1 -> result1;\n\tcase value2 -> result2;\n\tdefault -> result3;\n};`),
-            ...codeExample(java(`\t\tint day = 2;\n\n\t\tString result = switch (day) {
+            ...codeExample(java(`int day = 2;\n\n\t\tString result = switch (day) {
 \t\t\tcase 1 -> "Monday";\n\t\t\tcase 2 -> "Tuesday";\n\t\t\tcase 3 -> "Wednesday";\n\t\t\tdefault -> "Invalid day";
 \t\t};\n\n\t\tSystem.out.println(result);`)),
             ...outputExample(`Tuesday`, [
@@ -436,7 +436,7 @@ export const JavaSwitch: Components[] = [TDE('What is Java Switch Statement?', [
 \tcase value1 -> {\n\t\t// Statements\n\t\tyield result1;\n\t}\n
 \tcase value2 -> {\n\t\t// Statements\n\t\tyield result2;\n\t}\n
 \tdefault -> {\n\t\tyield result3;\n\t}\n};`),
-            ...codeExample(java(`\t\tint number = 2;\n\n\t\tString result = switch (number) {
+            ...codeExample(java(`int number = 2;\n\n\t\tString result = switch (number) {
 \t\t\tcase 1 -> {\n\t\t\t\tyield "One";\n\t\t\t}\n
 \t\t\tcase 2 -> {\n\t\t\t\tyield "Two";\n\t\t\t}\n
 \t\t\tdefault -> {\n\t\t\t\tyield "Unknown";\n\t\t\t}

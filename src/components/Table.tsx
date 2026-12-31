@@ -2,7 +2,7 @@ import { Explanation } from "./Explanation";
 
 interface TableTemplate {
     equalWidth: boolean;
-    maxheight: number;
+    // maxheight: number;
     caption: string;
     th: React.ReactNode[];
     td: React.ReactNode[][];
@@ -26,8 +26,8 @@ export const Table = ({ table, rowHeader }: { table: TableType, rowHeader?: bool
             {table.caption && <h3 className="text-xl font-semibold">{table.caption}</h3>}
 
             {/* Scrollable container with max height */}
-            <div className={`rounded-xl shadow-lg border border-[var(--full-color-200)] ${table.maxheight ? `overflow-auto`: ''}`}
-                style={table.maxheight ? { "--max-height": `${table.maxheight}px` } as React.CSSProperties : undefined}>
+            {/*style={table.maxheight ? { "--max-height": `${table.maxheight}px` } as React.CSSProperties : undefined}*/}
+            <div className={`rounded-xl shadow-lg border border-[var(--full-color-200)] overflow-auto`}>
                 <table className={`w-full text-left text-sm ${table.equalWidth ? "table-fixed" : "table-auto"} bg-[var(--full-color-100)]`}>
                     {/* Table Head */}
                     {table.th && (<thead className="border-[var(--full-color-400)]">

@@ -57,7 +57,7 @@ const TopSearchBar = () => {
             <div className='flex h-[30px] bg-white rounded-[10px]'>
                 <input type='text' className="bg-[var(--full-color)] p-[10px] w-full border-none" placeholder="Search"  
                        onChange={(e) => {setInputText(e.target.value.toLowerCase()); setIsFocused(true);}} onFocus={() => setIsFocused(true)}/>
-                <button className="w-[30px] border-none">🔍︎</button>
+                <button className="w-[30px] border-none bg-[var(--full-color-100)]">🔍︎</button>
             </div>
             
             {(inputText && isFocused) && (<div className={`${inputText ? `block`: 'hidden'} mt-[10px] z-20 h-[400px] overflow-auto`}>
@@ -97,7 +97,7 @@ const TopHorizontalNavBar = () => {
                         <NavLink
                             key={`${catIdx}-${listIdx}`}
                             to={`${listItem.path}/introduction`}
-                            className="inner-card min-w-[100px] text-center transition duration-100 grid place-items-center"
+                            className="inner-card min-w-[100px] text-center transition duration-100 grid place-items-center bg-[var(--full-color-100)]"
                             style={({ isActive }) => activeStyle({ isActive, color: listItem.mainColor })}
                             onClick={() => window.scrollTo({ top: 0 })}
                         >

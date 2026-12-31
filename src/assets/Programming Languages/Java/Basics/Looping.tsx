@@ -27,19 +27,19 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
                 '**Loop body** - Contains the statements to be repeated.',
                 '**`{ }`** - Encloses the loop body.'
             ]), description: 'Display Numbers 1 to 5', 
-            ...codeExample(java(`\t\tfor (int i = 1; i <= 5; i++) {\n\t\t\tSystem.out.println(i);\n\t\t}`)),
+            ...codeExample(java(`for (int i = 1; i <= 5; i++) {\n\t\t\tSystem.out.println(i);\n\t\t}`)),
             ...outputExample(`1\n2\n3\n4\n5`, [
                 '`int i = 1` initializes the variable `i` with a value of 1.', '`i <= 5` checks whether the value of `i` is less than or equal to 5.', '`System.out.println(i)` displays the current value of `i`.',
                 '`i++` increases the value of `i` by 1.', 'The process repeats until `i` becomes 6.', 'Since 6 is greater than 5, the loop terminates.'
             ])
         }, {description: 'Display Even Numbers from 2 to 10',
-            ...codeExample(java(`\t\tfor (int i = 2; i <= 10; i += 2) {\n\t\t\tSystem.out.println(i);\n\t\t}`)),
+            ...codeExample(java(`for (int i = 2; i <= 10; i += 2) {\n\t\t\tSystem.out.println(i);\n\t\t}`)),
             ...outputExample(`2\n4\n6\n8\n10`, [
                 '`int i = 2` starts the loop at 2.', '`i <= 10` allows the loop to continue while the value is at most 10.',
                 '`i += 2` increases the value by 2 after every iteration.', 'The program displays only even numbers from 2 to 10.'
             ])
         }, {description: 'Calculate the Sum of Numbers 1 to 5',
-            ...codeExample(java(`\t\tint sum = 0;\n\n\t\tfor (int i = 1; i <= 5; i++) {\n\t\t\tsum += i;\n\t\t}\n\n\t\tSystem.out.println("Sum: " + sum);`)),
+            ...codeExample(java(`int sum = 0;\n\n\t\tfor (int i = 1; i <= 5; i++) {\n\t\t\tsum += i;\n\t\t}\n\n\t\tSystem.out.println("Sum: " + sum);`)),
             ...outputExample(`Sum: 15`, [
                 'The loop adds each number from 1 through 5 to the `sum` variable.',
                 'The calculation is: `1 + 2 + 3 + 4 + 5 = **15**`',
@@ -59,19 +59,19 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
                 '**Update** (`i++;`) - Changes the loop variable to eventually terminate the loop.',
                 '**`{ }`** - Encloses the statements inside the loop.'
             ]), description: 'Display Numbers 1 to 5',
-            ...codeExample(java(`\t\tint i = 1;\n\n\t\twhile (i <= 5) {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti++;\n\t\t}`)),
+            ...codeExample(java(`int i = 1;\n\n\t\twhile (i <= 5) {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti++;\n\t\t}`)),
             ...outputExample(`1\n2\n3\n4\n5`, [
                 '`int i = 1` initializes the variable.', '`while (i <= 5)` checks whether the condition is true.', '`System.out.println(i)` displays the current number.',
                 '`i++` increases the value of `i` by 1.', 'The loop repeats until `i` becomes 6.', 'The condition becomes false, so the loop stops.'
             ])
         }, {description: 'Display Numbers 5 to 1 (Countdown)',
-            ...codeExample(java(`\t\tint i = 5;\n\n\t\twhile (i >= 1) {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti--;\n\t\t}`)),
+            ...codeExample(java(`int i = 5;\n\n\t\twhile (i >= 1) {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti--;\n\t\t}`)),
             ...outputExample(`5\n4\n3\n2\n1`, [
                 '`int i = 5` starts the countdown at 5.', '`i >= 1` checks whether the number is at least 1.',
                 '`i--` decreases the value by 1 after each iteration.', 'When `i` becomes 0, the condition becomes false and the loop terminates.'
             ])
         }, {description: 'Calculate the Sum of Numbers 1 to 5',
-            ...codeExample(java(`\t\tint i = 1;\n\t\tint sum = 0;\n\n\t\twhile (i <= 5) {\n\t\t\tsum += i;\n\t\t\ti++;\n\t\t}\n\n\t\tSystem.out.println("Sum: " + sum);`)),
+            ...codeExample(java(`int i = 1;\n\t\tint sum = 0;\n\n\t\twhile (i <= 5) {\n\t\t\tsum += i;\n\t\t\ti++;\n\t\t}\n\n\t\tSystem.out.println("Sum: " + sum);`)),
             ...outputExample(`Sum: 15`, [
                 'The while loop adds the current value of `i` to `sum` and increases `i` by 1.',
                 'The calculation is: `0 + 1 + 2 + 3 + 4 + 5 = **15**`',
@@ -91,20 +91,20 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
                 '**Condition** (`i <= 5`) - Determines whether the loop repeats.',
                 '**`;`**  - Terminates the do-while statement.'
             ]), description: 'Display Numbers 1 to 5',
-            ...codeExample(java(`\t\tint i = 1;\n\n\t\tdo {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti++;\n\n\t\t} while (i <= 5);`)),
+            ...codeExample(java(`int i = 1;\n\n\t\tdo {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti++;\n\n\t\t} while (i <= 5);`)),
             ...outputExample(`1\n2\n3\n4\n5`, [
                 '`int i = 1` initializes the variable.', '`do` begins executing the loop body.', '`System.out.println(i)` displays the current number.',
                 '`i++` increases the value by 1.', '`while (i <= 5)` checks whether the loop should repeat.', 'When `i` becomes 6, the condition becomes false and the loop terminates.'
             ])
         }, {description: 'Execute the Loop Even When the Condition Is False',
-            ...codeExample(java(`\t\tint i = 10;\n\n\t\tdo {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti++;\n\n\t\t} while (i <= 5);`)),
+            ...codeExample(java(`int i = 10;\n\n\t\tdo {\n\t\t\tSystem.out.println(i);\n\n\t\t\ti++;\n\n\t\t} while (i <= 5);`)),
             ...outputExample(`10`, [
                 'The variable `i` starts at 10.', 'The `do` block executes before the condition is checked.', 'The value 10 is displayed.',
                 '`i++` changes the value to 11.', 'The condition `i <= 5` is false.', 'The loop terminates.',
                 '**Important:** Even though the condition was false from the beginning, the do-while loop executed once.'
             ])
         }, {description: 'Calculate the Sum of Numbers 1 to 5',
-            ...codeExample(java(`\t\tint i = 1;\n\t\tint sum = 0;\n\n\t\tdo {\n\t\t\tsum += i;\n\t\t\ti++;\n\n\t\t} while (i <= 5);\n\n\t\tSystem.out.println("Sum: " + sum);`)),
+            ...codeExample(java(`int i = 1;\n\t\tint sum = 0;\n\n\t\tdo {\n\t\t\tsum += i;\n\t\t\ti++;\n\n\t\t} while (i <= 5);\n\n\t\tSystem.out.println("Sum: " + sum);`)),
             ...outputExample(`Sum: 15`, [
                 'The loop executes its body, adds the current value of `i` to `sum`, and increments `i`.',
                 'It repeats until the condition becomes false. The final calculated sum is 15.'
@@ -122,7 +122,7 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
                 '**`arrayOrCollection`** (`numbers`) - The group of elements to traverse. ',
                 '**Loop body** - Contains the statements executed for each element.'
             ]), description: 'Display All Elements of an Array',
-            ...codeExample(java(`\t\tint[] numbers = {10, 20, 30, 40, 50};\n\n\t\tfor (int number : numbers) {\n\t\t\tSystem.out.println(number);\n\t\t}`)),
+            ...codeExample(java(`int[] numbers = {10, 20, 30, 40, 50};\n\n\t\tfor (int number : numbers) {\n\t\t\tSystem.out.println(number);\n\t\t}`)),
             ...outputExample(`10\n20\n30\n40\n50`, [
                 '`int[] numbers` declares an integer array.',
                 '`{10, 20, 30, 40, 50}` contains the array elements.',
@@ -132,10 +132,10 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
                 'The loop automatically moves to the next element until all elements have been processed.'
             ])
         }, {description: 'Display Names from an Array',
-            ...codeExample(java(`\t\tString[] names = {"John", "Maria", "David"};\n\n\t\tfor (String name : names) {\n\t\t\tSystem.out.println(name);\n\t\t}`)),
+            ...codeExample(java(`String[] names = {"John", "Maria", "David"};\n\n\t\tfor (String name : names) {\n\t\t\tSystem.out.println(name);\n\t\t}`)),
             ...outputExample(`John\nMaria\nDavid`, 'The enhanced for loop accesses each string stored in the `names` array and displays it individually.')
         }, {description: 'Calculate the Sum of Array Elements',
-            ...codeExample(java(`\t\tint[] numbers = {10, 20, 30, 40};\n\n\t\tint sum = 0;\n\n\t\tfor (int number : numbers) {\n\t\t\tsum += number;\n\t\t}\n\n\t\tSystem.out.println("Total: " + sum);`)),
+            ...codeExample(java(`int[] numbers = {10, 20, 30, 40};\n\n\t\tint sum = 0;\n\n\t\tfor (int number : numbers) {\n\t\t\tsum += number;\n\t\t}\n\n\t\tSystem.out.println("Total: " + sum);`)),
             ...outputExample(`Total: 100`, ['The loop retrieves each element and adds it to the `sum` variable.', '`10 + 20 + 30 + 40 = **100**`', 'The final output is 100.'])
         }]
     )]
@@ -167,21 +167,17 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
             '**Update** - Changes the loop variables after each iteration.',
             '**Loop body** - Contains the statements to execute.'
         ]), description: 'Display a Number Pattern',
-        ...codeExample(java(`\t\tfor (int i = 1; i <= 3; i++) {\n\n\t\t\tfor (int j = 1; j <= 3; j++) {\n\t\t\t\tSystem.out.print(j + " ");\n\t\t\t}\n\n\t\t\tSystem.out.println();\n\t\t}`)),
+        ...codeExample(java(`for (int i = 1; i <= 3; i++) {\n\n\t\t\tfor (int j = 1; j <= 3; j++) {\n\t\t\t\tSystem.out.print(j + " ");\n\t\t\t}\n\n\t\t\tSystem.out.println();\n\t\t}`)),
         ...outputExample(`1 2 3\n1 2 3\n1 2 3`, [
-            'The outer loop runs three times.',
-            'Every time the outer loop executes, the inner loop runs three times.',
-            'The inner loop displays numbers 1, 2, and 3.',
-            '`System.out.println()` moves the output to the next line after each inner loop finishes.',
+            'The outer loop runs three times.', 'Every time the outer loop executes, the inner loop runs three times.',
+            'The inner loop displays numbers 1, 2, and 3.', '`System.out.println()` moves the output to the next line after each inner loop finishes.',
             'Therefore, the program displays three rows containing the numbers 1, 2, and 3.'
         ])
     }, {description: 'Display a Triangle Pattern',
-        ...codeExample(java(`\t\tfor (int i = 1; i <= 5; i++) {\n\n\t\t\tfor (int j = 1; j <= i; j++) {\n\t\t\t\tSystem.out.print("* ");\n\t\t\t}\n\n\t\t\tSystem.out.println();\n\t\t}`)),
+        ...codeExample(java(`for (int i = 1; i <= 5; i++) {\n\n\t\t\tfor (int j = 1; j <= i; j++) {\n\t\t\t\tSystem.out.print("* ");\n\t\t\t}\n\n\t\t\tSystem.out.println();\n\t\t}`)),
         ...outputExample(`*\n* *\n* * *\n* * * *\n* * * * *`, [
-            'The outer loop controls the number of rows.',
-            'The inner loop controls the number of asterisks per row.',
-            '`j <= i` makes the number of asterisks increase with every row.',
-            '`System.out.println()` moves the output to a new line.',
+            'The outer loop controls the number of rows.', 'The inner loop controls the number of asterisks per row.',
+            '`j <= i` makes the number of asterisks increase with every row.', '`System.out.println()` moves the output to a new line.',
             'The result is a triangle pattern made of asterisks.'
         ])
     }]
@@ -191,13 +187,13 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
         'The two important loop control statements are `break` and `continue`.'
     ]), lists: [
         TDSCOE('Break Statement', 'The `break` statement immediately terminates the loop, even if its condition is still true.', `break;`,
-            java(`\t\tfor (int i = 1; i <= 10; i++) {\n\n\t\t\tif (i == 5) {\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\tSystem.out.println(i);\n\t\t}`), 
+            java(`for (int i = 1; i <= 10; i++) {\n\n\t\t\tif (i == 5) {\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\tSystem.out.println(i);\n\t\t}`), 
             `1\n2\n3\n4`, [
                 'The loop starts at 1.', 'The program checks whether `i == 5`.', 'When `i` reaches 5, the `break` statement executes.',
                 'The loop terminates immediately.', 'Numbers 5 through 10 are not displayed.'
             ]
         ), TDSCOE('Continue Statement', 'The `continue` statement skips the remaining statements in the current iteration and proceeds to the next iteration of the loop.', `continue;`,
-            java(`\t\tfor (int i = 1; i <= 5; i++) {\n\n\t\t\tif (i == 3) {\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\tSystem.out.println(i);\n\t\t}`), 
+            java(`for (int i = 1; i <= 5; i++) {\n\n\t\t\tif (i == 3) {\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\tSystem.out.println(i);\n\t\t}`), 
             `1\n2\n4\n5`, [
                 'The loop starts at 1.', 'The program checks whether `i == 3`.', 'When `i` reaches 3, `continue` skips the printing statement.',
                 'The loop proceeds to the next iteration.', 'The numbers 1, 2, 4, and 5 are displayed.'
@@ -214,7 +210,7 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
         'It can occur in `for`, `while`, and `do-while` loops.'
     ], {
         syntaxes: [codeSyntax(`for (;;) {\n\t// Statements\n}`, null, 'For loop'), codeSyntax(`while (true) {\n\t// Statements\n}`, null, 'While loop')],
-        ...codeExample(java(`\t\tint i = 1;\n\n\t\twhile (i <= 5) {\n\t\t\tSystem.out.println(i);\n\t\t}`)),
+        ...codeExample(java(`int i = 1;\n\n\t\twhile (i <= 5) {\n\t\t\tSystem.out.println(i);\n\t\t}`)),
         ...outputExample(`1\n1\n1\n1\n1\n...`, [
             'The variable `i` is initialized to 1, but it is never incremented.',
             'Therefore, `i <= 5` remains true, and the loop continues indefinitely.',
@@ -224,24 +220,17 @@ export const JavaLooping: Components[] = [TD('What are Java Looping Statements?'
 ), {
     ...TD('Summary of Java Looping Syntaxes', 'This section provides a quick reference for memorizing Java looping statements.'), ...table(
         ['Loop type', 'General syntax'],
-        [['For loop', 'for (int i = 0; i < 5; i++) { }'],
-        ['While loop', 'while (condition) { }'],
-        ['Do-while loop', 'do { } while (condition);'],
-        ['Enhanced for loop', 'for (int x : array) { }'],
-        ['Nested loop', 'for (...) { for (...) { } }'],
-        ['Break', 'break;'], ['Continue', 'continue;']]
+        [['For loop', 'for (int i = 0; i < 5; i++) { }'], ['While loop', 'while (condition) { }'],
+        ['Do-while loop', 'do { } while (condition);'], ['Enhanced for loop', 'for (int x : array) { }'],
+        ['Nested loop', 'for (...) { for (...) { } }'], ['Break', 'break;'], ['Continue', 'continue;']]
     )
 }, {
     ...TD('Practical Applications of Java Loops', 'Java looping statements are used in many programming tasks.'), ...table(
         ['Application', 'Appropriate loop', 'Example'],
-        [['Counting numbers', 'For', 'Display 1–100'],
-        ['Countdown', 'While', 'Display 10–1'],
-        ['Menu-driven programs', 'Do-while', 'Repeat a menu'],
-        ['Array traversal', 'Enhanced for', 'Display array elements'],
-        ['Pattern printing', 'Nested for', 'Display triangles'],
-        ['Repeated calculations', 'For or while', 'Calculate a sum'],
-        ['Skipping selected values', 'Continue', 'Skip even numbers'],
-        ['Stopping at a condition', 'Break', 'Stop when a value is found']]
+        [['Counting numbers', 'For', 'Display 1–100'], ['Countdown', 'While', 'Display 10–1'],
+        ['Menu-driven programs', 'Do-while', 'Repeat a menu'], ['Array traversal', 'Enhanced for', 'Display array elements'],
+        ['Pattern printing', 'Nested for', 'Display triangles'], ['Repeated calculations', 'For or while', 'Calculate a sum'],
+        ['Skipping selected values', 'Continue', 'Skip even numbers'], ['Stopping at a condition', 'Break', 'Stop when a value is found']]
     )
 }, links([
     '[Dev.java – Control Flow Statements](https://dev.java/learn/language/constructs/basics/controlling-flow/?utm_source=chatgpt.com) — Official Java learning resource covering for loops and enhanced for loops.',

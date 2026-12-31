@@ -1,1100 +1,303 @@
 import { type Components } from "../../../../components/Documentation"
+import { codeExample, codeSyntax, java, links, outputExample, syntax, table, TD, TDE } from "../../../../components/Reusable"
 
-export const JavaClassesAndObjects: Components[] = [
-    {
-        title: "Java Classes and Objects",
-        definitions: [
-            "The foundational constructs of Java's object-oriented programming model, where a class serves as a blueprint and an object is a runtime instance of that blueprint.",
-            "A class is a reference type declared with the `class` keyword that encapsulates fields and methods, while an object is an instance of a class created via the `new` operator, occupying heap memory and accessed through a reference variable[citation:4][citation:5].",
-            "A class is like a cookie cutter — it defines the shape. An object is the actual cookie made from that cutter. You can make many cookies (objects) from one cutter (class), and each cookie can have its own decorations (data)."
-        ],
-        lists: [
-            {
-                title: "Class Definition",
-                definitions: [
-                    "A class declaration serves as the blueprint or template that specifies the structure and behavior of objects.",
-                    "A class declaration (JLS §8.1) introduces a reference type with a body containing field declarations, method declarations, and other members; it may include modifiers, type parameters, and an extends clause[citation:1][citation:7].",
-                    "Writing a class is like drawing a plan for a house — it describes what the house will have (rooms, doors) and what you can do in it, but it's not an actual house until you build one."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "General syntax of a class declaration",
-                                    code: `[modifiers] class ClassName [extends Superclass] [implements Interfaces] {
-    // field declarations
-    // constructor declarations
-    // method declarations
-}`,
-                                    explanations: [
-                                        "`modifiers` include access modifiers (public, private, protected) and other modifiers (final, abstract)[citation:1].",
-                                        "`class` is the keyword that declares a class.",
-                                        "`ClassName` must match the filename if the class is public[citation:8].",
-                                        "The body `{ }` contains members: fields, constructors, and methods[citation:7]."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "A simple class definition",
-                                codeExamples: [
-                                    {
-                                        description: "Complete program defining and using a Book class",
-                                        code: `public class Book {
-    // Fields (attributes)
-    String title;
-    String author;
-    int pages;
-    boolean available;
-    
-    // Method (behavior)
-    void displayInfo() {
-        System.out.println("Title: " + title);
-        System.out.println("Author: " + author);
-        System.out.println("Pages: " + pages);
-        System.out.println("Available: " + available);
+export const JavaClassesAndObjects: Components[] = [TD('What are Java Classes and Objects?', [
+    'Java is an object-oriented programming (OOP) language. One of its fundamental concepts is the use of **classes and objects** to organize program data and behavior.',
+    'Classes and objects allow programmers to represent real-world entities, such as students, employees, vehicles, and products, in a computer program.',
+    'For example, a student has information (name, age, and student number) and behaviors (studying, taking exams, and attending classes). Java can represent these characteristics using a class and its objects.'
+]), TDE('Definition of a Class', [
+        'A class in Java is a blueprint, template, or model used to create objects. It defines the properties (attributes or fields) and behaviors (methods) that objects created from it can have.',
+        'A class describes what an object contains and what it can do, but the class itself is not an individual object.',
+        <>A `Student` class can define the following:<ul>
+            <li>Name</li><li>Age</li><li>Student ID</li><li>Display student information</li>
+        </ul></>,
+        'These properties and behaviors serve as a template for creating individual student objects.'
+    ], {
+        ...syntax(`class ClassName {\n\n\t// Attributes or fields\n\tdataType variableName;\n\n\t// Methods\n\treturnType methodName() {\n\t\t// Statements\n\t}\n}`, [
+            '**`class`** - Keyword used to declare a class.', '**`ClassName`** - Name assigned to the class.', '**`{ }`** - Curly braces that enclose the class body.', '**`dataType`** - Specifies the type of data a variable can store.',
+            '**`variableName`** - Name of an attribute or field.', '**`returnType`** - Specifies the type of value a method returns, or `void` if it returns nothing.', '**`methodName`** - Name assigned to a method.', 
+            '**Statements** - Instructions executed when a method is called.',
+        ]), 
+        ...codeExample(java(`System.out.println("Name: " + name);\n\t\tSystem.out.println("Age: " + age);`, '', `String name;\n\tint age;`, 'Student'), [
+            'This code only declares a class named `Student`. It defines two attributes (`name` and `age`) and one method (`displayInfo()`).',
+            'No object has been created, and the method has not been called. Therefore, the program does not display anything.'
+        ])
     }
-    
-    public static void main(String[] args) {
-        // Create an object using the class as blueprint
-        Book myBook = new Book();\n
-        myBook.title = "Effective Java";
-        myBook.author = "Joshua Bloch";
-        myBook.pages = 400;
-        myBook.available = true;
-        
-        myBook.displayInfo();
+), TDE('Definition of an Object', [
+    'An object in Java is an instance of a class. It is a concrete entity created from a class that contains its own data (state) and can perform actions through the methods defined by its class.',
+    'An object represents an individual instance of the class.',
+    <>For example, if `Student` is a class, the following can be objects:<ul>
+        <li>Student 1: John, age 20</li><li>Student 2: Maria, age 19</li><li>Student 3: James, age 21</li>
+    </ul></>,
+    'All three objects are created from the same `Student` class, but each can have different attribute values.'
+    ], {
+        ...syntax(`ClassName objectName = new ClassName();`, [
+            '**`ClassName`** - Specifies the class from which the object will be created.',
+            '**`objectName`** - Variable used to refer to the object.',
+            '**`=`** - Assignment operator that assigns the object reference to the variable.',
+            '**`new`** - Keyword used to create a new object.',
+            '**`ClassName()`** - Calls the class constructor to initialize the object.',
+            '**`;`** - Marks the end of the Java statement.', <>The statement has three important stages:<ol>
+                <li><b>Declaration:</b> Declares a reference variable.</li>
+                <li><b>Instantiation:</b> Uses `new` to create an object.</li>
+                <li><b>Initialization:</b> Calls the constructor to initialize the object.</li>
+            </ol></>
+        ]), 
+        ...codeExample(java(`Student student1 = new Student();\n\n\t\tstudent1.displayInfo();`, '', `String name = "John";
+\tint age = 20;\n\n\tvoid displayInfo() {\n\t\tSystem.out.println("Name: " + name);\n\t\tSystem.out.println("Age: " + age);\n\t}`), [
+            '`Student` declares the class.',
+            '`name` and `age` are the class attributes.',
+            '`displayInfo()` displays the student\'s information.',
+            '`main()` is the entry point of this standalone Java application.',
+            '`new Student()` creates a new Student object.',
+            '`student1` stores a reference to the newly created object.',
+            '`student1.displayInfo()` calls the object\'s method.'
+        ]), ...outputExample(`Name: John\nAge: 20`, 'The output displays the values assigned to the object\'s attributes.')
     }
-}`,
-                                        explanations: [
-                                            "Line 1: `public class Book` declares a public class named Book.",
-                                            "Lines 3-6: Four fields define the data each Book object will hold.",
-                                            "Lines 9-14: `displayInfo()` is an instance method that prints the object's state[citation:4].",
-                                            "Line 18: `new Book()` creates an object from the class blueprint[citation:5].",
-                                            "Lines 19-22: Fields are assigned values for this specific object.",
-                                            "Line 24: The method is called on the object."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Title: Effective Java
-Author: Joshua Bloch
-Pages: 400
-Available: true`,
-                                    explanations: [
-                                        "The object `myBook` holds the values assigned to its fields.",
-                                        "`displayInfo()` reads those field values and prints them.",
-                                        "Output confirms the class defined the structure and the object held specific data."
-                                    ]
-                                },
-                                explanations: [
-                                    "The class defines what a Book is (fields and methods).",
-                                    "The object is a specific Book with its own values.",
-                                    "Methods operate on the object's own data when called via the reference."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Modeling domain entities in business applications (Customer, Order, Product).",
-                            "Defining data structures for algorithms (Node for linked lists, Tree for BSTs).",
-                            "Creating UI components in desktop applications (Button, Panel, Window).",
-                            "Representing records in database-mapped applications (Employee, Invoice)."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Classes and Objects - https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html",
-                            "Java Language Specification §8.1: Class Declarations - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Object Creation",
-                definitions: [
-                    "The process of instantiating a class using the `new` keyword, which allocates memory on the heap and invokes a constructor.",
-                    "Object creation via the `new` operator (JLS §15.9) allocates memory for a new object, initializes fields to default values, invokes the specified constructor, and returns a reference to the new object[citation:5][citation:11].",
-                    "Building an actual object from the class blueprint. When you use `new`, Java reserves memory, sets up the object, and gives you back a reference so you can use it."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "General syntax of object creation",
-                                    code: `ClassName variableName = new ClassName(arguments);`,
-                                    explanations: [
-                                        "`ClassName` on the left declares the reference variable type.",
-                                        "`variableName` is the name of the reference variable.",
-                                        "`new` is the operator that creates the object[citation:5].",
-                                        "`ClassName(arguments)` is the constructor call that initializes the object.",
-                                        "The reference to the new object is assigned to the variable."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Object creation with different constructors",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating default and parameterized construction",
-                                        code: `public class Student {
-    String name;
-    int id;
-    double gpa;
-    
-    // No-arg constructor
-    public Student() {
-        this.name = "Unknown";
-        this.id = 0;
-        this.gpa = 0.0;
+), TDE('Attributes or Fields in Java', [
+    'Attributes, also called fields or member variables, are variables declared inside a class but outside its methods and constructors. They store the data or characteristics of an object.',
+    <>For example, a `Car` class may have the following attributes:<ul><li>Brand</li><li>Model</li><li>Color</li><li>Speed</li></ul></>
+    ], {
+        ...syntax(`dataType attributeName;`, ['**`dataType`** - Determines the kind of data the attribute stores.', '**`attributeName`** - Identifies the attribute.', '**`;`** - Terminates the declaration.']),
+        ...codeExample(java(`Car car1 = new Car();\n
+\t\tcar1.brand = "Toyota";\n\t\tcar1.color = "Black";\n\t\tcar1.year = 2024;\n
+\t\tSystem.out.println("Brand: " + car1.brand);\n\t\tSystem.out.println("Color: " + car1.color);\n\t\tSystem.out.println("Year: " + car1.year);`, '', `String brand;\n\tString color;\n\tint year;`, 'Car'), [
+        '`brand`, `color`, and `year` are attributes of the `Car` class.',
+        '`new Car()` creates a Car object.',
+        'The dot operator (`.`) accesses the object\'s attributes.',
+        'The assignment operator (`=`) assigns values to the attributes.',
+        '`System.out.println()` displays the assigned values.'
+    ]), ...outputExample(`Brand: Toyota\nColor: Black\nYear: 2024`, '**Important:** Each object has its own instance fields. Changing one object\'s instance field does not automatically change the corresponding field of another object.')
     }
-    
-    // Parameterized constructor
-    public Student(String name, int id, double gpa) {
-        this.name = name;
-        this.id = id;
-        this.gpa = gpa;
-    }
-    
-    void display() {
-        System.out.println(name + " (ID: " + id + ", GPA: " + gpa + ")");
-    }
-    
-    public static void main(String[] args) {
-        // Using no-arg constructor
-        Student s1 = new Student();
-        s1.display();
-        
-        // Using parameterized constructor
-        Student s2 = new Student("Alice", 101, 3.8);
-        s2.display();
-    }
-}`,
-                                        explanations: [
-                                            "Lines 3-5: Three instance fields.",
-                                            "Lines 8-12: No-arg constructor initializes fields to defaults[citation:10].",
-                                            "Lines 15-19: Parameterized constructor uses `this` to distinguish fields from parameters[citation:8].",
-                                            "Line 27: `new Student()` invokes the no-arg constructor.",
-                                            "Line 31: `new Student(\"Alice\", 101, 3.8)` invokes the parameterized constructor."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Unknown (ID: 0, GPA: 0.0)
-Alice (ID: 101, GPA: 3.8)`,
-                                    explanations: [
-                                        "The no-arg constructor set defaults: name=\"Unknown\", id=0, gpa=0.0.",
-                                        "The parameterized constructor set the values passed as arguments.",
-                                        "Output confirms both constructors produced correctly initialized objects."
-                                    ]
-                                },
-                                explanations: [
-                                    "The `new` operator creates a Student object and invokes the matching constructor.",
-                                    "Each object gets its own copy of instance fields.",
-                                    "Constructors ensure objects start in a valid state."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Creating DTO objects when receiving data from APIs or databases.",
-                            "Instantiating service classes in dependency injection frameworks.",
-                            "Building UI components dynamically at runtime.",
-                            "Creating temporary objects for computations or transformations."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Creating Objects - https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html",
-                            "Java Language Specification §15.9: Class Instance Creation Expressions - https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Object References",
-                definitions: [
-                    "Variables that hold the memory address of an object, allowing access to its members through dot notation.",
-                    "A reference variable (JLS §4.12.2) is a variable of a class type that stores a reference to an object on the heap; multiple reference variables can point to the same object[citation:5][citation:11].",
-                    "A reference is like a remote control pointed at a TV. The TV is the object; the remote (reference) lets you control it. You can have multiple remotes pointed at the same TV."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Declaration and assignment of reference variables",
-                                    code: `// Declare a reference variable (no object created yet)
-ClassName ref;
-
-// Create an object and assign its reference
-ref = new ClassName();
-
-// Access members through the reference
-ref.fieldName = value;
-ref.methodName();`,
-                                    explanations: [
-                                        "The declaration `ClassName ref;` creates a reference variable but no object[citation:11].",
-                                        "The assignment `ref = new ClassName();` creates an object and stores its reference.",
-                                        "Members are accessed using `ref.fieldName` or `ref.methodName()`[citation:4]."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Reference sharing and aliasing",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating that references point to the same object",
-                                        code: `public class ReferenceDemo {
-    int value;
-    
-    void setValue(int v) {
-        value = v;
-    }
-    
-    public static void main(String[] args) {
-        // Create one object
-        ReferenceDemo obj1 = new ReferenceDemo();
-        obj1.setValue(10);
-        
-        // Assign the reference to another variable
-        ReferenceDemo obj2 = obj1;  // obj2 points to the same object
-        
-        // Modify through obj2
-        obj2.setValue(20);
-        
-        // Both see the change because they reference the same object
-        System.out.println("obj1.value: " + obj1.value);
-        System.out.println("obj2.value: " + obj2.value);
-        
-        // Create a separate object
-        ReferenceDemo obj3 = new ReferenceDemo();
-        obj3.setValue(30);
-        
-        System.out.println("obj3.value: " + obj3.value);
-        System.out.println("obj1 == obj2: " + (obj1 == obj2));
-        System.out.println("obj1 == obj3: " + (obj1 == obj3));
-    }
-}`,
-                                        explanations: [
-                                            "Lines 8-9: One object is created and its value set to 10.",
-                                            "Line 12: `obj2 = obj1` copies the reference, so both point to the same object[citation:11].",
-                                            "Line 15: Modifying through `obj2` changes the shared object's value to 20.",
-                                            "Lines 18-19: Both references see the same value.",
-                                            "Line 22: A new, separate object is created.",
-                                            "Lines 25-26: Reference comparison shows `obj1` and `obj2` are the same object, while `obj1` and `obj3` are different."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `obj1.value: 20
-obj2.value: 20
-obj3.value: 30
-obj1 == obj2: true
-obj1 == obj3: false`,
-                                    explanations: [
-                                        "obj1 and obj2 point to the same object, so both show 20.",
-                                        "obj3 points to a separate object with value 30.",
-                                        "`==` returns true for obj1 and obj2 (same reference).",
-                                        "`==` returns false for obj1 and obj3 (different objects).",
-                                        "Output confirms reference semantics."
-                                    ]
-                                },
-                                explanations: [
-                                    "Reference assignment copies the address, not the object.",
-                                    "Multiple references to the same object share state.",
-                                    "`==` compares references, not content."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Passing objects to methods, where the method can modify the original object[citation:10].",
-                            "Storing objects in collections, where the collection holds references.",
-                            "Implementing linked data structures (linked lists, trees) where nodes reference other nodes.",
-                            "Managing object lifecycles in frameworks (e.g., Spring beans are references)."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Variables - https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html",
-                            "Oracle Java Tutorials: Creating Objects - https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Fields (Attributes/Variables)",
-                definitions: [
-                    "Data variables defined within a class that represent the properties or state of objects created from that class.",
-                    "Fields (JLS §8.3) are variables declared within a class body but outside any method, constructor, or initializer block; instance fields are non-static and unique to each object, while static fields belong to the class itself[citation:3][citation:9].",
-                    "Fields are the data an object holds. If a class is a blueprint for a car, the fields are things like color, speed, and fuel level."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Field declaration syntax",
-                                    code: `[accessModifier] [static] [final] dataType fieldName [= initializer];`,
-                                    explanations: [
-                                        "`accessModifier` controls visibility (private, public, protected, package-private).",
-                                        "`static` makes the field belong to the class rather than instances[citation:3].",
-                                        "`final` makes the field a constant that cannot be reassigned.",
-                                        "`dataType` is the type of value the field holds.",
-                                        "`fieldName` is the identifier for the field.",
-                                        "The initializer is optional; fields have default values if not initialized[citation:10]."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Instance fields with default initialization",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating field defaults and explicit initialization",
-                                        code: `public class FieldDemo {
-    // Instance fields with default values (not explicitly initialized)
-    int intField;        // default 0
-    double doubleField;  // default 0.0
-    boolean boolField;   // default false
-    String stringField;  // default null
-    
-    // Static field with explicit initializer
-    static int objectCount = 0;
-    
-    // Final field
-    final int id;
-    
-    public FieldDemo() {
-        id = ++objectCount;  // assign final field once
-    }
-    
-    void display() {
-        System.out.println("intField: " + intField);
-        System.out.println("doubleField: " + doubleField);
-        System.out.println("boolField: " + boolField);
-        System.out.println("stringField: " + stringField);
-        System.out.println("id: " + id);
-        System.out.println("objectCount: " + objectCount);
-    }
-    
-    public static void main(String[] args) {
-        FieldDemo obj1 = new FieldDemo();
-        obj1.display();
-        System.out.println("---");
-        
-        FieldDemo obj2 = new FieldDemo();
-        obj2.display();
-    }
-}`,
-                                        explanations: [
-                                            "Lines 3-6: Instance fields without initializers get default values[citation:10].",
-                                            "Line 9: `objectCount` is a static field shared by all instances[citation:3].",
-                                            "Line 12: `id` is a final field assigned in the constructor.",
-                                            "Line 15: Each construction increments the shared counter and assigns a unique id.",
-                                            "Lines 18-23: `display()` prints all field values for the object.",
-                                            "Lines 27-28: First object created; id=1.",
-                                            "Lines 31-32: Second object created; id=2."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `intField: 0
-doubleField: 0.0
-boolField: false
-stringField: null
-id: 1
-objectCount: 2
----
-intField: 0
-doubleField: 0.0
-boolField: false
-stringField: null
-id: 2
-objectCount: 2`,
-                                    explanations: [
-                                        "Default values are confirmed for uninitialized fields.",
-                                        "The first object received id=1; the second received id=2.",
-                                        "objectCount is 2 for both objects because it's static and shared.",
-                                        "Output confirms instance vs. static field behavior."
-                                    ]
-                                },
-                                explanations: [
-                                    "Fields without initializers receive default values based on type.",
-                                    "Final fields are assigned once, typically in the constructor.",
-                                    "Static fields are shared; instance fields are unique per object."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Modeling entity attributes in business applications (Customer.name, Account.balance).",
-                            "Tracking counters or shared configuration with static fields.",
-                            "Defining constants with static final fields.",
-                            "Storing computed values or cached results in instance fields."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Variables - https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html",
-                            "Java Language Specification §8.3: Field Declarations - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Methods",
-                definitions: [
-                    "Functions defined within a class that describe the actions or behaviors an object can perform.",
-                    "Methods (JLS §8.4) are members of a class declared with a return type, name, parameter list, and body; instance methods operate on the specific object they are invoked on, while static methods belong to the class[citation:4][citation:9].",
-                    "Methods are the things an object can do. If a class is a blueprint for a dog, methods might be bark(), eat(), and sleep()."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Method declaration syntax",
-                                    code: `[accessModifier] [static] returnType methodName(parameters) {
-    // method body
-    return value; // if returnType is not void
-}`,
-                                    explanations: [
-                                        "`accessModifier` controls visibility.",
-                                        "`static` makes the method a class method[citation:4].",
-                                        "`returnType` is the type of value returned or `void` if none.",
-                                        "`methodName` is the identifier following camelCase convention.",
-                                        "`parameters` are inputs the method accepts.",
-                                        "The body contains the executable statements."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Instance and static methods",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating both types of methods",
-                                        code: `public class Calculator {
-    // Instance field
-    private int memory;
-    
-    // Instance method: operates on this specific object
-    public void addToMemory(int value) {
-        memory += value;
-        System.out.println("Memory now: " + memory);
-    }
-    
-    public int getMemory() {
-        return memory;
-    }
-    
-    // Static method: belongs to the class
-    public static int add(int a, int b) {
-        return a + b;
-    }
-    
-    public static int multiply(int a, int b) {
-        return a * b;
-    }
-    
-    public static void main(String[] args) {
-        // Call static methods via class name
-        System.out.println("Static add: " + Calculator.add(5, 3));
-        System.out.println("Static multiply: " + Calculator.multiply(4, 7));
-        
-        // Create objects for instance methods
-        Calculator calc1 = new Calculator();
-        Calculator calc2 = new Calculator();
-        
-        calc1.addToMemory(10);
-        calc1.addToMemory(5);
-        
-        calc2.addToMemory(100);
-        
-        System.out.println("calc1 memory: " + calc1.getMemory());
-        System.out.println("calc2 memory: " + calc2.getMemory());
-    }
-}`,
-                                        explanations: [
-                                            "Line 3: `memory` is an instance field unique to each Calculator.",
-                                            "Lines 6-9: `addToMemory` modifies this object's memory field.",
-                                            "Line 12: `getMemory` reads this object's memory.",
-                                            "Lines 15-17: `add` is static and operates only on parameters[citation:4].",
-                                            "Lines 19-21: `multiply` is static.",
-                                            "Line 25: Static methods called via class name.",
-                                            "Lines 28-29: Two separate Calculator objects created.",
-                                            "Lines 31-32: calc1's memory modified independently.",
-                                            "Line 34: calc2's memory modified separately."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Static add: 8
-Static multiply: 28
-Memory now: 10
-Memory now: 15
-Memory now: 100
-calc1 memory: 15
-calc2 memory: 100`,
-                                    explanations: [
-                                        "Static methods work without any object.",
-                                        "calc1 accumulates 10 then 5, resulting in 15.",
-                                        "calc2 has its own memory starting at 0, then 100.",
-                                        "Each object's instance field is independent.",
-                                        "Output confirms instance methods operate on specific objects."
-                                    ]
-                                },
-                                explanations: [
-                                    "Static methods are utility functions that don't depend on object state.",
-                                    "Instance methods operate on the specific object they're called on.",
-                                    "Each object has its own copy of instance fields."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Business logic methods that compute values based on object state (calculateTotal, applyDiscount).",
-                            "Utility methods with static (Math.max, Arrays.sort).",
-                            "Accessor and mutator methods for encapsulation (getName, setName)[citation:5].",
-                            "Behavior methods that change object state (deposit, withdraw)."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Defining Methods - https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
-                            "Java Language Specification §8.4: Method Declarations - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Constructors",
-                definitions: [
-                    "Special methods invoked automatically during object creation to initialize the object's fields.",
-                    "A constructor (JLS §8.8) is a special member of a class with the same name as the class and no return type; it is invoked by the `new` operator to initialize the new object[citation:4][citation:10].",
-                    "A constructor is like a setup routine that runs automatically when you create an object. It puts the object into a valid starting state."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Constructor declaration syntax",
-                                    code: `[accessModifier] ClassName(parameters) {
-    // initialization statements
-}`,
-                                    explanations: [
-                                        "The constructor name must exactly match the class name[citation:4].",
-                                        "Constructors have no return type (not even void).",
-                                        "`parameters` provide values for initializing fields.",
-                                        "The body contains initialization logic."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Constructor overloading",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating multiple constructors",
-                                        code: `public class Rectangle {
-    double width;
-    double height;
-    
-    // No-arg constructor
-    public Rectangle() {
-        this(1.0, 1.0);  // calls the two-arg constructor
-    }
-    
-    // One-arg constructor
-    public Rectangle(double side) {
-        this(side, side);  // calls the two-arg constructor
-    }
-    
-    // Two-arg constructor
-    public Rectangle(double width, double height) {
-        this.width = width;
-        this.height = height;
-    }
-    
-    double area() {
-        return width * height;
-    }
-    
-    public static void main(String[] args) {
-        Rectangle r1 = new Rectangle();
-        Rectangle r2 = new Rectangle(5.0);
-        Rectangle r3 = new Rectangle(3.0, 4.0);
-        
-        System.out.println("r1 area: " + r1.area());
-        System.out.println("r2 area: " + r2.area());
-        System.out.println("r3 area: " + r3.area());
-    }
-}`,
-                                        explanations: [
-                                            "Lines 3-4: Two instance fields.",
-                                            "Lines 7-9: No-arg constructor delegates to two-arg with defaults.",
-                                            "Lines 12-14: One-arg constructor delegates for a square.",
-                                            "Lines 17-20: Two-arg constructor assigns both fields.",
-                                            "Line 24: `area()` computes width * height.",
-                                            "Lines 27-29: Three objects created with different constructors.",
-                                            "Lines 31-33: Each object's area computed."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `r1 area: 1.0
-r2 area: 25.0
-r3 area: 12.0`,
-                                    explanations: [
-                                        "r1 uses defaults 1.0 x 1.0 = 1.0.",
-                                        "r2 uses 5.0 x 5.0 = 25.0.",
-                                        "r3 uses 3.0 x 4.0 = 12.0.",
-                                        "Output confirms constructor overloading works correctly."
-                                    ]
-                                },
-                                explanations: [
-                                    "Constructor overloading provides multiple ways to create objects.",
-                                    "`this()` delegates to another constructor to avoid duplication.",
-                                    "The no-arg constructor is only available if explicitly defined or no constructors are defined."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Creating objects with required vs. optional parameters (full constructor and simplified constructor).",
-                            "Validating input in constructors to prevent invalid objects.",
-                            "Deep copying objects by constructing a new object from an existing one.",
-                            "Initializing complex objects with computed values."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Providing Constructors for Your Classes - https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html",
-                            "Java Language Specification §8.8: Constructor Declarations - https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Object State",
-                definitions: [
-                    "The current values stored in an object's instance fields at any given moment.",
-                    "Object state refers to the combination of all instance field values of an object at a point in time; it is manipulated through instance methods and persists as long as the object exists[citation:5].",
-                    "The state of an object is its current data — like the score in a game, the fuel level in a car, or the balance in a bank account."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "State is stored in fields and accessed through methods",
-                                    code: `class ObjectName {
-    // Fields define what state can exist
-    dataType field1;
-    dataType field2;
-    
-    // Methods can read or modify state
-    void modifyState(dataType newValue) {
-        field1 = newValue;  // changes state
-    }
-    
-    dataType readState() {
-        return field1;  // reads state
-    }
-}`,
-                                    explanations: [
-                                        "Fields define the possible state dimensions.",
-                                        "Mutator methods change the state.",
-                                        "Accessor methods read the state.",
-                                        "Each object has its own state."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Tracking object state changes",
-                                codeExamples: [
-                                    {
-                                        description: "Demonstrating state changes over time",
-                                        code: `public class BankAccount {
-    private double balance;
-    private String owner;
-    
-    public BankAccount(String owner, double initialBalance) {
-        this.owner = owner;
-        this.balance = initialBalance;
-    }
-    
-    public void deposit(double amount) {
-        balance += amount;
-        System.out.println("Deposited " + amount + ". New balance: " + balance);
-    }
-    
-    public void withdraw(double amount) {
-        if (amount <= balance) {
-            balance -= amount;
-            System.out.println("Withdrew " + amount + ". New balance: " + balance);
-        } else {
-            System.out.println("Insufficient funds for withdrawal of " + amount);
+), {...TDE('Methods in Java', [
+    'A method is a block of code that performs a specific task. Methods define the behavior or actions that an object can perform.',
+    <>For example, a `Car` object may have methods such as:<ul><li>`startEngine()`</li><li>`stopEngine()`</li><li>`accelerate()`</li><li>`brake()`</li></ul></>,
+    'Methods help organize code, reduce repetition, and make programs easier to maintain.'
+    ], {
+        ...syntax(`accessModifier returnType methodName(parameters) {\n    // Statements\n\n    return value;\n}`, [
+            'For a method that does not return a value, use `void`.',
+            '**`accessModifier`** - Determines where the method can be accessed.',
+            '**`returnType`** - Specifies the type of value returned by the method.',
+            '**`methodName`** - Identifies the method.',
+            '**`parameters`** - Values accepted by the method.',
+            '**`{ }`** - Encloses the method body.',
+            '**`return`** - Sends a result back to the calling code.'
+        ]), ...codeExample(java(`Calculator calc = new Calculator();\n
+\t\tint result = calc.add(10, 5);\n
+\t\tSystem.out.println("Sum: " + result);`, '', `int add(int a, int b) {\n\n\t\treturn a + b;\n\t}`, 'Calculator'), [
+            '`Calculator` is the class name.',
+            '`add()` is a method that accepts two integer parameters.',
+            '`int` indicates that the method returns an integer.',
+            '`return a + b` calculates and returns the sum.',
+            '`calc` is an object of the Calculator class.',
+            '`calc.add(10, 5)` calls the method and passes two arguments.',
+            '`result` stores the returned value.'
+        ]), ...outputExample(`Sum: 15`, 'The output is `15` because 10 + 5 = 15.')
+    }), lists: [ // Types of Methods Based on Return Values
+        TDE('A. Void Method', 'A void method performs an operation without returning a value.', {...codeExample(`void greet() {\n\tSystem.out.println("Hello, Java!");\n}`)}),
+        TDE('B. Method with a Return Value', 'A method with a return type sends a value back to the calling code.', {...codeExample(`int getAge() {\n\treturn 20;\n}`)}),
+    ]
+}, {
+    ...TDE('Constructors in Java', [
+        'A constructor is a special member of a class used to initialize newly created objects. It is automatically called when an object is created using the `new` keyword.',
+        'A constructor has the same name as its class and does not have a return type, not even `void`.'
+        ], {
+            ...syntax(`class ClassName {\n\tClassName() {\n\t\t// Initialization statements\n\t}\n}`, [
+                '**`ClassName`** - Must have the same name as the class.',
+                '**`()`** - Contains the constructor parameters, if any.',
+                '**`{ }`** - Encloses the constructor body.',
+                '**Initialization statements** - Assign initial values to object attributes.'
+            ])
+        } // Types of Constructors
+    ), lists: [TDE('A. Default Constructor', 'A default constructor is the no-argument constructor automatically supplied by the Java compiler when a class declares no constructor.', {
+            ...codeExample(java(`Student s1 = new Student();\n
+\t\tSystem.out.println(s1.name);
+\t\tSystem.out.println(s1.age);`, '', `String name;\n\tint age;`, 'Student')),
+            ...outputExample(`null\n0`, [
+                '`new Student()` creates a Student object.',
+                'No constructor is explicitly declared, so the compiler provides a default no-argument constructor.',
+                'The instance field `name` receives its default value of `null`.',
+                'The instance field `age` receives its default value of `0`.'
+            ]), explanation: 'Note: If you declare your own constructor, Java no longer automatically supplies this compiler-provided default constructor.'
         }
-    }
-    
-    public double getBalance() {
-        return balance;
-    }
-    
-    public static void main(String[] args) {
-        BankAccount account = new BankAccount("Alice", 1000.0);
-        System.out.println("Initial balance: " + account.getBalance());
-        
-        account.deposit(500.0);
-        account.withdraw(200.0);
-        account.withdraw(2000.0);
-        
-        System.out.println("Final balance: " + account.getBalance());
-    }
-}`,
-                                        explanations: [
-                                            "Line 3: `balance` field holds the account's state.",
-                                            "Lines 6-8: Constructor sets initial state.",
-                                            "Lines 11-13: `deposit` changes state by increasing balance.",
-                                            "Lines 15-22: `withdraw` changes state if sufficient funds exist.",
-                                            "Line 24: `getBalance` reads current state.",
-                                            "Line 28: Initial state set to 1000.0.",
-                                            "Lines 30-32: State changes through method calls."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Initial balance: 1000.0
-Deposited 500.0. New balance: 1500.0
-Withdrew 200.0. New balance: 1300.0
-Insufficient funds for withdrawal of 2000.0
-Final balance: 1300.0`,
-                                    explanations: [
-                                        "Initial state: balance = 1000.0.",
-                                        "After deposit: balance = 1500.0.",
-                                        "After withdrawal: balance = 1300.0.",
-                                        "Second withdrawal fails due to insufficient funds; state unchanged.",
-                                        "Final balance confirms state changes were tracked correctly."
-                                    ]
-                                },
-                                explanations: [
-                                    "Object state evolves as methods are called.",
-                                    "Validation in methods prevents invalid state transitions.",
-                                    "The object's state persists between method calls."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Tracking user session state in web applications.",
-                            "Managing game character state (health, position, inventory).",
-                            "Maintaining shopping cart contents in e-commerce.",
-                            "Monitoring device state in IoT applications (temperature, status)."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Object-Oriented Programming Concepts - https://docs.oracle.com/javase/tutorial/java/concepts/"
-                        ]
-                    }
-                ]
-            },
-            {
-                title: "Object Behavior",
-                definitions: [
-                    "The actions an object can perform, determined by the methods defined in its class.",
-                    "Object behavior refers to the set of instance methods that can be invoked on an object; these methods define what the object can do and how it responds to messages[citation:4][citation:5].",
-                    "Behavior is what an object can do — like a dog's bark() method or a car's drive() method."
-                ],
-                sublists: [
-                    {
-                        header: "Syntax",
-                        syntax: {
-                            codeExamples: [
-                                {
-                                    description: "Behavior is defined by methods",
-                                    code: `class ObjectName {
-    // Fields define state
-    dataType field;
-    
-    // Methods define behavior
-    returnType action(parameters) {
-        // behavior logic
-    }
-}
-
-// Behavior is invoked through the object
-ObjectName obj = new ObjectName();
-obj.action(arguments);`,
-                                    explanations: [
-                                        "Methods define what the object can do.",
-                                        "Behavior is invoked via dot notation on an object reference[citation:4].",
-                                        "Methods can read or modify the object's state."
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    {
-                        header: "Examples",
-                        examples: [
-                            {
-                                description: "Object behavior with state changes",
-                                codeExamples: [
-                                    {
-                                        description: "A Light switch demonstrating behavior",
-                                        code: `public class Light {
-    private boolean isOn;
-    private int brightness;
-    
-    public Light() {
-        this.isOn = false;
-        this.brightness = 50;
-    }
-    
-    // Behavior: turn on
-    public void turnOn() {
-        isOn = true;
-        System.out.println("Light is ON at brightness " + brightness);
-    }
-    
-    // Behavior: turn off
-    public void turnOff() {
-        isOn = false;
-        System.out.println("Light is OFF");
-    }
-    
-    // Behavior: adjust brightness
-    public void setBrightness(int level) {
-        if (level >= 0 && level <= 100) {
-            brightness = level;
-            System.out.println("Brightness set to " + brightness);
-        } else {
-            System.out.println("Invalid brightness: " + level);
+    ), TDE('B. No-Argument Constructor', 'A no-argument constructor is a constructor explicitly written by the programmer that does not accept any parameters.', {
+            ...codeExample(java(`Student s1 = new Student();\n
+\t\tSystem.out.println("Name: " + s1.name);
+\t\tSystem.out.println("Age: " + s1.age);`, '', `String name;\n\tint age;\n\n\tStudent() {\n\t\tname = "John";\n\t\tage = 20;\n\t}`, 'Student')),
+            ...outputExample(`Name: John\nAge: 20`, 'The constructor automatically executes when `new Student()` creates an object. It initializes the student\'s name to John and age to 20.')
         }
+    ), TDE('C. Parameterized Constructor', 'A parameterized constructor is a constructor that accepts parameters to initialize an object with specific values when it is created.', {
+            ...syntax(`ClassName(dataType parameter1, dataType parameter2) {\n\n    // Initialization statements\n}`),
+            ...codeExample(java(`Student s1 = new Student("Maria", 19);\n
+\t\tSystem.out.println("Name: " + s1.name);
+\t\tSystem.out.println("Age: " + s1.age);`, '', `String name;\n\tint age;\n\n\tStudent(String n, int a) {\n\n\t\tname = n;\n\t\tage = a;\n\t}`, 'Student')),
+            ...outputExample(`Name: Maria\nAge: 19`, [
+                '`Student(String n, int a)` declares a parameterized constructor.',
+                '`n` receives `"Maria"`.', '`a` receives `19`.',
+                '`name = n` assigns the name to the object\'s attribute.',
+                '`age = a` assigns the age to the object\'s attribute.',
+                '`new Student("Maria", 19)` creates and initializes the object.'
+            ])
+        }
+    ), {title: 'Comparison of Constructor Types', ...table(
+        ['Constructor', 'Description'],
+        [['Compiler-provided default', 'Automatically supplied if no constructor is declared.'],
+        ['No-argument', 'Explicitly written without parameters.'],
+        ['Parameterized', 'Accepts parameters to initialize an object.'],]
+    )}]
+}, TDE('The `this` Keyword in Java', 'The `this` keyword refers to the current object of a class. It is commonly used to distinguish instance variables from constructor or method parameters when they have the same names.', {
+        ...syntax(`this.variableName = parameterName;`, [
+            '**`this`** - Refers to the current object.',
+            '**`.`** - Member access operator.',
+            '**`variableName`** - Instance variable belonging to the current object.',
+            '**`parameterName`** - Value received by the constructor or method.',
+            '**`=`** - Assigns the parameter value to the instance variable.'
+        ]), ...codeExample(java(`Student s1 = new Student("James", 21);\n\n\t\ts1.display();`, '', `String name;\n\tint age;\n
+\tStudent(String name, int age) {\n\t\tthis.name = name;\n\t\tthis.age = age;\n\t}\n
+\tvoid display() {\n\t\tSystem.out.println("Name: " + this.name);\n\t\tSystem.out.println("Age: " + this.age);\n\t}`, 'Student')), ...outputExample(`Name: James\nAge: 21`, [
+            'In the constructor, both the parameters and instance variables have the same names.',
+            '- `this.name` refers to the object\'s instance variable.',
+            '- `name` refers to the constructor parameter.',
+            '- `this.age` refers to the object\'s instance variable.',
+            '- `age` refers to the constructor parameter.',
+            'The `this` keyword ensures that the correct variables are accessed and assigned.'
+        ])
     }
-    
-    // Behavior: check status
-    public String status() {
-        return isOn ? "ON at " + brightness : "OFF";
+), TDE('Multiple Objects in Java', 'Multiple objects refer to two or more separate instances created from the same class. Each object has its own instance variables and can store different information.', {
+        ...syntax(`ClassName object1 = new ClassName();\nClassName object2 = new ClassName();`), 
+        ...codeExample(java(`Student s1 = new Student("John", 20);\n\t\tStudent s2 = new Student("Maria", 19);\n\t\tStudent s3 = new Student("James", 21);\n
+\t\ts1.display();\n\t\ts2.display();\n\t\ts3.display();`, '', `String name;
+\tint age;\n
+\tStudent(String name, int age) {\n\t\tthis.name = name;\n\t\tthis.age = age;\n\t}\n
+\tvoid display() {\n\t\tSystem.out.println(name + " - " + age);\n\t}`, 'Student')),
+        ...outputExample(`John - 20\nMaria - 19\nJames - 21`, [
+            '`Student` is the class.',
+            '`s1`, `s2`, and `s3` are separate object reference variables.',
+            'Each `new Student()` creates a different object.',
+            'Each object has its own `name` and `age`.',
+            'Calling `display()` on each object prints its individual information.'
+        ]), explanation: 'This demonstrates how one class can be used to create multiple objects with different values.'
     }
-    
-    public static void main(String[] args) {
-        Light lamp = new Light();
-        System.out.println("Initial: " + lamp.status());    // Initial: OFF
-        
-        lamp.turnOn();               // Light is ON at brightness 50
-        lamp.setBrightness(75);      // Brightness set to 75
-        lamp.setBrightness(150);     // Invalid brightness: 150
-        lamp.turnOff();              // Light is OFF
-        
-        System.out.println("Final: " + lamp.status());      // Final: OFF
+), {...TD('Static and Instance Members', 'Java class members can be categorized as static members and instance members.'), lists: [
+    TDE('A. Static Members', 'Static members belong to the class itself rather than to individual objects. A static variable is shared by all objects of that class.', {
+        ...syntax(`static dataType variableName;`)
+    }), TDE('B. Instance Members', 'Instance members belong to individual objects. Each object has its own copy of an instance variable.', {
+        ...syntax(`dataType variableName;`), 
+        ...codeExample(java(`Student s1 = new Student("John");\n\t\tStudent s2 = new Student("Maria");\n
+\t\ts1.display();\n\t\ts2.display();`, '', `String name;\n\n\tstatic String school = "ABC University";\n\n\tStudent(String name) {\n\t\tthis.name = name;\n\t}\n\n\tvoid display() {\n\t\tSystem.out.println(name + " - " + school);\n\t}`, 'Student')),
+        ...outputExample(`John - ABC University\nMaria - ABC University`, [
+            '`name` is an instance variable, so each object has its own name.',
+            '`school` is a static variable, so both objects share the same school value.',
+            '`s1` and `s2` have different names but the same school.'
+        ])
+    })]
+}, TDE('Access Modifiers in Java', [
+    'Access modifiers are keywords that determine the accessibility or visibility of classes, attributes, constructors, and methods. Java has four main access levels.',
+    <>Types of Access Modifiers<ul>
+        <li><b>`public`:</b> Accessible from any class, subject to module and package accessibility.</li>
+        <li><b>`private`:</b> Accessible only within the declaring class.</li>
+        <li><b>`protected`:</b> Accessible within the same package and by subclasses, subject to inheritance access rules.</li>
+        <li><b>Default (no modifier):</b> Accessible within the same package.</li>
+    </ul></>
+    ], {
+        ...syntax(`public class Student {\n\tprivate String name;\n\n\tpublic void display() {\n\t\tSystem.out.println(name);\n\t}\n}`), 
+        ...codeExample(java(`Student s1 = new Student();\n\n\t\ts1.display();`, '', `private String name = "John";\n\n\tpublic void display() {\n\t\tSystem.out.println("Name: " + name);\n\t}`, 'Student')),
+        ...outputExample(`Name: John`, [
+            '`private String name` prevents direct access to the name field from outside the Student class.',
+            '`public void display()` allows other classes to call the display method.',
+            '`s1.display()` calls the public method, which can access the private field internally.'
+        ]), explanation: 'Access modifiers help implement **encapsulation**, which protects an object\'s internal data from unauthorized direct access.'
     }
-}`,
-                                        explanations: [
-                                            "Lines 3-4: Fields define state (isOn, brightness).",
-                                            "Lines 8-11: `turnOn` is a behavior that changes state.",
-                                            "Lines 14-17: `turnOff` is another behavior.",
-                                            "Lines 20-27: `setBrightness` validates input before changing state.",
-                                            "Lines 30-32: `status` reads state and returns a description.",
-                                            "Lines 35-41: Behaviors are invoked on the lamp object."
-                                        ]
-                                    }
-                                ],
-                                outputExample: {
-                                    outputCode: `Initial: OFF
-Light is ON at brightness 50
-Brightness set to 75
-Invalid brightness: 150
-Light is OFF
-Final: OFF`,
-                                    explanations: [
-                                        "Initial state is OFF.",
-                                        "turnOn() changes state and prints confirmation.",
-                                        "setBrightness(75) succeeds; setBrightness(150) fails validation.",
-                                        "turnOff() changes state back to OFF.",
-                                        "Final status confirms state after all behaviors."
-                                    ]
-                                },
-                                explanations: [
-                                    "Behaviors (methods) define what the object can do.",
-                                    "Some behaviors modify state; others just report it.",
-                                    "Validation in behaviors prevents invalid state."
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        header: "Real-World Cases",
-                        definitions: [
-                            "Service methods in business logic layers (processOrder, calculateTax).",
-                            "UI event handlers in graphical applications (onClick, onHover).",
-                            "Data access methods in repository classes (save, findById).",
-                            "Utility methods in helper classes (formatDate, validateEmail)."
-                        ]
-                    },
-                    {
-                        header: "References",
-                        references: [
-                            "Oracle Java Tutorials: Defining Methods - https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
-                            "Oracle Java Tutorials: Object-Oriented Programming Concepts - https://docs.oracle.com/javase/tutorial/java/concepts/"
-                        ]
-                    }
-                ]
-            }
-        ]
+), TDE('Object Reference Variables and the Dot Operator', [
+    'An object reference variable is a variable that stores a reference to an object rather than the object\'s actual contents.',
+    'The dot operator (`.`) is used to access accessible fields and methods through that reference.'
+    ], {
+        syntaxes: [codeSyntax(`objectName.attributeName;`, '', 'Accessing an attribute'), codeSyntax(`objectName.methodName();`, '', 'Calling a method')], 
+        ...codeExample(java(`Car car1 = new Car();\n
+\t\tSystem.out.println(car1.brand);\n
+\t\tcar1.start();`, '', `String brand = "Toyota";\n\n\tvoid start() {\n\t\tSystem.out.println("Car is starting.");\n\t}`, 'Car')),
+        ...outputExample(`Toyota\nCar is starting.`, [
+            '`car1` is an object reference variable.', '`car1.brand` accesses the brand attribute.',
+            '`car1.start()` calls the start method.', 'The dot operator connects the object reference to its accessible members.'
+        ])
     }
-]/*[
-    {
-                title: 'What is a Class?',
-                definitions: [
-                    <span>A <strong>class</strong> in Java is a <u>blueprint or template</u> for creating objects.</span>,
-                    <span>It defines fields (variables) and methods (functions) that describe an object’s properties and behaviors.</span>
-                ], 
-                lists: [
-                {
-                    title: 'Class Attributes',
-                    definitions: [
-                        <span><strong>Attributes</strong> also called fields or variables.</span>,
-                        <span>They are variables defined inside a class but <strong>outside methods</strong>.</span>,
-                        <span>They represent the <strong>state or properties</strong> of objects.</span>,
-                    ],
-                    example: {
-                        codeExamples: [
-                            {
-                                description: 'Syntax',
-                                code: `class ClassName {
-    dataType variableName;
-}\n\n`
-                            }, {
-                                description: 'Usage',
-                                code: `class Car {
-    String brand; 
-    int year; 
-}`
-                            }
-                        ],
-                        explanations: [
-    `brand and year are attributes of the Car class.`,
-    `Each object created from Car has its own brand and year values.`,
-]
-                    }
-                }, {
-                    title: 'Class Methods',
-                    definitions: [
-                        <span>They are functions declared <strong>inside a class</strong>. </span>,
-                        <span>They represent the <strong>behavior</strong> of a class.</span>,
-                    ],
-                    example: {
-                        codeExamples: [
-                            {
-                                description: 'Syntax',
-                                code: `class ClassName {
-    dataType functionName() {
-        // method body;
+), TDE('Complete Java Classes and Objects Example', [
+    'The following program combines the major concepts discussed in this research: classes, objects, attributes, constructors, methods, and multiple objects.',
+    '**Scenario:** Create a student information program that stores and displays information about two students.'
+    ], {
+        ...codeExample(java(`// Creating objects\n\t\tStudent student1 = new Student("John", 20, "BSIT");\n\t\tStudent student2 = new Student("Maria", 19, "BSCS");\n
+\t\t// Calling methods\n\t\tstudent1.displayInfo();\n\t\tstudent2.displayInfo();`, '', `// Attributes\n\tString name;\n\tint age;\n\tString course;\n
+    // Parameterized constructor\n\tStudent(String name, int age, String course) {\n\t\tthis.name = name;\n\t\tthis.age = age;\n\t\tthis.course = course;\n\t}\n
+    // Method
+    void displayInfo() {\n\t\tSystem.out.println("Student Name: " + name);\n\t\tSystem.out.println("Age: " + age);\n\t\tSystem.out.println("Course: " + course);
+\t\tSystem.out.println("-------------------");\n\t}`, 'Student'), [
+            '**`class Student`** - Declares the Student class.',
+            '**`String name`** - Stores the student\'s name.',
+            '**`int age`** - Stores the student\'s age.',
+            '**`String course`** - Stores the student\'s course.',
+            '**`Student(...)`** - Initializes each student object.',
+            '**`this.name = name`** - Assigns the constructor parameter to the instance variable.',
+            '**`displayInfo()`** - Displays the student\'s information.',
+            '**`main()`** - Starting point of the application.',
+            '**`new Student(...)`** - Creates a new Student object.',
+            '**`student1` and `student2`** - Reference variables for separate objects.',
+            '**`displayInfo()`** - Executes the display method for each object.'
+        ]),
+        ...outputExample(`Student Name: John\nAge: 20\nCourse: BSIT\n-------------------\nStudent Name: Maria\nAge: 19\nCourse: BSCS\n-------------------`, [
+            'The `Student` class serves as a blueprint for creating student objects. The program creates two separate objects with different information using the same parameterized constructor.',
+            'Each object stores its own attributes, while the `displayInfo()` method performs the same operation for both objects.',
+            'This demonstrates the primary purpose of Java classes and objects: creating reusable structures that organize data and behavior.'
+        ])
     }
-}`,
-                            }, {
-                                description: 'Usage',
-                                code: `class Car {
-    void displayInfo() {
-        System.out.println(brand + " - " + year);
-    }
-}`,
-                            }
-                        ], explanations: [
-                            `displayInfo() is a method that prints the attributes of a Car.`, 
-                            `Methods usually act on the class’s attributes.`,
-                            `A class does not hold actual data until an object is created.`
-                        ]
-                    }
-                }
-            ]
-            }, {
-                title: 'What is an Object?',
-                definition: <span>An <strong>object</strong> is an instance of a class. it has its own values for the fields and can use the class’s methods.</span>,
-                example: {
-                    codeExample: {
-                        code: `public class Main {
-    public static void main(String[] args) {
-        Car myCar = new Car();      // Create an Object
-
-        myCar.brand = "Toyota";     // It assigns a value to the attribute
-        myCar.year = 2022;
-        myCar.displayInfo();        // Calls the method
-    }
-}`
-                    },
-                    outputExample: {outputCode: 'Toyota - 2022'},
-                    explanations: [
-                        `new Car() creates an object in heap memory.`,
-                        `Each object has its own copies of the fields.`
-                    ]
-                }
-            }
-]*/
+), {...TD('Java Classes and Objects Cheat Sheet', 'Use this table as a quick reference when studying or writing Java programs.'), ...table(
+        ['Concept', 'Syntax / Keyword', 'Purpose'],
+        [['Class', '`class Student { }`', 'Defines a blueprint.'],
+        ['Object', '`new Student()`', 'Creates an object.'],
+        ['Attribute', '`String name;`', 'Stores object information.'],
+        ['Method', '`void display() { }`', 'Defines an action.'],
+        ['Constructor', '`Student() { }`', 'Initializes an object.'],
+        ['Parameterized constructor', '`Student(String name) { }`', 'Initializes an object using parameters.'],
+        ['`this` keyword', '`this.name = name;`', 'Refers to the current object.'],
+        ['Static variable', '`static int count;`', 'Shares data across objects.'],
+        ['Instance variable', '`int age;`', 'Stores individual object data.'],
+        ['Public modifier', '`public`', 'Allows accessible external access.'],
+        ['Private modifier', '`private`', 'Restricts access to the declaring class.'],
+        ['Protected modifier', '`protected`', 'Provides package and subclass access.'],
+        ['Dot operator', '`student.name`', "Accesses an object's member."],
+        ['Return statement', '`return value;`', 'Returns a value from a method.'],
+        ['Void', '`void display()`', 'Declares a method with no return value.'],])
+}, {...TD('Difference Between Classes and Objects', 'This is one of the most important distinctions in Java.'), ...table(
+        ['Class', 'Object'],
+        [['A blueprint or template.', 'An instance of a class.'],
+        ['Defines attributes and methods.', 'Contains actual values and uses methods.'],
+        ['Declared using the `class` keyword.', 'Commonly created using the `new` keyword.'],
+        ['Does not represent an individual instance.', 'Represents an individual instance.'],
+        ['One class can create many objects.', 'Each object is a separate instance.'],
+        ['Example: `Student`', 'Example: `student1`, `student2`'],]), lists: [{definition: <>Simple real-world analogy:
+        <ul>
+            <li><b>Class: House</b> (The blueprint defining the structure and features of a house.)</li>
+            <li><b>Object: Actual house</b> (A constructed instance based on the blueprint.)</li>
+            <li>A single blueprint can be used to construct multiple houses. Similarly, one Java class can be used to create multiple objects.</li>
+        </ul></>}]
+}, TD('Advantages of Using Classes and Objects', [
+    '**Code Reusability** – A class can be used to create multiple objects without rewriting the same structure.',
+    '**Organization** – Related data and methods are grouped together.',
+    '**Encapsulation** – Data can be protected through access modifiers and controlled methods.',
+    '**Maintainability** – Programs are easier to modify and update.',
+    '**Modularity** – Large programs can be divided into smaller, manageable classes.',
+    '**Scalability** – New objects and classes can be added as program requirements grow.'
+]), links([
+    '[Oracle Java Tutorials – Classes and Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html?utm_source=chatgpt.com) – Covers class declarations, fields, methods, constructors, and object creation.',
+    '[Oracle – Summary of Creating and Using Classes and Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/summaryclasses.html?utm_source=chatgpt.com) – Explains class structure, static and instance members, and object references.',
+    '[Oracle – Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/objects.html?utm_source=chatgpt.com) – Discusses objects and how they interact through methods.',
+    '[Oracle – Creating Objects](https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html?utm_source=chatgpt.com) – Explains declaration, instantiation, and initialization.',
+    '[Dev.java – Object-Oriented Programming](https://dev.java/learn/language/oop/classes/?utm_source=chatgpt.com) – Explains object state, behavior, and encapsulation.',
+    '[Oracle – Object-Oriented Programming Concepts](https://docs.oracle.com/javase/tutorial/java/concepts/index.html?utm_source=chatgpt.com) – Introduces classes, objects, inheritance, and interfaces.'
+])]
+/*
+## **17. Conclusion**
+Java classes and objects are fundamental concepts of object-oriented programming. A class acts as a blueprint that defines the attributes and methods of its objects, while an object is an actual instance created from that class.
+Through constructors, programmers can initialize objects with specific values. Through methods, objects can perform different actions. The `this` keyword helps identify the current object, while access modifiers control access to class members.
+Understanding these concepts provides the foundation for more advanced Java topics, including **encapsulation, inheritance, polymorphism, and abstraction**.
+**Recommended next topic:** Java's four pillars of Object-Oriented Programming (OOP), with definitions, syntax, components, examples, outputs, and explanations.
+*/

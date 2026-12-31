@@ -16,7 +16,6 @@ export interface FormProps {
 
 interface TableTemplate {
     equalWidth: boolean;
-    maxheight: number;
     caption: string;
     th: React.ReactNode[];
     td: React.ReactNode[][];

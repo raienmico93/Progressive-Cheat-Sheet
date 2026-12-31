@@ -8,7 +8,6 @@ export const CSSPseudoClasses: Components[] = [
     }
 ]
 
-
 const button = `button {\n    padding: 10px; \n    background-color: #ccc; \n}`
 const hover = `${button}\n\nbutton:hover {\n    background-color: black;\n    color: white;\n}`
 const PSC1 = styled.button`${hover}`

@@ -25,7 +25,7 @@ type ListsWithButtons = Partial<{
     lists: Partial<ComponentsTemplate>[];
 }>
 
-interface ComponentsTemplate extends Definition {
+export interface ComponentsTemplate extends Definition {
     title: React.ReactNode;
     header: string;
     example: ExampleType;

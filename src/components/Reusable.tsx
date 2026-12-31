@@ -1,4 +1,5 @@
-import type { ExampleType } from "./Example"
+import type { ComponentsTemplate } from "./Documentation"
+import type { ExampleType, Input, Output, Syntax } from "./Example"
 
 type reactNode = React.ReactNode | React.ReactNode[]
 
@@ -16,6 +17,10 @@ export function TD(t: string, d: React.ReactNode | React.ReactNode[]) {
 
 export function TDE(t: string, d: reactNode, e: ExampleType | ExampleType[]) {
     return {...TD(t, d), ...(Array.isArray(e) ? {examples: e} : {example: e})}
+}
+
+export function TDList(t: string, d: React.ReactNode | React.ReactNode[], list?: Partial<ComponentsTemplate>[]) {
+    return {...TD(t, d), lists: list}
 }
 
 // EXPLANATION
@@ -62,11 +67,15 @@ export function outputExampleWithTitle(d: string | null, o: string | React.React
     return {...(d && {description: d}), ...outputExample(o, ex)}
 }
 
-export function example(s: string, c: string, o: string, e?: reactNode) {
+export function example(
+    s: string | Syntax | Syntax[], 
+    c: string | Input  | Input[], 
+    o: string | Output | Output[], 
+    e?: reactNode) {
     return {example: {
-        ...(s && {...syntax(s)}), 
-        ...codeExample(c), 
-        ...outputExample(o), 
+        ...(typeof s == 'string' ? {...syntax(s)}        : (Array.isArray(s) ? {syntaxes: s}        : {syntax: s})), 
+        ...(typeof c == 'string' ? {...codeExample(c)}   : (Array.isArray(c) ? {codeExamples: c}   : {codeExample: c})), 
+        ...(typeof o == 'string' ? {...outputExample(o)} : (Array.isArray(o) ? {outputExamples: o} : {outputExample: o})), 
         ...(e && {...expl(e)})
     }}
 }
@@ -77,32 +86,17 @@ export function table(th: string[], td: string[][], e?: reactNode, c?: string) {
 
 export function TDSCOE(
     t: string, d: reactNode, 
-    s: string, 
-    c: string, 
-    o: string, 
+    s: string | Syntax | Syntax[], 
+    c: string | Input  | Input[], 
+    o: string | Output | Output[], 
     e?: reactNode) {
     return {
         ...TD(t, d), ...example(s, c, o, e)
     }
 }
 
-export function TDSCOAllE(
-    t: string, d:   reactNode, 
-    s: string, ex1: reactNode, 
-    c: string, ex2: reactNode, 
-    o: string, ex3: reactNode, e: reactNode) {
-    return {
-        ...TD(t, d), example: {
-            syntax: codeSyntax(s, ex1), 
-            codeExample: {code: c, ...(ex2 && Array.isArray(ex2) ? {explanations: ex2} : {explanation: ex2})}, 
-            outputExample: {outputCode: o, ...(ex2 && Array.isArray(ex3) ? {explanations: ex3} : {explanation: ex3})},
-            ...(Array.isArray(e) ? {explanations: e} : {explanation: e})
-        }
-    }
-}
-
-export function java(m: string, i?: string) {
-    return `${i && `${i}\n\n`}public class Main {
+export function java(m: string, i?: string, o?: string, name = 'Main') {
+    return `${i ? `${i}\n\n`: ''}public class ${name} {${o ? `\n\t${o}\n`: ''}
     public static void main(String[] args) {
         ${m}
     }
@@ -110,10 +104,15 @@ export function java(m: string, i?: string) {
 }
 
 /*
-{
-    ...TD('', ''), example: {
-        ...syntax(``), ...codeExample(``), 
-        ...outputExample(``, '')
-    }
-}, 
+, TDSCOE('', '', 
+        codeSyntax(``, '', ''), 
+        code(java(``, ``, ``, '')), 
+        output(``, [
+            '',
+            '',
+            '',
+            ''
+        ]), 
+        ''
+    )
 */
